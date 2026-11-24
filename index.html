@@ -227,7 +227,14 @@ Dm7:{f:[-1,-1,0,2,1,1],n:[0,0,0,2,1,1],b:[1,4,5]},
 Bb:{f:[-1,1,3,3,3,1],n:[0,1,2,3,4,1],b:[1,1,5]},
 "F/A":{f:[-1,0,3,2,1,1],n:[0,0,3,2,1,1],b:[1,4,5]},
 "D/F#":{f:[2,-1,0,2,3,2],n:[1,0,0,2,4,3]},
-Gsus4:{f:[3,-1,0,0,1,3],n:[2,0,0,0,1,3]}
+Gsus4:{f:[3,-1,0,0,1,3],n:[2,0,0,0,1,3]},
+Am7:{f:[-1,0,2,0,1,0],n:[0,0,2,0,1,0]},
+Am6:{f:[-1,0,4,2,1,0],n:[0,0,4,2,1,0]},
+Ammaj7:{f:[-1,0,2,1,1,0],n:[0,0,3,1,2,0]},
+C7:{f:[-1,3,2,3,1,0],n:[0,3,2,4,1,0]},
+Dm9:{f:[-1,-1,0,2,1,0],n:[0,0,0,2,1,0]},
+"Fadd9/A":{f:[-1,0,3,2,1,3],n:[0,0,3,2,1,4]},
+"Fmaj7/A":{f:[-1,0,3,2,1,0],n:[0,0,3,2,1,0]}
 };
 var $=function(s){return document.querySelector(s)};
 function sg(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -355,11 +362,23 @@ sh:{Em7:{f:[0,2,2,0,3,3],n:[0,1,2,0,3,4]},G:{f:[3,2,0,0,3,3],n:[2,1,0,0,3,4]},Ds
 st:[{n:`Verse (2 bars)`,p:`D-D-A--UDUD-A--UDUD-A-DU-B-UDUDU`,b:4},{n:`Chorus`,p:`D-D-A--UDUD-A--B`,b:4}],s:[[`Verse`,[`Em7`,`G`,`Dsus4`,`A7sus4`]],[`Chorus`,[`Cadd9`,`Em7`,`G`,`Em7`]]],
 parts:`Intro: Em7 G Dsus4 A7sus4\nVerse 1: Em7 G / Dsus4 A7sus4 / Em7 G / Dsus4 A7sus4 / Em7 G Dsus4 A7sus4 / Cadd9 Dsus4 A7sus4\nVerse 2: Em7 G / Dsus4 A7sus4 / Em7 G / Dsus4 A7sus4 / Em7 G Dsus4 A7sus4 / Em7 G Dsus4 A7sus4\nBridge: Cadd9 Dsus4 Em7 / Cadd9 Dsus4 Em7 / Cadd9 Dsus4 G G/F# Em7 / G A7sus4\nChorus: Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G Em7\nVerse 3: Em7 G / Dsus4 A7sus4 / Em7 G / Dsus4 A7sus4 / Em7 G Dsus4 A7sus4 / Em7 G Dsus4 A7sus4\nBridge: Cadd9 Dsus4 Em7 / Cadd9 Dsus4 Em7 / Cadd9 Dsus4 G G/F# Em7 / G A7sus4\nChorus: Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G Em7 / Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G Em7\nOutro: Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G Em7 / Cadd9 Em7 G Em7`,
 x:`Your ring and pinky fingers stay on the 3rd fret of the B and high e strings for every chord; only the other fingers move.`},
+{n:`Riptide`,a:`Vance Joy`,capo:1,bpm:102,ug:`vance-joy/riptide-chords-1237247`,src:[2,35239],c:[`Am`,`G`,`C`,`Fmaj7`],pats:[[`Start with`,2]],
+st:[{n:`Intro, verse`,p:`D-D--UDUD-D--UDU`,b:4},{n:`Chorus`,p:`D-DU-UDUD-DU-UDU`,b:4},{n:`Bridge (2 bars)`,p:`D-DU-UDUD-DU-UDUD-DU-UD-DU-UD-DU`,b:4}],s:[[`Loop`,[`Am`,`G`,`C`,`C`]]],
+parts:`Intro: Am G C C / Am G C C\nVerse 1: Am G C / Am G C / Am G C / Am G C / Am G C / Am G C\nChorus: Am G C / Am G C / Am G C / Am G C\nVerse 2: Am G C / Am G C / Am G C / Am G C / Am G C / Am G C\nChorus: Am G C / Am G C / Am G C / Am G C / C / TAB\nBridge: Am G / C Fmaj7 / Am G / C Fmaj7 / Am G C / Am G C\nChorus: Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C`,
+x:`Am and G get two beats each, C gets a full bar. Right before each chorus, strum each chord once and let it ring.`},
+{n:`Sparks`,a:`Coldplay`,capo:1,bpm:137,ug:`coldplay/sparks-chords-394880`,src:[2,5271],c:[`C`,`Am7`,`Fadd9/A`,`Am`,`Ammaj7`,`C7`,`Am6`,`Fmaj7/A`],pats:[[`Start with`,0]],
+st:[{n:`Main (3 beats)`,p:`A--D-UD-U`,b:3},{n:`Or`,p:`A----UD-U`,b:3}],s:[[`Verse`,[`C`,`Am7`,`C`,`Am7`]],[`Chorus`,[`Am`,`Ammaj7`,`Am`,`C7`]]],
+parts:`Intro: C / Am7 / Fadd9/A / Am Ammaj7 Am C7 Am6 Fmaj7/A / TAB / C Am7\nVerse: C Am7 / C Am7 / Fadd9/A C / C Am7 / C Am7 Fadd9/A / C\nChorus: Am Ammaj7 Am C7 Am6 Fmaj7/A / Am Ammaj7 Am C7 Am6 Fmaj7/A\nInstrumental: C Am7\nVerse: C Am7 / C Am7 Fadd9/A / C / C Am7 / Ammaj7 Am7 / Fadd9/A / C\nChorus: Am Ammaj7 Am C7 Am6 Fmaj7/A / Am Ammaj7 Am C7 Am6 Fmaj7/A / C Am7 / C Am7 / C Am7 / C Am7\nOutro: C Am7 C`,
+x:`Three beats to a bar, slow and swung. The recording picks the chords one string at a time; strumming works too.`},
+{n:`Oh Yeah`,a:`Steve Lacy`,capo:1,bpm:144,ug:`steve-lacy/oh-yeah-chords-6530507`,src:[1,97],c:[`C`,`Cmaj7`,`F`,`Dm`,`Fmaj7`,`Dm9`],pats:[[`Start with`,2]],
+st:[{n:`Whole song (2 bars)`,p:`D-DUD-DU-UD-DUDU`,b:2}],s:[[`Loop`,[`C`,`Cmaj7`,`F`,`Dm`]]],
+parts:`Intro: |C|Cmaj7|F|Dm|\nChorus: C Cmaj7 / F Dm / C Cmaj7 / F Dm / C Cmaj7 F Dm\nRefrain: C Cmaj7 / F / Dm\nVerse: C Cmaj7 / F Dm / C Cmaj7 / F / Dm\nBridge: C Cmaj7 F Dm / C Cmaj7 F Dm\nChorus: C Cmaj7 / F Dm / C Cmaj7 / F Dm\nOutro: |C|Cmaj7|Fmaj7|Dm Dm9|C|`,
+x:`One loop, one chord per bar. Fmaj7 is an easier stand-in for F.`},
 {n:`12-bar blues in A`,a:``,bpm:80,c:[`A7`,`D7`,`E7`],pats:[[`Start with`,1]],
 st:[{n:`Shuffle`,p:`D-UD-UD-UD-U`,b:3}],s:[[`Bars 1 to 4`,[`A7`,`A7`,`A7`,`A7`]],[`Bars 5 to 8`,[`D7`,`D7`,`A7`,`A7`]],[`Bars 9 to 12`,[`E7`,`D7`,`A7`,`E7`]]],
 parts:`12 bars: |A7|A7|A7|A7| / |D7|D7|A7|A7| / |E7|D7|A7|E7|`,x:`Not one song but the shape behind thousands of them. Loop it and make up riffs over it.`}
 ];
-var SG={"Viva la Vida":[`pop`,`rock`],"Hurt":[`folk`,`rock`],"San Luis":[`indie`,`folk`],"Skinny Love":[`indie`,`folk`],"Big Black Car (bonus)":[`indie`],"Knockin’ on Heaven’s Door":[`rock`,`folk`],"Horse with No Name":[`folk`],"Stand By Me":[`pop`],"Let It Be":[`pop`,`rock`],"Wagon Wheel":[`country`,`folk`],"Brown Eyed Girl":[`pop`,`rock`],"Sweet Home Alabama":[`rock`,`country`],"Three Little Birds":[`pop`],"Bad Moon Rising":[`rock`,`country`],"Zombie":[`rock`,`indie`],"Leaving on a Jet Plane":[`folk`],"Folsom Prison Blues":[`country`,`blues`],"Wonderwall":[`rock`,`pop`],"12-bar blues in A":[`blues`,`rock`]};
+var SG={"Viva la Vida":[`pop`,`rock`],"Hurt":[`folk`,`rock`],"San Luis":[`indie`,`folk`],"Skinny Love":[`indie`,`folk`],"Big Black Car (bonus)":[`indie`],"Knockin’ on Heaven’s Door":[`rock`,`folk`],"Horse with No Name":[`folk`],"Stand By Me":[`pop`],"Let It Be":[`pop`,`rock`],"Wagon Wheel":[`country`,`folk`],"Brown Eyed Girl":[`pop`,`rock`],"Sweet Home Alabama":[`rock`,`country`],"Three Little Birds":[`pop`],"Bad Moon Rising":[`rock`,`country`],"Zombie":[`rock`,`indie`],"Leaving on a Jet Plane":[`folk`],"Folsom Prison Blues":[`country`,`blues`],"Wonderwall":[`rock`,`pop`],"Riptide":[`indie`,`folk`,`pop`],"Sparks":[`indie`,`pop`],"Oh Yeah":[`indie`,`pop`],"12-bar blues in A":[`blues`,`rock`]};
 SONGS.forEach(function(s){s.g=SG[s.n]||[];s.t=s.t||`Start slow, then work up to ${s.bpm} BPM.`});
 // Strum grid. One row per bar; labels count the beat (1 & / 1 & a / 1 e & a).
 var STL={2:[``,`&amp;`],3:[``,`&amp;`,`a`],4:[``,`e`,`&amp;`,`a`]};
@@ -1029,7 +1048,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261124-4',liveBuild=``;
+var BUILD='20261124-5',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
