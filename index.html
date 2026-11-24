@@ -237,8 +237,8 @@ var tab="home";
 var lefty=sg("gp_left")==="1";
 function hand(){return '<div class="seg" role="group" aria-label="Handedness"><button aria-pressed="'+!lefty+'" data-h="r">Right-handed</button><button aria-pressed="'+lefty+'" data-h="l">Left-handed</button></div>'}
 var days=[];try{days=JSON.parse(sg("gp_days")||"[]")}catch(e){days=[]}
-function dia(name){
-var c=CH[name],s='<svg viewBox="0 0 100 126" role="img" aria-label="'+name+' chord diagram">';
+function dia(name,c){
+c=c||CH[name];var s='<svg viewBox="0 0 100 126" role="img" aria-label="'+name+' chord diagram">';
 var x0=15,dx=14,top=32,fh=17,i,f;
 for(i=0;i<6;i++){s+='<line x1="'+(x0+i*dx)+'" y1="'+top+'" x2="'+(x0+i*dx)+'" y2="'+(top+5*fh)+'" stroke="var(--mu)" stroke-width="1"/>'}
 for(i=0;i<=5;i++){s+='<line x1="'+x0+'" y1="'+(top+i*fh)+'" x2="'+(x0+5*dx)+'" y2="'+(top+i*fh)+'" stroke="'+(i?'var(--mu)':'var(--tx)')+'" stroke-width="'+(i?1:3.5)+'"/>'}
@@ -250,7 +250,7 @@ else if(c.b&&f===c.b[0]&&c.n[i]===1){}
 else{var y=top+(f-.5)*fh;s+='<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="var(--ac)"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on)">'+c.n[i]+'</text>'}}
 s+='<text x="50" y="122" text-anchor="middle" font-size="8" fill="var(--mu)">'+(lefty?"e B G D A E":"E A D G B e")+'</text></svg>';
 return s}
-function chordCard(n){return '<div class="ch"><b>'+n+'</b>'+dia(n)+'</div>'}
+function chordCard(n,c){return '<div class="ch"><b>'+n+'</b>'+dia(n,c&&c.f?c:0)+'</div>'}
 function streak(ds){var set={},n=0,d=new Date();(ds||days).forEach(function(x){set[x]=1});
 function key(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 if(!set[key(d)])d.setDate(d.getDate()-1);
@@ -350,11 +350,16 @@ parts:`Intro: D\nVerse 1: G C / G C / G C D / G C / G C / G C D\nChorus: G C / G
 {n:`Folsom Prison Blues`,a:`Johnny Cash`,capo:1,bpm:200,ug:`johnny-cash/folsom-prison-blues-chords-811776`,src:[4,9462],c:[`E`,`E7`,`A`,`B7`],pats:[[`Start with`,0]],
 st:[{n:`Whole song`,p:`D-DUD-DU`,b:2}],s:[[`Verse`,[`E`,`E`,`E7`,`E7`]],[`Then`,[`A`,`E`,`B7`,`E`]]],
 parts:`Intro: TAB\nVerse 1: E / E7 / A E / B7 E\nVerse 2: E / E7 / A E / B7 E\nSolo: |E|E7|E|E7| / |A|A|E|E| / |B7|B7|E|\nVerse 3: E / E7 / A E / B7 E\nSolo: |E|E7|E|E7| / |A|A|E|E| / |B7|B7|E|\nVerse 4: E / E7 / A E / B7 E`,x:`Boom-chicka: hit the bass note on the downs, brush the strings on the rest.`},
+{n:`Wonderwall`,a:`Oasis`,capo:2,bpm:88,ug:`oasis/wonderwall-chords-39144`,src:[3,12663],c:[`Em7`,`G`,`Dsus4`,`A7sus4`,`Cadd9`,`G/F#`],pats:[[`Start with`,2]],
+sh:{Em7:{f:[0,2,2,0,3,3],n:[0,1,2,0,3,4]},G:{f:[3,2,0,0,3,3],n:[2,1,0,0,3,4]},Dsus4:{f:[-1,-1,0,2,3,3],n:[0,0,0,1,3,4]},A7sus4:{f:[-1,0,2,0,3,3],n:[0,0,1,0,3,4]},Cadd9:{f:[-1,3,2,0,3,3],n:[0,2,1,0,3,4]},"G/F#":{f:[2,2,0,0,3,3],n:[1,2,0,0,3,4]}},
+st:[{n:`Verse (2 bars)`,p:`D-D-A--UDUD-A--UDUD-A-DU-B-UDUDU`,b:4},{n:`Chorus`,p:`D-D-A--UDUD-A--B`,b:4}],s:[[`Verse`,[`Em7`,`G`,`Dsus4`,`A7sus4`]],[`Chorus`,[`Cadd9`,`Em7`,`G`,`Em7`]]],
+parts:`Intro: Em7 G Dsus4 A7sus4\nVerse 1: Em7 G / Dsus4 A7sus4 / Em7 G / Dsus4 A7sus4 / Em7 G Dsus4 A7sus4 / Cadd9 Dsus4 A7sus4\nVerse 2: Em7 G / Dsus4 A7sus4 / Em7 G / Dsus4 A7sus4 / Em7 G Dsus4 A7sus4 / Em7 G Dsus4 A7sus4\nBridge: Cadd9 Dsus4 Em7 / Cadd9 Dsus4 Em7 / Cadd9 Dsus4 G G/F# Em7 / G A7sus4\nChorus: Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G Em7\nVerse 3: Em7 G / Dsus4 A7sus4 / Em7 G / Dsus4 A7sus4 / Em7 G Dsus4 A7sus4 / Em7 G Dsus4 A7sus4\nBridge: Cadd9 Dsus4 Em7 / Cadd9 Dsus4 Em7 / Cadd9 Dsus4 G G/F# Em7 / G A7sus4\nChorus: Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G Em7 / Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G Em7\nOutro: Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G Em7 / Cadd9 Em7 G Em7`,
+x:`Your ring and pinky fingers stay on the 3rd fret of the B and high e strings for every chord; only the other fingers move.`},
 {n:`12-bar blues in A`,a:``,bpm:80,c:[`A7`,`D7`,`E7`],pats:[[`Start with`,1]],
 st:[{n:`Shuffle`,p:`D-UD-UD-UD-U`,b:3}],s:[[`Bars 1 to 4`,[`A7`,`A7`,`A7`,`A7`]],[`Bars 5 to 8`,[`D7`,`D7`,`A7`,`A7`]],[`Bars 9 to 12`,[`E7`,`D7`,`A7`,`E7`]]],
 parts:`12 bars: |A7|A7|A7|A7| / |D7|D7|A7|A7| / |E7|D7|A7|E7|`,x:`Not one song but the shape behind thousands of them. Loop it and make up riffs over it.`}
 ];
-var SG={"Viva la Vida":[`pop`,`rock`],"Hurt":[`folk`,`rock`],"San Luis":[`indie`,`folk`],"Skinny Love":[`indie`,`folk`],"Big Black Car (bonus)":[`indie`],"Knockin’ on Heaven’s Door":[`rock`,`folk`],"Horse with No Name":[`folk`],"Stand By Me":[`pop`],"Let It Be":[`pop`,`rock`],"Wagon Wheel":[`country`,`folk`],"Brown Eyed Girl":[`pop`,`rock`],"Sweet Home Alabama":[`rock`,`country`],"Three Little Birds":[`pop`],"Bad Moon Rising":[`rock`,`country`],"Zombie":[`rock`,`indie`],"Leaving on a Jet Plane":[`folk`],"Folsom Prison Blues":[`country`,`blues`],"12-bar blues in A":[`blues`,`rock`]};
+var SG={"Viva la Vida":[`pop`,`rock`],"Hurt":[`folk`,`rock`],"San Luis":[`indie`,`folk`],"Skinny Love":[`indie`,`folk`],"Big Black Car (bonus)":[`indie`],"Knockin’ on Heaven’s Door":[`rock`,`folk`],"Horse with No Name":[`folk`],"Stand By Me":[`pop`],"Let It Be":[`pop`,`rock`],"Wagon Wheel":[`country`,`folk`],"Brown Eyed Girl":[`pop`,`rock`],"Sweet Home Alabama":[`rock`,`country`],"Three Little Birds":[`pop`],"Bad Moon Rising":[`rock`,`country`],"Zombie":[`rock`,`indie`],"Leaving on a Jet Plane":[`folk`],"Folsom Prison Blues":[`country`,`blues`],"Wonderwall":[`rock`,`pop`],"12-bar blues in A":[`blues`,`rock`]};
 SONGS.forEach(function(s){s.g=SG[s.n]||[];s.t=s.t||`Start slow, then work up to ${s.bpm} BPM.`});
 // Strum grid. One row per bar; labels count the beat (1 & / 1 & a / 1 e & a).
 var STL={2:[``,`&amp;`],3:[``,`&amp;`,`a`],4:[``,`e`,`&amp;`,`a`]};
@@ -379,7 +384,7 @@ if(r.charAt(0)===`|`)return `<div class='brow'><div class='bars'>${r.slice(1,-1)
 return `<div class='crow'>${r.split(` `).map(function(c){return `<span class='cc'>${c}</span>`}).join(``)}${x}</div>`}).join(``)+`</div>`});return h}
 function songHTML(s,i){var ed=SE===i,st=stOf(s).map(function(p,j){return ed&&SE_W[j]!==undefined?{n:p.n,b:p.b,p:SE_W[j]}:p}),meta=[s.capo?`Capo ${s.capo}`:``,s.bpm?s.bpm+` BPM`:``].filter(Boolean).join(` · `),h=`<div class='card'>`;
 if(meta)h+=`<p class='mu'>${meta}</p>`;if(s.tun)h+=`<p class='mu'>Tuning: ${s.tun}</p>`;
-h+=`<div class='grid g4'>${s.c.filter(function(c){return CH[c]}).map(chordCard).join(``)}</div>`;
+h+=`<div class='grid g4'>${s.c.filter(function(c){return (s.sh||{})[c]||CH[c]}).map(function(c){return chordCard(c,(s.sh||{})[c])}).join(``)}</div>`;
 if(st.length){h+=`<div class='row sb'><h2 class='h3'>Strum</h2><button class='btn' data-sed='${i}'>${ed?`Cancel`:`Edit`}</button></div>`;
 st.forEach(function(p,j){h+=`<p><b>${p.n}</b></p>${stGrid(p.p,p.b,ed?i+`|`+j:0)}`});
 if(ed)h+=`<p class='row' style='gap:8px'><button class='btn go' data-sv='${i}'>Save</button>${LFIX[s.n]||(GC.fix||{})[s.n]?`<button class='btn' data-sr='${i}'>Reset to original</button>`:``}</p>`}
@@ -1024,7 +1029,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261124-3',liveBuild=``;
+var BUILD='20261124-4',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
