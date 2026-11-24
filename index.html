@@ -413,9 +413,16 @@ if(s.x)h+=`<p class='mu'>${s.x}</p>`;
 h+=`<details class='ly'><summary>My lyrics</summary><textarea data-ly='${i}' aria-label='Lyrics for ${s.n}' class='inp' rows='5' spellcheck='false' placeholder='Paste the lyrics, with chords if you like'>${pesc(LY[s.n]||``)}</textarea><pre class='lyo' id='ly${i}'>${LY[s.n]?psheet(LY[s.n]):``}</pre></details>`;
 if(s.ug)h+=`<p class='mu'><a href='${UG+s.ug}' target='_blank' rel='noopener'>Ultimate Guitar, version ${s.src[0]}</a> · ${s.src[1].toLocaleString()} ratings</p>`;
 return h+(prof&&prof.goal===s.n?``:`<p><button class='btn go' data-goal='${i}'>Make this my goal</button></p>`)+`</div>`}
+// Difficulty: the hardest chord dominates (its skill-tree level, or for other chords: barre or past fret 3 is hard,
+// one or two fingers is easy), then how many chords and how hard they are, then the strum (shuffle, 16ths, mutes, accents) and tempo.
+function chLv(c,s){if(CHS[c])return SKI[CHS[c]].l;var x=(s.sh||{})[c]||CH[c],u={};if(!x)return 2;if((x.b&&x.b[2]-x.b[1]>=4)||Math.max.apply(null,x.f)>3)return 3;x.n.forEach(function(n){if(n>0)u[n]=1});return Object.keys(u).length<=2?1:2}
+function songDiff(s){if(s.df!==undefined)return s.df;var u={},lv,st=0;s.c.forEach(function(c){u[c]=1});(s.parts||``).split(`\n`).forEach(function(l){l.slice(l.indexOf(`: `)+2).replace(/\|/g,` `).split(/ \/ | /).forEach(function(c){if(c&&c!==`TAB`)u[c]=1})});
+lv=Object.keys(u).map(function(c){return chLv(c,s)});(s.st||[]).forEach(function(p){st=Math.max(st,(p.b===3?4:p.b===4?6:0)+(/[xzAB]/.test(p.p)?2:0)+(p.p.length>p.b*4?1:0))});
+return s.df=Math.max.apply(null,lv)*10+lv.filter(function(l){return l>1}).length*2+lv.length*.5+st+(s.bpm>=140?2:0)}
+function diffName(d){return d<=21?`Easy`:d<=38?`Medium`:`Hard`}
 function songs_(){var h=`<h1>Songs</h1>`+hand();
-SONGS.map(function(s,i){return{s:s,i:i,f:(prof&&prof.goal===s.n?1e4:0)+(prof?s.g.filter(function(g){return prof.sty.indexOf(g)>-1}).length*200:0)+songProg(s)}}).sort(function(a,b){return b.f-a.f}).forEach(function(o){var s=o.s,gl=prof&&prof.goal===s.n;
-h+=`<details class='song'${gl||SE===o.i?` open`:``}><summary><span>${s.n}${gl?`<span class='tag'>Goal</span>`:``}<small class='mu' style='display:block;font:500 13px var(--f)'>${s.a?s.a+` · `:``}${songProg(s)}% ready</small></span></summary>${songHTML(s,o.i)}</details>`});
+SONGS.map(function(s,i){return{s:s,i:i,f:songDiff(s)}}).sort(function(a,b){return a.f-b.f}).forEach(function(o){var s=o.s,gl=prof&&prof.goal===s.n;
+h+=`<details class='song'${gl||SE===o.i?` open`:``}><summary><span>${s.n}${gl?`<span class='tag'>Goal</span>`:``}<small class='mu' style='display:block;font:500 13px var(--f)'>${diffName(o.f)} · ${s.a?s.a+` · `:``}${songProg(s)}% ready</small></span></summary>${songHTML(s,o.i)}</details>`});
 return h}
 function seCycle(k){var a=k.split(`|`),s=SONGS[+a[0]],j=+a[1],pos=+a[2],st=stOf(s),cur=(SE_W[j]!==undefined?SE_W[j]:st[j].p),c=cur.charAt(pos),nx={'-':`D`,D:`U`,U:`x`,x:`-`,z:`-`,A:`U`,B:`x`}[c]||`-`;SE_W[j]=cur.slice(0,pos)+nx+cur.slice(pos+1)}
 var SE_W={};
@@ -1048,7 +1055,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261124-5',liveBuild=``;
+var BUILD='20261124-6',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
