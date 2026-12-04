@@ -28,12 +28,11 @@ p{margin:6px 0}
 #tabs button{background:none;border:0;color:var(--mu);font:600 11px var(--f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;cursor:pointer}
 #tabs button[aria-current=page]{color:var(--ac)}
 body.full #tabs{display:none}
-.song{border:1px solid transparent;border-radius:12px;background:var(--card);margin:10px 0;padding:0}
-.song>summary{padding:14px;font:600 19px var(--f);list-style:none;display:flex;justify-content:space-between;align-items:center}
+.song>summary{padding:14px 0;font:600 19px var(--f);list-style:none;display:flex;justify-content:space-between;align-items:center}
 .song>summary::-webkit-details-marker{display:none}
 .song>summary::after{content:"+";color:var(--ac);font-size:24px}
 .song[open]>summary::after{content:"−"}
-.song .card{border:0;margin:0;padding:0 14px 14px}
+.song .card{border:0;margin:0;padding:0 0 14px}
 .tn-note{font:700 64px/1 var(--f);margin:6px 0}
 .tn-gauge{position:relative;height:40px;margin:14px 0 4px;border:1px solid var(--bd);border-radius:6px;background:var(--bg)}
 .tn-zone{position:absolute;left:45%;width:10%;top:0;bottom:0;background:var(--ac);opacity:.25}
@@ -64,6 +63,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 .seg{display:flex;gap:6px;margin:8px 0;flex-wrap:wrap}
 .seg button,.btn{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px;padding:10px 14px;font:600 15px var(--f);cursor:pointer;min-height:44px}
 .seg button[aria-pressed="true"]{background:var(--pri);color:var(--onp);border-color:var(--pri)}
+.btn svg{width:18px;height:18px}
 .btn.go{background:var(--pri);color:var(--onp);border-color:var(--pri)}
 .row{display:flex;align-items:center;gap:12px}
 .bpm{font:600 40px var(--f);min-width:80px}
@@ -136,9 +136,8 @@ button:active:not(:disabled){transform:scale(.96)}
 .dd i.y{background:var(--ac)}.dd i.t{background:none;border:2px solid var(--ac)}
 .refs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
 .refs button{background:var(--card);border:1px solid var(--bd);border-radius:14px;color:var(--tx);font:600 13px var(--f);padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;min-height:72px}
-.refs span{font-size:20px}
 .list{padding:4px 14px}
-.sk{border-bottom:1px solid var(--bd);padding:0}.sk:last-child{border:0}
+.sk,.song{border-bottom:1px solid var(--bd);padding:0}.sk:last-child,.song:last-child{border:0}
 .sk>summary{display:flex;align-items:center;gap:10px;padding:12px 0;list-style:none;font-weight:600}
 .sk>summary::-webkit-details-marker{display:none}
 .sk .nm{flex:1}.sk>summary .mu{font-weight:500;font-size:13px;white-space:nowrap}
@@ -422,10 +421,10 @@ function songDiff(s){if(s.df!==undefined)return s.df;var u={},lv,st=0;s.c.forEac
 lv=Object.keys(u).map(function(c){return chLv(c,s)});(s.st||[]).forEach(function(p){st=Math.max(st,(p.b===3?4:p.b===4?6:0)+(/[xzAB]/.test(p.p)?2:0)+(p.p.length>p.b*4?1:0))});
 return s.df=Math.max.apply(null,lv)*10+lv.filter(function(l){return l>1}).length*2+lv.length*.5+st+(s.bpm>=140?2:0)}
 function diffName(d){return d<=21?`Easy`:d<=38?`Medium`:`Hard`}
-function songs_(){var h=`<h1>Songs</h1>`+hand();
+function songs_(){var h=`<h1>Songs</h1>`+hand()+`<div class='card list'>`;
 SONGS.map(function(s,i){return{s:s,i:i,f:songDiff(s)}}).sort(function(a,b){return a.f-b.f}).forEach(function(o){var s=o.s,gl=prof&&prof.goal===s.n;
 h+=`<details class='song'${gl||SE===o.i?` open`:``}><summary><span>${s.n}${gl?`<span class='tag'>Goal</span>`:``}<small class='mu' style='display:block;font:500 13px var(--f)'>${diffName(o.f)} · ${s.a?s.a+` · `:``}${songProg(s)}% ready</small></span></summary>${songHTML(s,o.i)}</details>`});
-return h}
+return h+`</div>`}
 function seCycle(k){var a=k.split(`|`),s=SONGS[+a[0]],j=+a[1],pos=+a[2],st=stOf(s),cur=(SE_W[j]!==undefined?SE_W[j]:st[j].p),c=cur.charAt(pos),nx={'-':`D`,D:`U`,U:`x`,x:`-`,z:`-`,A:`U`,B:`x`}[c]||`-`;SE_W[j]=cur.slice(0,pos)+nx+cur.slice(pos+1)}
 var SE_W={};
 async function seSave(i){var s=SONGS[i],st=stOf(s),f=st.map(function(p,j){return SE_W[j]!==undefined?SE_W[j]:p.p});LFIX[s.n]=f;ss(`gp_fix`,JSON.stringify(LFIX));
@@ -473,10 +472,10 @@ function anBox(id){return `<div class='an' id='an-${id}'></div><p style='text-al
 function warm_(){
 var h=`<h1>Warm-ups</h1><p class='mu'>Two to five minutes before you play loosens your hands and cuts down on buzzing and sore fingers. Go slow and stay relaxed. Sore fingertips are normal. Pain in your joints or wrist is not, so stop if you feel it.</p>`;
 h+=`<div class='card'><p><b>Quick routine</b></p><p>2 min: spider walk</p><p>1 min: silent chord shapes</p><p>1 min: picking open strings</p><p>30 sec: one finger at a time</p></div>`;
-h+=`<details class='song' data-an='spider' open><summary>Spider walk (2 min)</summary><div class='card'><p>The spider walk trains each finger to land on its own fret. Watch where each finger goes, then copy it on your guitar. The animation takes one step per second, which matches the metronome at 60 BPM.</p>${anBox('spider')}<p><b>1.</b> Put your index finger (1) on fret 1 of the thickest string, just behind the fret. Pick the note.</p><p><b>2.</b> Add your middle finger (2) on fret 2, ring (3) on fret 3, and pinky (4) on fret 4. Pick each note as you go.</p><p><b>3.</b> Move to the next string and repeat. Work across all six strings, then come back.</p><p><b>4.</b> Use the metronome at 60 BPM, one note per click, and make every note ring clearly.</p><p><b>Tips.</b> Keep your thumb behind the neck and your fingers arched. Keep fingertips close to the strings between notes instead of flying up. Press only as hard as you need. A weak pinky is normal and gets stronger.</p><p><b>Variations.</b> 1-3-2-4, 1-2-4-3, and 4-3-2-1 (pinky first). After a week or two, start the pattern at fret 2, then fret 3. Higher up the neck the frets are closer together, so the stretch is easier.</p></div></details>`;
+h+=`<div class='card list'><details class='song' data-an='spider' open><summary>Spider walk (2 min)</summary><div class='card'><p>The spider walk trains each finger to land on its own fret. Watch where each finger goes, then copy it on your guitar. The animation takes one step per second, which matches the metronome at 60 BPM.</p>${anBox('spider')}<p><b>1.</b> Put your index finger (1) on fret 1 of the thickest string, just behind the fret. Pick the note.</p><p><b>2.</b> Add your middle finger (2) on fret 2, ring (3) on fret 3, and pinky (4) on fret 4. Pick each note as you go.</p><p><b>3.</b> Move to the next string and repeat. Work across all six strings, then come back.</p><p><b>4.</b> Use the metronome at 60 BPM, one note per click, and make every note ring clearly.</p><p><b>Tips.</b> Keep your thumb behind the neck and your fingers arched. Keep fingertips close to the strings between notes instead of flying up. Press only as hard as you need. A weak pinky is normal and gets stronger.</p><p><b>Variations.</b> 1-3-2-4, 1-2-4-3, and 4-3-2-1 (pinky first). After a week or two, start the pattern at fret 2, then fret 3. Higher up the neck the frets are closer together, so the stretch is easier.</p></div></details>`;
 h+=`<details class='song' data-an='press'><summary>One finger at a time (30 sec)</summary><div class='card'>${anBox('press')}<p>Press each finger on a fret, one at a time, and hold for 2 seconds before releasing. Pick the string to check it rings clean. This builds the habit of pressing just behind the fret with a light, even touch.</p></div></details>`;
 h+=`<details class='song' data-an='chord'><summary>Silent chord shapes (1 min)</summary><div class='card'>${anBox('chord')}<p>Pick a chord you are learning. Form the shape without strumming, then lift your fingers off completely and form it again. Do this 10 times, then pick each string to check for buzz. This is what makes chord changes faster, because your hand learns the shape as a whole.</p></div></details>`;
-h+=`<details class='song' data-an='pick'><summary>Picking open strings (1 min)</summary><div class='card'>${anBox('pick')}<p>With no fretting hand at all, pick each open string with alternating down and up strokes, from the low E to the high e and back. Use the metronome at 60 BPM and keep your picking wrist loose. This warms up your picking hand and trains it to move evenly.</p></div></details>`;
+h+=`<details class='song' data-an='pick'><summary>Picking open strings (1 min)</summary><div class='card'>${anBox('pick')}<p>With no fretting hand at all, pick each open string with alternating down and up strokes, from the low E to the high e and back. Use the metronome at 60 BPM and keep your picking wrist loose. This warms up your picking hand and trains it to move evenly.</p></div></details></div>`;
 h+=`<h2>Metronome</h2>`+met();
 return h}
 function fb(pts){var s=`<svg viewBox='0 0 100 126' role='img' aria-label='E minor pentatonic, open position'>`,x0=15,dx=14,top=32,fh=17,i;
@@ -836,7 +835,7 @@ h+=`<p class='lab'><label for='su-g'>Song to work toward</label></p><select id='
 return h+`<button class='big go' id='su-go' style='margin-bottom:24px'>${prof?`Save`:`Start practicing`}</button>`}
 function saveSetup(){var nm=$(`#su-n`).value.trim(),first=!prof,up=prof&&su.lv>prof.lv;if(!nm){$(`#su-n`).focus();return}su.name=nm;su.goal=$(`#su-g`).value;prof=cleanProf(su);saveProf();if(first||up)place(prof.lv);su=null;tab=`home`;render();window.scrollTo(0,0)}
 function learn_(){var sol=SKL.filter(function(r){return st(r[0])>=3}).length,h=`<h1>Learn</h1><p class='mu'>${sol} of ${SKL.length} skills solid</p>`;
-h+=`<div class='refs'>${[[`chords`,`🎸`,`Chord library`],[`strum`,`🥁`,`Strumming`],[`warm`,`🔥`,`Warm-ups`],[`scale`,`⚡`,`Scale`],[`nums`,`🔢`,`Numbers`],[`links`,`🔗`,`Where to learn`]].map(function(r){return `<button data-t='${r[0]}'><span aria-hidden='true'>${r[1]}</span>${r[2]}</button>`}).join(``)}</div>`;
+h+=`<div class='refs'>${[[`chords`,`M5 4h14v16H5zM5 9.3h14M5 14.7h14M9.7 4v16M14.3 4v16`,`Chord library`],[`strum`,`M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4`,`Strumming`],[`warm`,`M12 3c.5 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2 1-3.5 2-4.5.3 1.500 1 2.200 1.800 2.500C10 9 10.500 5.500 12 3z`,`Warm-ups`],[`scale`,`M3 20h4.500v-5H12v-5h4.500V5H21`,`Scale`],[`nums`,`M10 4L8 20M16 4l-2 16M4 9h16M4 15h16`,`Numbers`],[`links`,`M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7L12 19`,`Where to learn`]].map(function(r){return `<button data-t='${r[0]}'>${TB}<path d='${r[1]}'/></svg>${r[2]}</button>`}).join(``)}</div>`;
 Object.keys(AREAS).forEach(function(a){var L=SKL.filter(function(r){return r[1]===a}),n=L.filter(function(r){return st(r[0])>=3}).length;
 h+=`<h2>${AREAS[a]} <span class='mu'>${n}/${L.length}</span></h2><div class='card list'>`+L.map(function(r){var k=SKI[r[0]],s=st(k.id),lk=!s&&!open(k.id);
 return `<details class='sk'${openSk===k.id?` open`:``}><summary><span class='dot s${s}' aria-hidden='true'></span><span class='nm'>${k.n}</span><span class='mu'>${lk?`🔒 `:``}${STG[s]}</span></summary><div><p class='mu'>${LV[k.l]}${k.q.length?` · after ${k.q.map(function(q){return SKI[q].n}).join(`, `)}`:``}</p>${k.k===`ch`?`<div class='grid g1'>${chordCard(k.x)}</div>`:``}<p>${skHow(k)}</p><div class='seg'>${s<3?`<button data-know='${k.id}'>I already know this</button>`:``}${s?`<button data-reset='${k.id}'>Start over</button>`:``}</div></div></details>`}).join(``)+`</div>`});
@@ -908,12 +907,12 @@ G.msg=``;if(nm){if(prof){prof.name=nm.slice(0,30);saveProf()}else G.nm=nm}
 if(!r.data.session)m.textContent=`Check your email to confirm your account, then sign in.`}
 function noGroupHTML(){return `<h1>Group</h1><p class='mu'>Signed in as ${pesc(me.email||``)}.</p><div class='card'><b>Join your friends</b><input id='gj-c' class='inp' maxlength='6' autocapitalize='characters' autocomplete='off' aria-label='Invite code' placeholder='Invite code' style='text-transform:uppercase;letter-spacing:.12em'><button class='btn go' id='gj-go'>Join group</button></div><div class='card'><b>Or start a group</b><input id='gc-n' class='inp' maxlength='40' aria-label='Group name' placeholder='Group name'><button class='btn' id='gc-go'>Create group</button></div><p class='mu' id='g-m' role='status'>${pesc(G.msg)}</p><p><button class='btn' id='g-out'>Sign out</button></p>`}
 function memRow(m){var d=m.data||{},sk=d.sk&&typeof d.sk===`object`?d.sk:{},ds=Array.isArray(d.days)?d.days.filter(function(x){return typeof x===`string`}):[],sol=Object.keys(sk).filter(function(k){return SKI[k]&&sk[k]&&sk[k].st>=3}).length,wk=week(ds),s=streak(ds),gl=d.prof&&d.prof.goal?clean(d.prof.goal,40):``;
-return `<div class='card'><div class='row sb'><b>${pesc(m.name||`Someone`)}${m.id===me.id?`<span class='tag'>You</span>`:``}</b><span class='mu'>${s?`🔥 ${s}-day streak`:``}</span></div><p class='mu'>${sol} skill${sol===1?``:`s`} solid · ${wk} day${wk===1?``:`s`} this week${gl?` · Goal: ${gl}`:``}</p></div>`}
+return `<div class='rs'><div><b>${pesc(m.name||`Someone`)}${m.id===me.id?`<span class='tag'>You</span>`:``}</b><p class='mu'>${sol} skill${sol===1?``:`s`} solid · ${wk} day${wk===1?``:`s`} this week${gl?` · Goal: ${gl}`:``}</p></div><span class='mu' style='white-space:nowrap'>${s?`🔥 ${s}-day streak`:``}</span></div>`}
 function emoHTML(p){var cnt={},my={};(p.reactions||[]).forEach(function(r){cnt[r.emoji]=(cnt[r.emoji]||0)+1;if(r.user_id===me.id)my[r.emoji]=1});
 return `<div class='emo' role='group' aria-label='Reactions'>${EMO.map(function(e){return `<button data-re='${p.id}|${e}' aria-pressed='${!!my[e]}' aria-label='React ${e}${cnt[e]?`, ${cnt[e]} so far`:``}'>${e}${cnt[e]?`<b>${cnt[e]}</b>`:``}</button>`}).join(``)}${p.user_id===me.id?`<button class='del' data-pd='${p.id}'>Delete</button>`:``}</div>`}
 function postHTML(p){var u=p.audio&&G.urls[p.audio];return `<div class='card post'><div class='row sb'><b>${pesc(nameOf(p.user_id))}</b><span class='mu'>${ago(p.created_at)}</span></div>${p.kind===`milestone`?`<p>🏅 ${pesc(p.body)}</p>`:p.body?`<p>${pesc(p.body)}</p>`:``}${p.audio?u?`<audio controls preload='none' src='${pesc(u)}' style='width:100%;margin-top:6px'></audio>`:`<p class='mu'>Riff unavailable.</p>`:``}${emoHTML(p)}</div>`}
 function editHTML(){var g=G.g,cs=(g.content&&g.content.songs)||[],e=G.es>-1?cs[G.es]||{}:{},h=`<button class='back' id='ge-x'>‹ Group</button><h1>Edit group</h1><div class='card'><p class='lab'><label for='ge-n'>Group name</label></p><input id='ge-n' class='inp' maxlength='40' value='${pesc(g.name)}'><p class='lab'><label for='ge-s'>Group song</label></p><select id='ge-s' class='inp'><option value=''>None</option>${SONGS.map(function(s){return `<option${s.n===g.song?` selected`:``}>${pesc(s.n)}</option>`}).join(``)}</select><button class='btn go' id='ge-save'>Save</button><p class='mu' id='ge-m' role='status'></p></div>`;
-h+=`<h2>Songs you’ve added</h2>`+(cs.length?cs.map(function(s,i){return `<div class='card row sb'><span><b>${pesc(clean(s.n,40))}</b></span><span class='row' style='gap:6px'><button class='btn' data-se='${i}'>Edit</button><button class='btn' data-sx='${i}'>Remove</button></span></div>`}).join(``):`<p class='mu'>None yet.</p>`);
+h+=`<h2>Songs you’ve added</h2>`+(cs.length?`<div class='card list'>`+cs.map(function(s,i){return `<div class='row rs'><span><b>${pesc(clean(s.n,40))}</b></span><span class='row' style='gap:6px'><button class='btn' data-se='${i}'>Edit</button><button class='btn' data-sx='${i}'>Remove</button></span></div>`}).join(``)+`</div>`:`<p class='mu'>None yet.</p>`);
 h+=`<div class='card'><b>${G.es>-1?`Edit song`:`Add a song`}</b><p class='lab'><label for='sf-n'>Song name</label></p><input id='sf-n' class='inp' maxlength='40' value='${pesc(clean(e.n,40))}'><p class='lab'><label for='sf-s'>Chords, one line per part</label></p><textarea id='sf-s' class='inp' rows='4' placeholder='Verse: G D Em C&#10;Chorus: C G D D'>${pesc((e.s||[]).map(function(r){return r[0]+`: `+r[1].join(` `)}).join(`\n`))}</textarea><p class='lab'><label for='sf-p'>Strum</label></p><select id='sf-p' class='inp'>${PT.map(function(p,i){return `<option value='${i}'${+e.p===i?` selected`:``}>${p.n}</option>`}).join(``)}</select><p class='lab'><label for='sf-t'>Tempo tip</label></p><input id='sf-t' class='inp' maxlength='120' placeholder='Start at 70 BPM.' value='${pesc(clean(e.t,120))}'><p class='lab'><label for='sf-x'>Notes</label></p><input id='sf-x' class='inp' maxlength='300' placeholder='Capo, tricky bits, where to find the full chart' value='${pesc(clean(e.x,300))}'><div class='row'><button class='btn go' id='sf-go'>${G.es>-1?`Save song`:`Add song`}</button>${G.es>-1?`<button class='btn' id='sf-new'>Cancel</button>`:``}</div><p class='mu' id='sf-m' role='status'></p></div>`;
 return h}
 function group_(){if(!sb)return `<h1>Group</h1><div class='card'><p>The group needs an internet connection. Check you’re online, then reopen the app.</p></div>`;
@@ -923,8 +922,8 @@ if(G.edit)return editHTML();
 var g=G.g,S=g.song&&SONGS.filter(function(s){return s.n===g.song})[0],h=`<div class='hello'><div><p class='mu'>Your group</p><h1>${pesc(g.name)}</h1></div><button class='circ' id='g-rf' aria-label='Refresh'>↻</button></div>`;
 h+=`<div class='card row sb'><span>Invite code <b style='letter-spacing:.12em'>${pesc(g.code)}</b></span><button class='btn' id='g-cp'>Share invite</button></div>`;
 if(S)h+=`<div class='card hero'><span class='lab'>Group song</span><p><b>${S.n}</b></p>`+G.mem.map(function(m){var sk=m.data&&m.data.sk||{};return `<div class='rs'><span>${pesc(m.name||`Someone`)}</span><span class='mu'>${songProg(S,sk)}% ready</span></div>`}).join(``)+(prof&&prof.goal!==S.n?`<button class='btn go' data-goal='${SONGS.indexOf(S)}'>Make it my goal too</button>`:``)+`</div>`;
-h+=`<h2>Everyone</h2>`+G.mem.map(memRow).join(``);
-h+=`<div class='row sb' style='margin-top:22px'><h2 style='margin:0'>Feed</h2><button class='btn go' id='g-rec'>🎙️ Share a riff</button></div>`;
+h+=`<h2>Everyone</h2><div class='card list'>`+G.mem.map(memRow).join(``)+`</div>`;
+h+=`<div class='row sb' style='margin-top:22px'><h2 style='margin:0'>Feed</h2><button class='btn go row' id='g-rec'>${TB}<path d='M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3zM19 10v2a7 7 0 0 1-14 0v-2M12 19v3'/></svg>Share a riff</button></div>`;
 h+=G.feed.length?G.feed.map(postHTML).join(``):`<div class='card'><p class='mu'>Nothing yet.</p></div>`;
 return h+`<p class='mu' style='margin-top:24px'>Signed in as ${pesc(me.email||``)}</p><div class='row' style='flex-wrap:wrap;gap:8px'>${g.owner===me.id?`<button class='btn' id='g-ed'>Edit group</button>`:``}<button class='btn' id='g-lv'>Leave group</button><button class='btn' id='g-out'>Sign out</button></div><p class='mu' id='g-m' role='status'>${pesc(G.msg)}</p>`}
 async function gRpc(fn,a){var m=$(`#g-m`);if(m)m.textContent=`One moment…`;var r=await sb.rpc(fn,a);if(r.error){G.msg=r.error.message;render();return}
@@ -1057,7 +1056,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261204-1',liveBuild=``;
+var BUILD='20261204-2',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
