@@ -280,7 +280,7 @@ function toggleMet(){if(tmr){metStop();return}try{ctx=ctx||new (window.AudioCont
 function setBpm(v){bpm=parseInt(v,10);$("#bv").textContent=bpm}
 var DAYN=[`Sun`,`Mon`,`Tue`,`Wed`,`Thu`,`Fri`,`Sat`],FULL=[`Sunday`,`Monday`,`Tuesday`,`Wednesday`,`Thursday`,`Friday`,`Saturday`];
 var CTIP={Em:`Middle finger on the A string fret 2, ring finger on the D string fret 2. Strum all six strings.`,Am:`Index on the B string fret 1, middle on the D string fret 2, ring on the G string fret 2. Skip the low E string.`,E:`The Em shape plus your index finger on the G string fret 1. Strum all six strings.`,A:`Three fingers side by side on fret 2 of the D, G and B strings. Skip the low E string.`,D:`Index on the G string fret 2, middle on the high e string fret 2, ring on the B string fret 3. Strum only the top four strings.`,G:`Index on the A string fret 2, middle on the low E string fret 3, ring on the high e string fret 3. Strum all six strings.`,C:`Index on the B string fret 1, middle on the D string fret 2, ring on the A string fret 3. Skip the low E string.`,Dm:`Index on the high e string fret 1, middle on the G string fret 2, ring on the B string fret 3. Strum only the top four strings.`,A7:`Middle on the D string fret 2 and ring on the B string fret 2. The G and high e strings stay open. Skip the low E string.`,D7:`Index on the B string fret 1, middle on the G string fret 2, ring on the high e string fret 2. Strum only the top four strings.`,E7:`The E shape with your ring finger lifted off the D string. Strum all six strings.`,Asus2:`Index on the D string fret 2 and middle on the G string fret 2. Strum the top five strings.`,G7:`Index on the high e string fret 1, middle on the A string fret 2, ring on the low E string fret 3. Strum all six strings.`,Cmaj7:`Middle on the D string fret 2 and ring on the A string fret 3. The G, B and high e strings stay open. Skip the low E string.`,Fmaj7:`Index on the B string fret 1, middle on the G string fret 2, ring on the D string fret 3. The high e string stays open. Strum only the top four strings.`,"F easy":`Lay your index finger flat across the B and high e strings at fret 1. Middle on the G string fret 2, ring on the D string fret 3. Strum only the top four strings. This is the stepping stone to the full F.`,F:`The full F barre. Lay your index finger flat across all six strings at fret 1. Middle on the G string fret 2, ring on the A string fret 3, pinky on the D string fret 3. Press with the bony side of your index finger, close to the fret. It takes weeks to sound clean, so keep using the easy F while it builds.`,Bm:`Barre your index finger across fret 2 from the A string to the high e string. Middle on the B string fret 3, ring on the D string fret 4, pinky on the G string fret 4. Skip the low E string.`};
-Object.assign(CTIP,{"D (C shape)":`The C shape two frets up. Your index finger lies across the G and high e strings at fret 2, where C's open strings were. Skip the low E string.`,"G (D shape)":`The D shape five frets up. Index on the D string at fret 5, then the D shape above it on frets 7 and 8. Play only the top four strings.`,"A (G shape)":`The G shape two frets up. Your index finger bars the D, G and B strings at fret 2. It's a stretch, so start with the top four strings.`,Em7:`The Em shape plus your ring finger on the B string fret 3. Strum all six strings.`,Cadd9:`Middle on the A string fret 3, index on the D string fret 2, ring on the B string fret 3. Skip the low E string.`,Dsus2:`The D shape with your middle finger lifted, so the high e string rings open. Strum the top four strings.`,Dsus4:`Index on the G string fret 2, middle on the B string fret 3, ring on the high e string fret 3. Rock between D and Dsus4 for a classic sound.`,B7:`Middle on the A string fret 2, index on the D string fret 1, ring on the G string fret 2, pinky on the high e string fret 2. The B string stays open. Skip the low E string.`,E5:`Power chord. Index on the A string fret 2, middle on the D string fret 2, and strum only the three thickest strings. For A5, move it over: open A string plus fret 2 on the D and G strings.`});
+Object.assign(CTIP,{"F#m":`The Em shape moved up two frets. Your index finger bars all six strings at fret 2, with ring and pinky on fret 4 of the A and D strings.`,"D (C shape)":`The C shape two frets up. Your index finger lies across the G and high e strings at fret 2, where C's open strings were. Skip the low E string.`,"G (D shape)":`The D shape five frets up. Index on the D string at fret 5, then the D shape above it on frets 7 and 8. Play only the top four strings.`,"A (G shape)":`The G shape two frets up. Your index finger bars the D, G and B strings at fret 2. It's a stretch, so start with the top four strings.`,Em7:`The Em shape plus your ring finger on the B string fret 3. Strum all six strings.`,Cadd9:`Middle on the A string fret 3, index on the D string fret 2, ring on the B string fret 3. Skip the low E string.`,Dsus2:`The D shape with your middle finger lifted, so the high e string rings open. Strum the top four strings.`,Dsus4:`Index on the G string fret 2, middle on the B string fret 3, ring on the high e string fret 3. Rock between D and Dsus4 for a classic sound.`,B7:`Middle on the A string fret 2, index on the D string fret 1, ring on the G string fret 2, pinky on the high e string fret 2. The B string stays open. Skip the low E string.`,E5:`Power chord. Index on the A string fret 2, middle on the D string fret 2, and strum only the three thickest strings. For A5, move it over: open A string plus fret 2 on the D and G strings.`});
 // Moving shapes: name, frets low E to high e, fingers (1 is the barre finger), barre [fret, from string, to string].
 var VO={C:[[`A shape`,[-1,3,5,5,5,3],[0,1,3,3,3,1],[3,1,5]],[`E shape`,[8,10,10,9,8,8],[1,3,4,2,1,1],[8,0,5]]],
 D:[[`C shape`,[-1,5,4,2,3,2],[0,4,3,1,2,1],[2,3,5]],[`A shape`,[-1,5,7,7,7,5],[0,1,3,3,3,1],[5,1,5]]],
@@ -792,12 +792,19 @@ var SKL=[
 [`t_nash`,`th`,2,`Nashville numbers`,`tk`,0,[`t_strings`],`Chords as numbers in a key: 1, 4 and 5 are major, 2m, 3m and 6m are minor. The Numbers page in Learn has a quiz.`],
 [`t_keyg`,`th`,2,`Chords in G and C`,`tk`,0,[`t_nash`],`Key of G: G Am Bm C D Em. Key of C: C Dm Em F G Am. Most songs in G use G, C, D and Em (1, 4, 5, 6m). Play each set in order.`],
 [`t_minor`,`th`,2,`Major vs minor shapes`,`tk`,0,[`c_e`,`c_a`],`A minor chord is the major chord with one note lowered by a fret. Play E then Em, A then Am, D then Dm, and notice which finger moves.`],
+[`t_tab`,`th`,2,`Reading tab`,`tk`,0,[`t_strings`],`Each line is a string: the thin e on top, the thick E at the bottom. Numbers are frets, read left to right. Numbers stacked on top of each other are played together, and the app writes the chord they make above them. Try the intro tab in Three Little Birds, then Upside Down.`],
+[`e_ear5`,`ear`,2,`Tune by ear`,`tk`,0,[`e_tune`],`Tune the low E with the tuner, then fret it at fret 5: that note should match the open A string. Fret 5 on A matches open D, fret 5 on D matches G, fret 4 on G matches B, and fret 5 on B matches the high e.`],
+[`c_slash`,`ch`,2,`Slash chords and walk-downs`,`tk`,0,[`c_c`,`c_g`],`C/E means a C chord with E as the lowest note. Slash chords make the bass walk between chords: G, G/F#, Em, or C, C/E, F in Let It Be. Play the bass note first and listen to it step.`],
+[`r_68`,`rh`,2,`6/8 time`,`tm`,70,[`r_34`],`Count 1 2 3 4 5 6, with the strongest beat on 1 and a lighter one on 4. Strum down on every count first, then down on 1 and 4 with lighter strums between. It gives songs a rolling, swaying feel.`],
+[`r_along`,`rh`,2,`Play along with a recording`,`tk`,0,[`r_thru`],`Open Tools, then Play along, load a song you know and set the speed to 75%. Play to the end without stopping, even when you miss a chord. Raise the speed when you can keep up.`],
 [`t_capo`,`th`,2,`Using a capo`,`tk`,0,[`c_g`],`Clamp the capo just behind a fret. Your shapes stay the same and everything sounds higher. The song sheet in Tools, Play along suggests capo spots.`],
 [`e_majmin`,`ear`,2,`Hear major vs minor`,`tk`,0,[`t_minor`],`Without looking, strum E or Em, A or Am (shuffle them, or ask a friend). Say whether it sounds bright (major) or dark (minor).`],
 [`e_chg`,`ear`,2,`Hear the chord change`,`tk`,0,[],`Put on a song you like and say “change” every time the chord changes. Most changes land on beat 1.`],
 [`e_str`,`ear`,2,`Changing strings`,`tk`,0,[`e_tune`],`Every 2 to 3 months, or when strings sound dull. Change one at a time, stretch the new string gently, and retune a few times.`],
 [`c_f`,`ch`,3,`F barre chord`,`ch`,`F`,[`c_feasy`]],
 [`c_bm`,`ch`,3,`Bm chord`,`ch`,`Bm`,[`c_feasy`]],
+[`c_fsm`,`ch`,3,`F#m barre (minor E shape)`,`ch`,`F#m`,[`c_f`]],
+[`c_thumb`,`ch`,3,`Thumb over the neck`,`tk`,0,[`c_feasy`],`Hook your thumb over the top of the neck to mute the thickest string, or to fret it, as in Sparks and D/F#. Keep your palm off the back of the neck so your fingers can still arch.`],
 [`c_pow`,`ch`,3,`Moving power chords`,`tk`,0,[`c_e5`,`t_notes`],`The two-finger shape slides anywhere. Root on the low E string: fret 3 is G5, fret 5 is A5, fret 7 is B5. Play G5, A5, B5, A5 with palm muting.`,[`rock`]],
 [`c_ebar`,`ch`,3,`E-shape barre anywhere`,`tk`,0,[`c_f`,`t_notes`],`Slide the full F shape up the neck. The fret of your index finger on the low E string names the chord: fret 3 is G, fret 5 is A.`],
 [`c_abar`,`ch`,3,`A-shape barre`,`tk`,0,[`c_bm`],`Barre the A string and up with your index finger and play the A shape above it. Fret 2 is B, fret 3 is C, fret 5 is D. Bm is the minor version.`],
@@ -850,11 +857,33 @@ function st(id){return SK[id]?SK[id].st||0:0}
 function ens(id){return SK[id]||(SK[id]={st:0,h:0,r:0,iv:0,due:0})}
 function mmss(s){return Math.floor(s/60)+`:`+String(s%60).padStart(2,`0`)}
 // Smooth on two different days: learning or shaky -> solid. Solid comes back after 1, 3, 7, 14, 30 days; smooth at 30 -> mastered. Two Roughs in a row drop a level.
-function grade(id,r){var s=ens(id),t=dn(),old=s.st;if(!s.st)s.st=1;
-if(r===2){s.r=0;if(s.st>=3){s.iv=Math.min((s.iv||0)+1,4);s.due=t+IV[s.iv];if(s.iv===4)s.st=4}else if(s.hd!==t){s.h=(s.h||0)+1;s.hd=t;if(s.h>=2){s.st=3;s.h=0;s.iv=0;s.due=t+IV[0]}}}
-else if(r===1){s.r=0;if(s.st>=3)s.due=t+1}
-else{s.r=(s.r||0)+1;if(s.r>=2){s.st=s.st>=3?2:1;s.h=0;s.r=0}if(s.st>=3)s.due=t+1}
+// Reviews of learned skills use FSRS 4.5 (Anki's scheduler, default weights): S = days until you'd recall it 90% of the time
+// (so the next review is S days out), D = 1-10, how hard this skill is for you. Learning a skill still takes Smooth on two different days.
+var FW=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+function fD0(g){return Math.min(10,Math.max(1,FW[4]-Math.exp(FW[5]*(g-1))+1))}
+function fR(e,S){return Math.pow(1+19/81*e/S,-.5)}
+function fsrs(s,g,t){if(!s.S){s.S=FW[g-1];s.D=fD0(g)}else{var R=fR(Math.max(0,t-(s.lr===undefined?t:s.lr)),s.S),D=s.D;
+s.S=g===1?Math.min(s.S,FW[11]*Math.pow(D,-FW[12])*(Math.pow(s.S+1,FW[13])-1)*Math.exp(FW[14]*(1-R))):s.S*(1+(11-D)*Math.pow(s.S,-FW[9])*(Math.exp(FW[10]*(1-R))-1)*(g===2?FW[15]:1)*Math.exp(FW[8]));
+s.D=Math.min(10,Math.max(1,FW[7]*fD0(4)+(1-FW[7])*(D-FW[6]*(g-3)*(10-D)/9)))}
+s.S=Math.max(.1,s.S);s.lr=t;s.due=t+Math.min(180,Math.max(1,Math.round(s.S)))}
+// Tempo skills climb: start 20 BPM under the target, +5 after each Smooth, -5 after a Rough. Only Smooth at the target counts toward Solid.
+function tgt(k){return k.k===`st`?k.x[1]:k.k===`tm`||k.k===`sc`?k.x:0}
+function curBpm(k){var T=tgt(k),s=SK[k.id],t=dn(),b;if(!T)return 0;b=s&&s.bpm?s.bpm:st(k.id)>=3?T:Math.max(50,T-20);
+// a skill stuck for two weeks drops 10 BPM (once a week at most) for a fresh run at it
+return stuck(k,t)&&!(t-(s.v||-99)<7)?Math.max(40,b-10):b}
+function stuck(k,t){var s=SK[k.id];return!!s&&(s.st===1||s.st===2)&&t-(s.t0||t)>=14&&(s.hx||[]).slice(-5).indexOf(2)<0}
+var GH=[];try{GH=JSON.parse(sg(`gp_hist`)||`[]`)||[]}catch(e){GH=[]}
+function grade(id,r){var s=ens(id),t=dn(),old=s.st,k=SKI[id],T=tgt(k),b=curBpm(k);if(!s.st)s.st=1;if(s.t0===undefined)s.t0=t;
+s.hx=(s.hx||[]).concat(r).slice(-8);GH.push([t,r]);GH=GH.slice(-60);ss(`gp_hist`,JSON.stringify(GH));
+if(T){if(b<(s.bpm||b))s.v=t;s.bpm=r===2?Math.min(T,b+5):r===0?Math.max(40,b-5):b}
+var atT=!T||b>=T;
+if(s.st>=3){fsrs(s,r+1,t);if(r===0){s.r=(s.r||0)+1;if(s.r>=2){s.st=2;s.h=0;s.r=0}}else{s.r=0;s.st=s.S>=30?4:3}}
+else if(r===2){s.r=0;if(atT&&s.hd!==t){s.h=(s.h||0)+1;s.hd=t;if(s.h>=2){s.st=3;s.h=0;fsrs(s,3,t)}}}
+else if(r===1)s.r=0;
+else{s.r=(s.r||0)+1;if(s.r>=2){s.st=1;s.h=0;s.r=0}}
 saveSK();return[old,s.st]}
+// Skills learned before FSRS keep their review dates: their stability is seeded from the old 1-3-7-14-30 ladder.
+Object.keys(SK).forEach(function(id){var s=SK[id];if(s&&s.st>=3&&!s.S){s.S=IV[s.iv||0];s.D=5;s.lr=(s.due||dn())-s.S}});
 function open(id){var k=SKI[id];return k.q.every(function(q){return st(q)>=(k.k===`cg`?1:3)})}
 function level(){for(var l=1;l<3;l++)if(SKL.some(function(r){return r[2]===l&&st(r[0])<3}))return l;return 3}
 function goalSong(){var g=prof&&prof.goal;return SONGS.filter(function(s){return s.n===g})[0]||null}
@@ -862,7 +891,7 @@ function songSkills(s){var o=[];function add(i){if(i&&o.indexOf(i)<0)o.push(i)}s
 function songProg(s,sk){var k=songSkills(s);return k.length?Math.round(100*k.filter(function(i){return (sk?sk[i]&&sk[i].st||0:st(i))>=3}).length/k.length):0}
 function ready(s){return s.c.filter(function(c){return CHS[c]&&st(CHS[c])>=1}).length/s.c.length}
 function chipName(k){return k.k===`ch`?k.x:k.k===`cg`?k.x.join(` ↔ `):k.n}
-function skSub(k){return k.k===`ch`?`Form it and check for buzz`:k.k===`cg`?`One-minute changes`:k.k===`st`?`${k.x[1]} BPM with the metronome`:k.k===`tm`||k.k===`sc`?`${k.x} BPM with the metronome`:AREAS[k.a]}
+function skSub(k){return k.k===`ch`?`Form it and check for buzz`:k.k===`cg`?`One-minute changes`:tgt(k)?`${curBpm(k)} BPM with the metronome${curBpm(k)<tgt(k)?`, goal ${tgt(k)}`:``}`:AREAS[k.a]}
 function plan(m){
 var t=dn(),S=goalSong(),need=S?songSkills(S):[],all=SKL.map(function(r){return SKI[r[0]]}),used={};
 function score(k){var s=k.l*100+k.i/10;if(need.indexOf(k.id)>-1)s-=150;if(prof&&k.g.some(function(g){return prof.sty.indexOf(g)>-1}))s-=40;return s}
@@ -872,23 +901,28 @@ var prog=all.filter(function(k){var s=st(k.id);return s===1||s===2}).sort(by),
 fresh=all.filter(function(k){return st(k.id)===0&&open(k.id)}).sort(by),
 due=all.filter(function(k){return st(k.id)>=3&&SK[k.id].due<=t}).sort(function(a,b){return SK[a.id].due-SK[b.id].due}),
 // at most 4 skills in progress, so new ones don't pile up
-pool=prog.concat(prog.length<4?fresh:[]),F=[],R=[],X=null,i;
+// how many skills may be in progress follows your recent success: around 85% is the learning sweet spot
+gh=GH.slice(-20),ok=gh.length>=8?gh.filter(function(x){return x[1]>=1}).length/gh.length:.75,cap=ok>=.85?5:ok<.6?3:4,
+last=gh.length?GH.filter(function(x){return x[0]===gh[gh.length-1][0]}):[],rough=last.length>=2&&gh[gh.length-1][0]>=t-3&&last.filter(function(x){return x[1]===0}).length/last.length>=.5,
+pool=prog.concat(prog.length<cap?fresh:[]),F=[],R=[],X=null,W=null,i;
 for(i=0;i<(m>=30?2:1);i++){var r=take(due);if(r)R.push(r)}
 var a=take(pool);if(a)F.push(a);
-if(m>=20||!R.length){var b=take(pool,a&&a.a)||take(pool);if(b)F.push(b)}
+if(!rough&&(m>=20||!R.length)){var b=take(pool,a&&a.a)||take(pool);if(b)F.push(b)}
+// after a rough session: one new thing, and finish on something you already play well
+if(rough)W=take(all.filter(function(k){return st(k.id)>=3}).sort(function(x,y){return SK[y.id].S-SK[x.id].S}));
 if(m>=30)X=take(pool.filter(function(k){return k.a===`th`||k.a===`ear`}))||take(pool);
 var song=S&&ready(S)>=.5?S:SONGS.filter(function(s){return ready(s)===1}).sort(function(x,y){return songProg(y)-songProg(x)})[0]||null;
 function mk(k,w){var s=st(k.id),rv=s>=3;return{k:`sk`,id:k.id,n:k.n,w:w,tag:rv?`Review`:s?`Keep going`:`New`,ic:rv?IC.rv:IC[k.a],bg:rv?BG.rv:BG[k.a],sub:skSub(k)}}
-var items=F.map(function(k){return mk(k,2)}).concat(X?[mk(X,1)]:[]).concat(R.map(function(k){return mk(k,1)})),
+var items=F.map(function(k){return mk(k,2)}).concat(X?[mk(X,1)]:[]).concat(R.map(function(k){return mk(k,1)})).concat(W?[Object.assign(mk(W,1),{tag:`Easy win`})]:[]),
 wu=m>=20?3:2,sm=song?(m>=30?7:m>=20?5:2):0,rem=m-wu-sm,tw=0,sum=wu+sm;
 items.forEach(function(x){tw+=x.w});items.forEach(function(x){x.m=Math.max(1,Math.round(rem*x.w/tw));sum+=x.m});
 if(items.length)items[0].m+=m-sum;else if(song)sm+=m-sum;else wu=m;
 var w=WU[t%WU.length],steps=[{k:`wu`,id:w[0],n:w[1],m:wu,ic:IC.wu,bg:BG.wu,sub:`Warm-up`}].concat(items);
 if(song)steps.push({k:`song`,id:song.n,n:song.n,m:sm,ic:IC.song,bg:BG.song,sub:`${song.s[0][0]}: ${song.s[0][1].join(` `)}, slowly`});
-var why=``;if(F[0])why=need.indexOf(F[0].id)>-1&&S?`${F[0].n} gets you closer to ${S.n}.`:`${F[0].n} is your next step in ${AREAS[F[0].a].toLowerCase()}.`;if(R[0])why+=` ${R[0].n} is due for review.`;
+var why=``;if(F[0])why=need.indexOf(F[0].id)>-1&&S?`${F[0].n} gets you closer to ${S.n}.`:`${F[0].n} is your next step in ${AREAS[F[0].a].toLowerCase()}.`;if(F[0]&&stuck(F[0],t))why+=tgt(F[0])?` It’s been tricky for two weeks, so it’s back to a slower tempo.`:` It’s been tricky for two weeks: go slower, one part at a time.`;if(rough)why+=` Last session was tough, so today is lighter and ends on something you already play well.`;if(R[0])why+=` ${R[0].n} is due for review.`;
 return{steps:steps,why:why}}
 function place(lv){var t=dn(),ids=lv===1?[`c_em`,`c_am`,`c_d`,`c_g`,`c_c`,`c_e`,`c_a`,`x_em_am`,`x_g_c`,`x_d_g`,`r_count`,`r_p0`,`r_p1`,`p_hold`,`p_open`,`t_strings`,`t_fingers`,`e_tune`,`e_post`]:lv===2?SKL.filter(function(r){return r[2]===1}).map(function(r){return r[0]}).concat([`c_a7`,`c_d7`,`c_e7`,`c_g7`,`c_asus2`,`c_cmaj7`,`c_fmaj7`,`c_em7`,`r_p3`,`r_mute`,`p_arp`,`l_pent`,`t_capo`]):[];
-ids.forEach(function(id,i){if(st(id)<3)SK[id]={st:3,h:0,r:0,iv:0,due:t+1+i%7}});saveSK()}
+ids.forEach(function(id,i){if(st(id)<3)SK[id]={st:3,h:0,r:0,iv:0,due:t+1+i%7,S:1+i%7,D:5,lr:t}});saveSK()}
 // ---- Screens ----
 var GEAR=`<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/></svg>`;
 function stepRow(s,i){return `<div class='stp' style='animation-delay:${i*40}ms'><span class='ic' style='background:${s.bg}' aria-hidden='true'>${s.ic}</span><div><b>${s.n}${s.tag?`<span class='tag'>${s.tag}</span>`:``}</b><small>${s.sub}</small></div><span class='m'>${s.m} min</span></div>`}
@@ -902,9 +936,9 @@ var off=(d.getDay()+6)%7,dots=``,i,x,k;for(i=0;i<7;i++){x=new Date(d.getFullYear
 h+=`<div class='row sb' style='margin-top:20px'><h2 style='margin:0'>This week</h2><span class='mu'>${streak()?`🔥 ${streak()}-day streak`:`Start your streak today`}</span></div><div class='days' aria-label='Days practiced this week'>${dots}</div>`;
 return h}
 var sess=null,oc={n:0,left:0,iv:null};
-function stepBpm(s){var k=s.k===`sk`?SKI[s.id]:null;bpm=k?(k.k===`st`?k.x[1]:k.k===`tm`||k.k===`sc`?k.x:bpm):s.k===`song`?60:bpm}
+function stepBpm(s){var k=s.k===`sk`?SKI[s.id]:null;bpm=k?(curBpm(k)||bpm):s.k===`song`?60:bpm}
 function startSess(){var P=plan(mins);sess={steps:P.steps,i:0,res:[],left:P.steps[0].m*60,run:false,end:0,iv:null};stepBpm(sess.steps[0]);tab=`sess`;render();window.scrollTo(0,0)}
-function skHow(k){return k.k===`ch`?CTIP[k.x]||``:k.k===`cg`?`Switch between ${k.x[0]} and ${k.x[1]} for one minute and count every clean change. Aim for ${CGT}.`:k.k===`st`?PT[k.x[0]].d+` Strum it on any chord you know at ${k.x[1]} BPM.`:k.h}
+function skHow(k){return k.k===`ch`?CTIP[k.x]||``:k.k===`cg`?`Switch between ${k.x[0]} and ${k.x[1]} for one minute and count every clean change. Aim for ${CGT}.`:k.k===`st`?PT[k.x[0]].d+` Strum it on any chord you know at ${curBpm(k)} BPM.`:k.h}
 function ocBox(k){var b=SK[k.id]&&SK[k.id].b||0;return `<div class='card'><div class='row sb'><b>One-minute changes</b><span class='mu'>Best: ${b}</span></div><p><button class='btn go' id='oc-go'>Start 1 minute</button></p><div class='row'><input id='oc-n' class='inp' type='number' inputmode='numeric' min='0' max='200' aria-label='Clean changes' placeholder='Clean changes' style='margin:0'><button class='btn' id='oc-s'>Save</button></div><p class='mu' id='oc-m' role='status'></p></div>`}
 function stepBody(s){var h=``,k;
 if(s.k===`wu`)return `<div data-an='${s.id}'>${anBox(s.id)}</div><p class='mu'>Copy what you see, slowly and relaxed.</p>`;
@@ -934,13 +968,13 @@ function ocStart(){ocStop();oc.left=60;var b=$(`#oc-go`);b.textContent=`60s`;oc.
 function ocSave(){var s=sess.steps[sess.i],n=parseInt($(`#oc-n`).value,10),k;if(!(n>=0&&n<=200)){$(`#oc-m`).textContent=`Enter a number.`;return}k=ens(s.id);if(n>(k.b||0))k.b=n;saveSK();
 var r=n>=CGT?2:n>=Math.round(CGT*.6)?1:0;document.querySelectorAll(`[data-rate]`).forEach(function(x){x.classList.toggle(`sug`,+x.getAttribute(`data-rate`)===r)});
 $(`#oc-m`).textContent=`${n} clean changes. Suggested rating: ${[`Rough`,`Getting there`,`Smooth`][r]}.`}
-function nextStep(r){navDir=1;sess.was=undefined;var s=sess.steps[sess.i];if(r!==undefined&&s.k===`sk`){(sess.snap=sess.snap||{})[sess.i]={sk:SK[s.id]?JSON.stringify(SK[s.id]):null,r:r,res:sess.res.length};var c=grade(s.id,r);sess.res.push({n:s.n,a:c[0],b:c[1],id:s.id});if(c[1]>=3&&c[1]>c[0])milestone(s.n,c[1])}
+function nextStep(r){navDir=1;sess.was=undefined;var s=sess.steps[sess.i];if(r!==undefined&&s.k===`sk`){(sess.snap=sess.snap||{})[sess.i]={sk:SK[s.id]?JSON.stringify(SK[s.id]):null,r:r,res:sess.res.length,gh:GH.length};var c=grade(s.id,r);sess.res.push({n:s.n,a:c[0],b:c[1],id:s.id});if(c[1]>=3&&c[1]>c[0])milestone(s.n,c[1])}
 clearInterval(sess.iv);ocStop();metStop();sess.i++;
 if(sess.i>=sess.steps.length){logDay();tab=`done`;render();window.scrollTo(0,0);return}
 var ns=sess.steps[sess.i];sess.left=ns.m*60;sess.run=false;stepBpm(ns);render();window.scrollTo(0,0)}
 // Going back undoes that step's rating, so rating it again counts once.
 function prevStep(){if(!sess||!sess.i)return;clearInterval(sess.iv);ocStop();metStop();sess.i--;var s=sess.steps[sess.i],sn=sess.snap&&sess.snap[sess.i];sess.was=undefined;
-if(sn){if(sn.sk)SK[s.id]=JSON.parse(sn.sk);else delete SK[s.id];saveSK();sess.res.length=sn.res;sess.was=sn.r;delete sess.snap[sess.i]}
+if(sn){if(sn.sk)SK[s.id]=JSON.parse(sn.sk);else delete SK[s.id];saveSK();GH.length=Math.min(GH.length,sn.gh);ss(`gp_hist`,JSON.stringify(GH));sess.res.length=sn.res;sess.was=sn.r;delete sess.snap[sess.i]}
 sess.left=s.m*60;sess.run=false;stepBpm(s);navDir=-1;render();window.scrollTo(0,0)}
 function logDay(){if(days.indexOf(today())<0){days.push(today());ss(`gp_days`,JSON.stringify(days))}}
 function endSess(){clearInterval(sess.iv);ocStop();metStop();if(sess.res.length)logDay();sess=null;tab=`home`;render();window.scrollTo(0,0)}
@@ -960,7 +994,7 @@ function learn_(){var sol=SKL.filter(function(r){return st(r[0])>=3}).length,h=`
 h+=`<div class='refs'>${[[`chords`,`M5 4h14v16H5zM5 9.3h14M5 14.7h14M9.7 4v16M14.3 4v16`,`Chord library`],[`strum`,`M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4`,`Strumming`],[`warm`,`M12 3c.5 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2 1-3.5 2-4.5.3 1.500 1 2.200 1.800 2.500C10 9 10.500 5.500 12 3z`,`Warm-ups`],[`scale`,`M3 20h4.500v-5H12v-5h4.500V5H21`,`Scale`],[`nums`,`M10 4L8 20M16 4l-2 16M4 9h16M4 15h16`,`Numbers`],[`caged`,`M3 12h18M3 6h18M3 18h18M8 4v16M16 4v16`,`CAGED`],[`links`,`M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7L12 19`,`Where to learn`]].map(function(r){return `<button data-t='${r[0]}'>${TB}<path d='${r[1]}'/></svg>${r[2]}</button>`}).join(``)}</div>`;
 Object.keys(AREAS).forEach(function(a){var L=SKL.filter(function(r){return r[1]===a}),n=L.filter(function(r){return st(r[0])>=3}).length;
 h+=`<h2>${AREAS[a]} <span class='mu'>${n}/${L.length}</span></h2><div class='card list'>`+L.map(function(r){var k=SKI[r[0]],s=st(k.id),lk=!s&&!open(k.id);
-return `<details class='sk'${openSk===k.id?` open`:``}><summary><span class='dot s${s}' aria-hidden='true'></span><span class='nm'>${k.n}</span><span class='mu'>${lk?`🔒 `:``}${STG[s]}</span></summary><div><p class='mu'>${LV[k.l]}${k.q.length?` · after ${k.q.map(function(q){return SKI[q].n}).join(`, `)}`:``}</p>${k.k===`ch`?`<div class='grid g1'>${chordCard(k.x)}</div>`:``}<p>${skHow(k)}</p><div class='seg'>${s<3?`<button data-know='${k.id}'>I already know this</button>`:``}${s?`<button data-reset='${k.id}'>Start over</button>`:``}</div></div></details>`}).join(``)+`</div>`});
+return `<details class='sk'${openSk===k.id?` open`:``}><summary><span class='dot s${s}' aria-hidden='true'></span><span class='nm'>${k.n}</span><span class='mu'>${lk?`🔒 `:``}${s>=3?(function(d){return d<=0?`Review today`:d===1?`Review tomorrow`:`Review in ${d} days`})(SK[k.id].due-dn()):tgt(k)&&s?`${curBpm(k)} of ${tgt(k)} BPM`:STG[s]}</span></summary><div><p class='mu'>${LV[k.l]}${k.q.length?` · after ${k.q.map(function(q){return SKI[q].n}).join(`, `)}`:``}</p>${k.k===`ch`?`<div class='grid g1'>${chordCard(k.x)}</div>`:``}<p>${skHow(k)}</p><div class='seg'>${s<3?`<button data-know='${k.id}'>I already know this</button>`:``}${s?`<button data-reset='${k.id}'>Start over</button>`:``}</div></div></details>`}).join(``)+`</div>`});
 return h}
 var tool=`tuner`;
 function met_(){return `<h1>Metronome</h1><p class='mu'>Start slow. Add 5 BPM after four clean bars in a row.</p>`+met()}
@@ -1140,7 +1174,7 @@ if(g(`#nx`)){nextStep();return}
 if(g(`#oc-go`)){ocStart();return}
 if(g(`#oc-s`)){ocSave();return}
 if(g(`[data-goal]`)){prof.goal=SONGS[+x.getAttribute(`data-goal`)].n;saveProf();render();window.scrollTo(0,0);return}
-if(g(`[data-know]`)){var id=x.getAttribute(`data-know`);SK[id]={st:3,h:0,r:0,iv:0,due:dn()+3};saveSK();openSk=id;render();return}
+if(g(`[data-know]`)){var id=x.getAttribute(`data-know`);SK[id]={st:3,h:0,r:0,iv:0,due:dn()+3,S:3,D:5,lr:dn()};saveSK();openSk=id;render();return}
 if(g(`[data-reset]`)){delete SK[x.getAttribute(`data-reset`)];saveSK();openSk=x.getAttribute(`data-reset`);render();return}
 if(g(`[data-sty]`)){var sy=x.getAttribute(`data-sty`),si=su.sty.indexOf(sy);if(si>-1)su.sty.splice(si,1);else su.sty.push(sy);x.setAttribute(`aria-pressed`,String(si<0));return}
 if(g(`[data-lv]`)){su.lv=+x.getAttribute(`data-lv`);document.querySelectorAll(`[data-lv]`).forEach(function(b){b.setAttribute(`aria-pressed`,String(+b.getAttribute(`data-lv`)===su.lv))});return}
@@ -1182,7 +1216,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261209-3',liveBuild=``;
+var BUILD='20261209-4',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
