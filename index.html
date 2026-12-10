@@ -97,6 +97,7 @@ summary{cursor:pointer;font-weight:600}
 .sec .bars{margin:4px 0}.sec .bar{padding:6px 2px}.sec .bar b{font-size:16px}
 .vid{border:0;padding:0;margin:0 0 8px}.vid summary{color:var(--ac);min-height:44px;display:flex;align-items:center}.vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:block}
 .ly{margin:14px 0 6px}.ly summary{font-weight:600;cursor:pointer;padding:8px 0}
+.neck{width:100%;height:auto;display:block}
 .tab{font:12px/1.35 ui-monospace,Menlo,monospace;white-space:pre;overflow-x:auto;margin:6px 0;padding:10px;background:var(--bg);border-radius:10px}.tab b{color:var(--ac);font-weight:700}
 .lyo{white-space:pre-wrap;font:15px/1.6 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;margin:8px 0 0}.lyo:empty{display:none}
 button{transition:transform .14s cubic-bezier(.2,.8,.2,1),opacity .14s,background-color .2s}
@@ -262,7 +263,8 @@ for(i=0;i<6;i++){f=c.f[i];var x=x0+(lefty?5-i:i)*dx;
 if(f<0)s+='<text x="'+x+'" y="23" text-anchor="middle" font-size="14" fill="var(--mu)">×</text>';
 else if(f===0)s+='<circle cx="'+x+'" cy="19" r="4" fill="none" stroke="var(--mu)" stroke-width="1.5"/>';
 else if(c.b&&f===c.b[0]&&c.n[i]===1){}
-else{var y=top+(f-base+.5)*fh;s+='<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="var(--ac)"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on)">'+c.n[i]+'</text>'}}
+else{var y=top+(f-base+.5)*fh;s+='<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="var(--ac)"/><text x="'+x+'" y="'+(y+4)+'" text-anchor="middle" font-size="10" font-weight="700" fill="var(--on)">'+c.n[i]+'</text>'}
+if(c.r&&f>=0&&c.r.indexOf(i)>-1)s+='<circle cx="'+x+'" cy="'+(f?top+(f-base+.5)*fh:19)+'" r="'+(f?9:6.5)+'" fill="none" stroke="var(--tx)" stroke-width="1.5"/>'}
 s+='<text x="50" y="122" text-anchor="middle" font-size="8" fill="var(--mu)">'+(lefty?"e B G D A E":"E A D G B e")+'</text></svg>';
 return s}
 function chordCard(n,c){return '<div class="ch"><b>'+n+'</b>'+dia(n,c&&c.f?c:0)+'</div>'}
@@ -278,7 +280,7 @@ function toggleMet(){if(tmr){metStop();return}try{ctx=ctx||new (window.AudioCont
 function setBpm(v){bpm=parseInt(v,10);$("#bv").textContent=bpm}
 var DAYN=[`Sun`,`Mon`,`Tue`,`Wed`,`Thu`,`Fri`,`Sat`],FULL=[`Sunday`,`Monday`,`Tuesday`,`Wednesday`,`Thursday`,`Friday`,`Saturday`];
 var CTIP={Em:`Middle finger on the A string fret 2, ring finger on the D string fret 2. Strum all six strings.`,Am:`Index on the B string fret 1, middle on the D string fret 2, ring on the G string fret 2. Skip the low E string.`,E:`The Em shape plus your index finger on the G string fret 1. Strum all six strings.`,A:`Three fingers side by side on fret 2 of the D, G and B strings. Skip the low E string.`,D:`Index on the G string fret 2, middle on the high e string fret 2, ring on the B string fret 3. Strum only the top four strings.`,G:`Index on the A string fret 2, middle on the low E string fret 3, ring on the high e string fret 3. Strum all six strings.`,C:`Index on the B string fret 1, middle on the D string fret 2, ring on the A string fret 3. Skip the low E string.`,Dm:`Index on the high e string fret 1, middle on the G string fret 2, ring on the B string fret 3. Strum only the top four strings.`,A7:`Middle on the D string fret 2 and ring on the B string fret 2. The G and high e strings stay open. Skip the low E string.`,D7:`Index on the B string fret 1, middle on the G string fret 2, ring on the high e string fret 2. Strum only the top four strings.`,E7:`The E shape with your ring finger lifted off the D string. Strum all six strings.`,Asus2:`Index on the D string fret 2 and middle on the G string fret 2. Strum the top five strings.`,G7:`Index on the high e string fret 1, middle on the A string fret 2, ring on the low E string fret 3. Strum all six strings.`,Cmaj7:`Middle on the D string fret 2 and ring on the A string fret 3. The G, B and high e strings stay open. Skip the low E string.`,Fmaj7:`Index on the B string fret 1, middle on the G string fret 2, ring on the D string fret 3. The high e string stays open. Strum only the top four strings.`,"F easy":`Lay your index finger flat across the B and high e strings at fret 1. Middle on the G string fret 2, ring on the D string fret 3. Strum only the top four strings. This is the stepping stone to the full F.`,F:`The full F barre. Lay your index finger flat across all six strings at fret 1. Middle on the G string fret 2, ring on the A string fret 3, pinky on the D string fret 3. Press with the bony side of your index finger, close to the fret. It takes weeks to sound clean, so keep using the easy F while it builds.`,Bm:`Barre your index finger across fret 2 from the A string to the high e string. Middle on the B string fret 3, ring on the D string fret 4, pinky on the G string fret 4. Skip the low E string.`};
-Object.assign(CTIP,{Em7:`The Em shape plus your ring finger on the B string fret 3. Strum all six strings.`,Cadd9:`Middle on the A string fret 3, index on the D string fret 2, ring on the B string fret 3. Skip the low E string.`,Dsus2:`The D shape with your middle finger lifted, so the high e string rings open. Strum the top four strings.`,Dsus4:`Index on the G string fret 2, middle on the B string fret 3, ring on the high e string fret 3. Rock between D and Dsus4 for a classic sound.`,B7:`Middle on the A string fret 2, index on the D string fret 1, ring on the G string fret 2, pinky on the high e string fret 2. The B string stays open. Skip the low E string.`,E5:`Power chord. Index on the A string fret 2, middle on the D string fret 2, and strum only the three thickest strings. For A5, move it over: open A string plus fret 2 on the D and G strings.`});
+Object.assign(CTIP,{"D (C shape)":`The C shape two frets up. Your index finger lies across the G and high e strings at fret 2, where C's open strings were. Skip the low E string.`,"G (D shape)":`The D shape five frets up. Index on the D string at fret 5, then the D shape above it on frets 7 and 8. Play only the top four strings.`,"A (G shape)":`The G shape two frets up. Your index finger bars the D, G and B strings at fret 2. It's a stretch, so start with the top four strings.`,Em7:`The Em shape plus your ring finger on the B string fret 3. Strum all six strings.`,Cadd9:`Middle on the A string fret 3, index on the D string fret 2, ring on the B string fret 3. Skip the low E string.`,Dsus2:`The D shape with your middle finger lifted, so the high e string rings open. Strum the top four strings.`,Dsus4:`Index on the G string fret 2, middle on the B string fret 3, ring on the high e string fret 3. Rock between D and Dsus4 for a classic sound.`,B7:`Middle on the A string fret 2, index on the D string fret 1, ring on the G string fret 2, pinky on the high e string fret 2. The B string stays open. Skip the low E string.`,E5:`Power chord. Index on the A string fret 2, middle on the D string fret 2, and strum only the three thickest strings. For A5, move it over: open A string plus fret 2 on the D and G strings.`});
 // Moving shapes: name, frets low E to high e, fingers (1 is the barre finger), barre [fret, from string, to string].
 var VO={C:[[`A shape`,[-1,3,5,5,5,3],[0,1,3,3,3,1],[3,1,5]],[`E shape`,[8,10,10,9,8,8],[1,3,4,2,1,1],[8,0,5]]],
 D:[[`C shape`,[-1,5,4,2,3,2],[0,4,3,1,2,1],[2,3,5]],[`A shape`,[-1,5,7,7,7,5],[0,1,3,3,3,1],[5,1,5]]],
@@ -523,6 +525,34 @@ var PRG=[[`1 4 5`,[0,3,4],`Blues, rock and country basics.`],[`1 5 6m 4`,[0,4,5,
 var nk=`G`,Q=null,qn=0,qc=0;
 function newQ(){var ks=Object.keys(KEYS),k=ks[Math.floor(Math.random()*ks.length)],d=Math.floor(Math.random()*6),t=Math.random()<.5?0:1,pool=t?NUM.slice(0,6):KEYS[k].slice(0,6),ans=t?NUM[d]:KEYS[k][d],o=[ans],c;while(o.length<4){c=pool[Math.floor(Math.random()*6)];if(o.indexOf(c)<0)o.push(c)}o.sort(function(){return Math.random()-.5});Q={k:k,d:d,t:t,ans:ans,o:o,pick:null}}
 function quizHTML(){if(!Q)newQ();var q=Q,h=`<p><b>${q.t?`In the key of ${q.k}, ${KEYS[q.k][q.d]} is which number?`:`In the key of ${q.k}, which chord is the ${NUM[q.d]}?`}</b></p><div class='seg'>`;q.o.forEach(function(x,i){h+=`<button data-q='${i}' aria-pressed='${q.pick!==null&&String(q.pick)===String(i)}'>${x}</button>`});h+=`</div>`;if(q.pick!==null){h+=`<p>${q.o[q.pick]===q.ans?`Correct.`:`Not quite. The answer is ${q.ans}.`}</p><p><button class='btn go' data-nq='1'>Next question</button></p>`}return h+`<p class='mu'>Score: ${qc} of ${qn}</p>`}
+// CAGED: the five open major shapes. k is the shape's own root (C=0), f its open frets (low E to high e),
+// o its open fingering, m its fingering once moved up (1 = the index finger barring where open strings were), b the barred strings, r the root strings.
+var CG={C:{k:0,f:[-1,3,2,0,1,0],o:[0,3,2,0,1,0],m:[0,4,3,1,2,1],b:[3,5],r:[1,4]},
+A:{k:9,f:[-1,0,2,2,2,0],o:[0,0,1,2,3,0],m:[0,1,3,3,3,1],b:[1,5],r:[1,3]},
+G:{k:7,f:[3,2,0,0,0,3],o:[2,1,0,0,0,3],m:[3,2,1,1,1,4],b:[2,4],r:[0,3,5]},
+E:{k:4,f:[0,2,2,1,0,0],o:[0,2,3,1,0,0],m:[1,3,4,2,1,1],b:[0,5],r:[0,2,5]},
+D:{k:2,f:[-1,-1,0,2,3,2],o:[0,0,0,1,3,2],m:[0,0,1,2,4,3],b:null,r:[2,4]}};
+var CGR={C:0,D:2,E:4,F:5,G:7,A:9};
+function caged(sh,root){var c=CG[sh],off=(root-c.k+12)%12;return{sh:sh,off:off,f:c.f.map(function(x){return x<0?-1:x+off}),n:off?c.m:c.o,b:off&&c.b?[off,c.b[0],c.b[1]]:undefined,r:c.r}}
+function cagedAll(root){return Object.keys(CG).map(function(k){return caged(k,root)}).sort(function(a,b){return a.off-b.off})}
+// shapes the skill tree practises
+[[`D (C shape)`,`C`,2],[`G (D shape)`,`D`,7],[`A (G shape)`,`G`,9]].forEach(function(x){CH[x[0]]=caged(x[1],x[2])});
+var cgk=`C`,cgs=0;
+function neckSVG(all,sel){var W=340,x0=22,fw=20,y0=26,dy=13,h=`<svg viewBox='0 0 ${W} 124' class='neck' role='img' aria-label='Fretboard map of the five shapes'>`,i,f;
+for(i=0;i<6;i++)h+=`<line x1='${x0}' y1='${y0+i*dy}' x2='${x0+15*fw}' y2='${y0+i*dy}' stroke='var(--mu)' stroke-width='1'/>`;
+for(f=0;f<=15;f++)h+=`<line x1='${x0+f*fw}' y1='${y0}' x2='${x0+f*fw}' y2='${y0+5*dy}' stroke='${f?`var(--bd)`:`var(--tx)`}' stroke-width='${f?1:3}'/>`;
+[3,5,7,9,12,15].forEach(function(n){h+=`<text x='${x0+(n-.5)*fw}' y='${y0+5*dy+18}' text-anchor='middle' font-size='9' fill='var(--mu)'>${n}</text>`});
+all.forEach(function(c,j){var on=j===sel,fr=c.f.filter(function(v){return v>=0}),lo=Math.min.apply(null,fr),hi=Math.max.apply(null,fr),cx=x0+((lo?lo-.5:0)+(hi-.5))/2*fw;
+h+=`<g opacity='${on?1:.28}'><text x='${cx}' y='12' text-anchor='middle' font-size='11' font-weight='700' fill='var(--ac)'>${c.sh}</text>`;
+c.f.forEach(function(v,s){if(v<0)return;var x=v?x0+(v-.5)*fw:x0-9,y=y0+(5-s)*dy,rt=c.r.indexOf(s)>-1;h+=`<circle cx='${x}' cy='${y}' r='5' fill='${rt?`var(--ac)`:`var(--card)`}' stroke='var(--ac)' stroke-width='1.6'/>`});h+=`</g>`});
+return h+`</svg>`}
+function caged_(){var all=cagedAll(CGR[cgk]),c=all[cgs]||all[0],h=`<h1>CAGED</h1><p class='mu'>Every major chord can be played with five shapes, named after the open chords C, A, G, E and D. Going up the neck they always come in that order, and each shape shares notes with the next one.</p>`;
+h+=`<div class='pill wide' role='group' aria-label='Chord'>${Object.keys(CGR).map(function(k){return `<button data-ck='${k}' aria-pressed='${k===cgk}'>${k}</button>`}).join(``)}</div>`;
+h+=`<div class='card'>${neckSVG(all,cgs)}</div>`;
+h+=`<div class='pill wide' role='group' aria-label='Shape'>${all.map(function(x,j){return `<button data-cs='${j}' aria-pressed='${j===cgs}'>${x.sh}</button>`}).join(``)}</div>`;
+h+=`<div class='grid g1'>${chordCard(`${cgk}, ${c.sh} shape`,c)}</div><p>${c.off?`The ${c.sh} shape moved up ${c.off} fret${c.off>1?`s`:``}. Your index finger lies across where its open strings used to be.`:`The open ${c.sh} shape.`} The ringed notes are the root, ${cgk}.</p>`;
+h+=`<h2>How to practise it</h2><div class='card'><p><b>1.</b> Play the five shapes of C in order, low to high, saying the shape name as you go.</p><p><b>2.</b> Find the root in each shape first, then build the chord around it.</p><p><b>3.</b> Pick two neighbouring shapes and switch between them. Notice the notes they share.</p><p><b>4.</b> Do the same for G, then any chord.</p></div>`;
+return h}
 function nash_(){
 var kc=KEYS[nk],h=`<h1>Nashville numbers</h1><p class='mu'>Instead of chord names, write each chord as its number in the key. The same song then works in any key, which is how session players talk about songs.</p>`;
 h+=`<div class='card'><p><b>How it works</b></p><p>Number the notes of the major scale 1 to 7. Each number also names the chord built on that note.</p><p>In a major key the chords are 1, 2m, 3m, 4, 5, 6m and 7°. The m means minor and ° means diminished. The 1, 4 and 5 are major.</p><p>Play 1 5 6m 4 in G and you get G D Em C. Play it in C and you get C G Am F. Same song, new key.</p></div>`;
@@ -771,6 +801,11 @@ var SKL=[
 [`c_pow`,`ch`,3,`Moving power chords`,`tk`,0,[`c_e5`,`t_notes`],`The two-finger shape slides anywhere. Root on the low E string: fret 3 is G5, fret 5 is A5, fret 7 is B5. Play G5, A5, B5, A5 with palm muting.`,[`rock`]],
 [`c_ebar`,`ch`,3,`E-shape barre anywhere`,`tk`,0,[`c_f`,`t_notes`],`Slide the full F shape up the neck. The fret of your index finger on the low E string names the chord: fret 3 is G, fret 5 is A.`],
 [`c_abar`,`ch`,3,`A-shape barre`,`tk`,0,[`c_bm`],`Barre the A string and up with your index finger and play the A shape above it. Fret 2 is B, fret 3 is C, fret 5 is D. Bm is the minor version.`],
+[`c_cshape`,`ch`,3,`C shape moved up`,`ch`,`D (C shape)`,[`c_c`,`c_feasy`]],
+[`c_dshape`,`ch`,3,`D shape moved up`,`ch`,`G (D shape)`,[`c_d`,`c_feasy`]],
+[`c_gshape`,`ch`,3,`G shape moved up`,`ch`,`A (G shape)`,[`c_ebar`]],
+[`c_caged`,`ch`,3,`CAGED: all five shapes of C`,`tk`,0,[`c_ebar`,`c_abar`,`c_cshape`,`c_dshape`,`c_gshape`],`Play C five ways, low to high: open C shape, A shape at fret 3, G shape at fret 5, E shape at fret 8, D shape at fret 10. The CAGED page in Learn shows each one.`],
+[`c_caged2`,`ch`,3,`CAGED: connect the shapes for G`,`tk`,0,[`c_caged`],`Play G with the E shape at fret 3, then the D shape at fret 5, the C shape at fret 7, the A shape at fret 10. Switch back and forth between each neighbouring pair.`],
 [`x_c_f`,`ch`,3,`C ↔ F changes`,`cg`,[`C`,`F`]],
 [`x_f_g`,`ch`,3,`F ↔ G changes`,`cg`,[`F`,`G`]],
 [`x_bm_g`,`ch`,3,`Bm ↔ G changes`,`cg`,[`Bm`,`G`]],
@@ -922,7 +957,7 @@ h+=`<p class='lab'><label for='su-g'>Song to work toward</label></p><select id='
 return h+`<button class='big go' id='su-go' style='margin-bottom:24px'>${prof?`Save`:`Start practicing`}</button>`}
 function saveSetup(){var nm=$(`#su-n`).value.trim(),first=!prof,up=prof&&su.lv>prof.lv;if(!nm){$(`#su-n`).focus();return}su.name=nm;su.goal=$(`#su-g`).value;prof=cleanProf(su);saveProf();if(first||up)place(prof.lv);su=null;tab=`home`;render();window.scrollTo(0,0)}
 function learn_(){var sol=SKL.filter(function(r){return st(r[0])>=3}).length,h=`<h1>Learn</h1><p class='mu'>${sol} of ${SKL.length} skills solid</p>`;
-h+=`<div class='refs'>${[[`chords`,`M5 4h14v16H5zM5 9.3h14M5 14.7h14M9.7 4v16M14.3 4v16`,`Chord library`],[`strum`,`M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4`,`Strumming`],[`warm`,`M12 3c.5 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2 1-3.5 2-4.5.3 1.500 1 2.200 1.800 2.500C10 9 10.500 5.500 12 3z`,`Warm-ups`],[`scale`,`M3 20h4.500v-5H12v-5h4.500V5H21`,`Scale`],[`nums`,`M10 4L8 20M16 4l-2 16M4 9h16M4 15h16`,`Numbers`],[`links`,`M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7L12 19`,`Where to learn`]].map(function(r){return `<button data-t='${r[0]}'>${TB}<path d='${r[1]}'/></svg>${r[2]}</button>`}).join(``)}</div>`;
+h+=`<div class='refs'>${[[`chords`,`M5 4h14v16H5zM5 9.3h14M5 14.7h14M9.7 4v16M14.3 4v16`,`Chord library`],[`strum`,`M8 4v16M4 16l4 4 4-4M16 20V4M12 8l4-4 4 4`,`Strumming`],[`warm`,`M12 3c.5 3.5 5.5 5.5 5.5 11a5.5 5.5 0 0 1-11 0c0-2 1-3.5 2-4.5.3 1.500 1 2.200 1.800 2.500C10 9 10.500 5.500 12 3z`,`Warm-ups`],[`scale`,`M3 20h4.500v-5H12v-5h4.500V5H21`,`Scale`],[`nums`,`M10 4L8 20M16 4l-2 16M4 9h16M4 15h16`,`Numbers`],[`caged`,`M3 12h18M3 6h18M3 18h18M8 4v16M16 4v16`,`CAGED`],[`links`,`M10 13a5 5 0 0 0 7.500.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.500-.5l-3 3a5 5 0 0 0 7 7L12 19`,`Where to learn`]].map(function(r){return `<button data-t='${r[0]}'>${TB}<path d='${r[1]}'/></svg>${r[2]}</button>`}).join(``)}</div>`;
 Object.keys(AREAS).forEach(function(a){var L=SKL.filter(function(r){return r[1]===a}),n=L.filter(function(r){return st(r[0])>=3}).length;
 h+=`<h2>${AREAS[a]} <span class='mu'>${n}/${L.length}</span></h2><div class='card list'>`+L.map(function(r){var k=SKI[r[0]],s=st(k.id),lk=!s&&!open(k.id);
 return `<details class='sk'${openSk===k.id?` open`:``}><summary><span class='dot s${s}' aria-hidden='true'></span><span class='nm'>${k.n}</span><span class='mu'>${lk?`🔒 `:``}${STG[s]}</span></summary><div><p class='mu'>${LV[k.l]}${k.q.length?` · after ${k.q.map(function(q){return SKI[q].n}).join(`, `)}`:``}</p>${k.k===`ch`?`<div class='grid g1'>${chordCard(k.x)}</div>`:``}<p>${skHow(k)}</p><div class='seg'>${s<3?`<button data-know='${k.id}'>I already know this</button>`:``}${s?`<button data-reset='${k.id}'>Start over</button>`:``}</div></div></details>`}).join(``)+`</div>`});
@@ -1051,8 +1086,8 @@ function milestone(n,lv){if(sb&&me&&G.g)sb.from(`posts`).insert({group_id:G.g.id
 // ---- Shell ----
 var TB=`<svg width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'>`;
 var TABS=[[`home`,`Practice`,TB+`<circle cx='12' cy='12' r='9'/><path d='M10 8.5l6 3.5-6 3.5z'/></svg>`],[`learn`,`Learn`,TB+`<path d='M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3z'/><path d='M21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z'/></svg>`],[`songs`,`Songs`,TB+`<path d='M9 18V5l11-2v13'/><circle cx='6' cy='18' r='3'/><circle cx='17' cy='16' r='3'/></svg>`],[`group`,`Group`,TB+`<circle cx='9' cy='8' r='3.5'/><path d='M2.5 20a6.5 6.5 0 0 1 13 0'/><path d='M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6.5 6.5 0 0 1 3.5 6'/></svg>`],[`tools`,`Tools`,TB+`<path d='M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6'/></svg>`]];
-var VIEWS={home:home_,sess:sess_,done:done_,setup:setup_,set:set_,learn:learn_,chords:chords_,strum:strum_,warm:warm_,scale:scale_,nums:nash_,links:links_,songs:songs_,tools:tools_,group:group_};
-var PARENT={chords:`learn`,strum:`learn`,warm:`learn`,scale:`learn`,nums:`learn`,links:`learn`,set:`home`,setup:`set`},PNAME={learn:`Learn`,home:`Practice`,set:`Settings`};
+var VIEWS={caged:caged_,home:home_,sess:sess_,done:done_,setup:setup_,set:set_,learn:learn_,chords:chords_,strum:strum_,warm:warm_,scale:scale_,nums:nash_,links:links_,songs:songs_,tools:tools_,group:group_};
+var PARENT={caged:`learn`,chords:`learn`,strum:`learn`,warm:`learn`,scale:`learn`,nums:`learn`,links:`learn`,set:`home`,setup:`set`},PNAME={learn:`Learn`,home:`Practice`,set:`Settings`};
 var lastTab=null,navDir=0,segPos={};
 function calm(){return matchMedia(`(prefers-reduced-motion: reduce)`).matches}
 var SPRING=`cubic-bezier(.32,.72,0,1)`;
@@ -1110,6 +1145,8 @@ if(g(`[data-reset]`)){delete SK[x.getAttribute(`data-reset`)];saveSK();openSk=x.
 if(g(`[data-sty]`)){var sy=x.getAttribute(`data-sty`),si=su.sty.indexOf(sy);if(si>-1)su.sty.splice(si,1);else su.sty.push(sy);x.setAttribute(`aria-pressed`,String(si<0));return}
 if(g(`[data-lv]`)){su.lv=+x.getAttribute(`data-lv`);document.querySelectorAll(`[data-lv]`).forEach(function(b){b.setAttribute(`aria-pressed`,String(+b.getAttribute(`data-lv`)===su.lv))});return}
 if(g(`#su-go`)){saveSetup();return}
+if(g(`[data-ck]`)){cgk=x.getAttribute(`data-ck`);cgs=0;render();return}
+if(g(`[data-cs]`)){cgs=+x.getAttribute(`data-cs`);render();return}
 if(g(`[data-tool]`)){tool=x.getAttribute(`data-tool`);render();return}
 if(g(`#rc-b`)){recToggle();return}
 if(g(`[data-sc]`)){seCycle(x.getAttribute(`data-sc`));hap();render();return}
@@ -1145,7 +1182,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261209-2',liveBuild=``;
+var BUILD='20261209-3',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
