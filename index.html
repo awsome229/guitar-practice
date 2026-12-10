@@ -883,7 +883,8 @@ else if(r===1)s.r=0;
 else{s.r=(s.r||0)+1;if(s.r>=2){s.st=1;s.h=0;s.r=0}}
 saveSK();return[old,s.st]}
 // Skills learned before FSRS keep their review dates: their stability is seeded from the old 1-3-7-14-30 ladder.
-Object.keys(SK).forEach(function(id){var s=SK[id];if(s&&s.st>=3&&!s.S){s.S=IV[s.iv||0];s.D=5;s.lr=(s.due||dn())-s.S}});
+// Tempo skills already in progress carry on at their target tempo, so no banked good day is lost.
+Object.keys(SK).forEach(function(id){var s=SK[id];if(s&&s.st>=3&&!s.S){s.S=IV[s.iv||0];s.D=5;s.lr=(s.due||dn())-s.S}if(s&&SKI[id]&&(s.st===1||s.st===2)&&!s.bpm&&tgt(SKI[id]))s.bpm=tgt(SKI[id])});
 function open(id){var k=SKI[id];return k.q.every(function(q){return st(q)>=(k.k===`cg`?1:3)})}
 function level(){for(var l=1;l<3;l++)if(SKL.some(function(r){return r[2]===l&&st(r[0])<3}))return l;return 3}
 function goalSong(){var g=prof&&prof.goal;return SONGS.filter(function(s){return s.n===g})[0]||null}
@@ -903,7 +904,7 @@ due=all.filter(function(k){return st(k.id)>=3&&SK[k.id].due<=t}).sort(function(a
 // at most 4 skills in progress, so new ones don't pile up
 // how many skills may be in progress follows your recent success: around 85% is the learning sweet spot
 gh=GH.slice(-20),ok=gh.length>=8?gh.filter(function(x){return x[1]>=1}).length/gh.length:.75,cap=ok>=.85?5:ok<.6?3:4,
-last=gh.length?GH.filter(function(x){return x[0]===gh[gh.length-1][0]}):[],rough=last.length>=2&&gh[gh.length-1][0]>=t-3&&last.filter(function(x){return x[1]===0}).length/last.length>=.5,
+last=gh.length?GH.filter(function(x){return x[0]===gh[gh.length-1][0]}):[],rough=last.length>=2&&gh[gh.length-1][0]>=t-3&&last.filter(function(x){return x[1]===0}).length/last.length>.5,
 pool=prog.concat(prog.length<cap?fresh:[]),F=[],R=[],X=null,W=null,i;
 for(i=0;i<(m>=30?2:1);i++){var r=take(due);if(r)R.push(r)}
 var a=take(pool);if(a)F.push(a);
@@ -919,7 +920,7 @@ items.forEach(function(x){tw+=x.w});items.forEach(function(x){x.m=Math.max(1,Mat
 if(items.length)items[0].m+=m-sum;else if(song)sm+=m-sum;else wu=m;
 var w=WU[t%WU.length],steps=[{k:`wu`,id:w[0],n:w[1],m:wu,ic:IC.wu,bg:BG.wu,sub:`Warm-up`}].concat(items);
 if(song)steps.push({k:`song`,id:song.n,n:song.n,m:sm,ic:IC.song,bg:BG.song,sub:`${song.s[0][0]}: ${song.s[0][1].join(` `)}, slowly`});
-var why=``;if(F[0])why=need.indexOf(F[0].id)>-1&&S?`${F[0].n} gets you closer to ${S.n}.`:`${F[0].n} is your next step in ${AREAS[F[0].a].toLowerCase()}.`;if(F[0]&&stuck(F[0],t))why+=tgt(F[0])?` It’s been tricky for two weeks, so it’s back to a slower tempo.`:` It’s been tricky for two weeks: go slower, one part at a time.`;if(rough)why+=` Last session was tough, so today is lighter and ends on something you already play well.`;if(R[0])why+=` ${R[0].n} is due for review.`;
+var why=``;if(F[0])why=need.indexOf(F[0].id)>-1&&S?`${F[0].n} gets you closer to ${S.n}.`:`${F[0].n} is your next step in ${AREAS[F[0].a].toLowerCase()}.`;if(F[0]&&stuck(F[0],t))why+=tgt(F[0])?` It’s been tricky for two weeks, so it’s back to a slower tempo.`:` It’s been tricky for two weeks: go slower, one part at a time.`;if(rough)why+=` Last session was tough, so today is lighter, with one skill you already play well.`;if(R[0])why+=` ${R[0].n} is due for review.`;
 return{steps:steps,why:why}}
 function place(lv){var t=dn(),ids=lv===1?[`c_em`,`c_am`,`c_d`,`c_g`,`c_c`,`c_e`,`c_a`,`x_em_am`,`x_g_c`,`x_d_g`,`r_count`,`r_p0`,`r_p1`,`p_hold`,`p_open`,`t_strings`,`t_fingers`,`e_tune`,`e_post`]:lv===2?SKL.filter(function(r){return r[2]===1}).map(function(r){return r[0]}).concat([`c_a7`,`c_d7`,`c_e7`,`c_g7`,`c_asus2`,`c_cmaj7`,`c_fmaj7`,`c_em7`,`r_p3`,`r_mute`,`p_arp`,`l_pent`,`t_capo`]):[];
 ids.forEach(function(id,i){if(st(id)<3)SK[id]={st:3,h:0,r:0,iv:0,due:t+1+i%7,S:1+i%7,D:5,lr:t}});saveSK()}
@@ -1216,7 +1217,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261209-4',liveBuild=``;
+var BUILD='20261209-5',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
