@@ -241,6 +241,7 @@ C7:{f:[-1,3,2,3,1,0],n:[0,3,2,4,1,0]},
 Dm9:{f:[-1,-1,0,2,1,0],n:[0,0,0,2,1,0]},
 "Fadd9/A":{f:[-1,0,3,2,1,3],n:[0,0,3,2,1,4]},
 "Fmaj7/A":{f:[-1,0,3,2,1,0],n:[0,0,3,2,1,0]},
+Bm7:{f:[-1,2,0,2,0,2],n:[0,1,0,2,0,3]},
 "Bm easy":{f:[-1,-1,4,4,3,2],n:[0,0,3,4,2,1]},
 "F#m":{f:[2,4,4,2,2,2],n:[1,3,4,1,1,1],b:[2,0,5]},
 B:{f:[-1,2,4,4,4,2],n:[0,1,2,3,4,1],b:[2,1,5]},
@@ -271,9 +272,9 @@ s+='<text x="50" y="122" text-anchor="middle" font-size="8" fill="var(--mu)">'+(
 return s}
 // z: a note under the diagram; the type check is because .map(chordCard) passes the array here
 function chordCard(n,c,z){return '<div class="ch"><b>'+n+'</b>'+dia(n,c&&c.f?c:0)+(typeof z==='string'?'<small class="ez">'+z+'</small>':'')+'</div>'}
-// hard chord -> easier chord that works in its place; song pages show the easier one right after it
-var EZ={F:`Fmaj7`,F6:`Fmaj7`,Bm:`Bm easy`,Dadd11:`D`,"D/F#":`D`};
-function songCards(s){var L=[],z={};s.c.forEach(function(c){var e=EZ[c];if(L.indexOf(c)<0)L.push(c);if(e){(z[e]=z[e]||[]).push(c);if(L.indexOf(e)<0&&s.c.indexOf(e)<0)L.push(e)}});
+// hard chord -> easier chord (or several) that works in its place; song pages show the easier one right after it
+var EZ={F:`Fmaj7`,F6:`Fmaj7`,Bm:[`Bm7`,`Bm easy`],Dadd11:`D`,"D/F#":`D`};
+function songCards(s){var L=[],z={};s.c.forEach(function(c){if(L.indexOf(c)<0)L.push(c);[].concat(EZ[c]||[]).forEach(function(e){(z[e]=z[e]||[]).push(c);if(L.indexOf(e)<0&&s.c.indexOf(e)<0)L.push(e)})});
 return L.filter(function(c){return(s.sh||{})[c]||CH[c]}).map(function(c){return chordCard(c,(s.sh||{})[c],z[c]&&`Easier ${z[c].join(`, `)}`)}).join(``)}
 function streak(ds){var set={},n=0,d=new Date();(ds||days).forEach(function(x){set[x]=1});
 function key(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
@@ -1228,7 +1229,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261214-4',liveBuild=``;
+var BUILD='20261214-5',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
