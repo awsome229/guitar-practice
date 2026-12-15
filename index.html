@@ -240,6 +240,7 @@ C7:{f:[-1,3,2,3,1,0],n:[0,3,2,4,1,0]},
 Dm9:{f:[-1,-1,0,2,1,0],n:[0,0,0,2,1,0]},
 "Fadd9/A":{f:[-1,0,3,2,1,3],n:[0,0,3,2,1,4]},
 "Fmaj7/A":{f:[-1,0,3,2,1,0],n:[0,0,3,2,1,0]},
+Bm7:{f:[-1,2,0,2,0,2],n:[0,1,0,2,0,3]},
 "F#m":{f:[2,4,4,2,2,2],n:[1,3,4,1,1,1],b:[2,0,5]},
 B:{f:[-1,2,4,4,4,2],n:[0,1,2,3,4,1],b:[2,1,5]},
 "G#m":{f:[4,6,6,4,4,4],n:[1,3,4,1,1,1],b:[4,0,5]}
@@ -451,11 +452,15 @@ A|------------------------------------------|
 E|------------------------------------------|`],
 parts:`Intro: E E F#m F#m / TAB0\nVerse 1: E / E / F#m / F#m / E / E F#m F#m / E E / F#m F#m / E E / F#m F#m\nChorus: E F#m / A B E F#m / A B E F#m / A B E F#m / A B E\nInstrumental: E E F#m F#m / TAB1 / E E F#m F#m / TAB2\nVerse 2: E / E / F#m / F#m E / E F#m F#m\nChorus: E F#m / A B E F#m / A B E F#m / A B E F#m / A B G#m F#m / G#m A B / E F#m / A B E F#m / A B E\nOutro: E E F#m F#m / TAB3 / E E F#m F#m / TAB4 / E E F#m F#m A E / TAB5 / F#m A E / TAB6`,
 x:`Two bars of E, two of F#m through the verses. The tab parts are those same E and F#m shapes with a few notes added on top.`},
+{n:`I’ll Be Alright`,a:`Foxwarren`,bpm:76,df:36,ug:`foxwarren/ill-be-alright-chords-2632827`,src:[1,15],c:[`G`,`Bm`,`Bm7`,`Am`,`D7`,`C`],pats:[[`Start with`,2]],
+st:[{n:`Folk pattern, as a starter`,p:`D-DU-UDU`,v:`Q6Ge7NrxTw0?start=213`,b:2}],s:[[`Verse`,[`G`,`Bm`,`Am`,`D7`]],[`Chorus`,[`C`,`Bm`,`Am`,`C`]]],
+parts:`Intro: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nVerse 1: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nChorus: C / Bm / Am C\nInstrumental: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nVerse 2: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nChorus: C / Bm / Am C G / C / Bm / Am C\nOutro: G Bm Am`,
+x:`Bm7 is an easier stand-in for Bm: three fingers, no barre. No chart lists this song’s strum, so start with the folk pattern and adjust it by ear.`},
 {n:`12-bar blues in A`,a:``,bpm:80,c:[`A7`,`D7`,`E7`],pats:[[`Start with`,1]],
 st:[{n:`Shuffle`,p:`D-UD-UD-UD-U`,v:`uKecmcV0A5Q?start=165`,b:3}],s:[[`Bars 1 to 4`,[`A7`,`A7`,`A7`,`A7`]],[`Bars 5 to 8`,[`D7`,`D7`,`A7`,`A7`]],[`Bars 9 to 12`,[`E7`,`D7`,`A7`,`E7`]]],
 parts:`12 bars: |A7|A7|A7|A7| / |D7|D7|A7|A7| / |E7|D7|A7|E7|`,x:`Not one song but the shape behind thousands of them. Loop it and make up riffs over it.`}
 ];
-var SG={"Viva la Vida":[`pop`,`rock`],"Hurt":[`folk`,`rock`],"San Luis":[`indie`,`folk`],"Skinny Love":[`indie`,`folk`],"Big Black Car (bonus)":[`indie`],"Knockin’ on Heaven’s Door":[`rock`,`folk`],"Horse with No Name":[`folk`],"Stand By Me":[`pop`],"Let It Be":[`pop`,`rock`],"Wagon Wheel":[`country`,`folk`],"Brown Eyed Girl":[`pop`,`rock`],"Sweet Home Alabama":[`rock`,`country`],"Three Little Birds":[`pop`],"Bad Moon Rising":[`rock`,`country`],"Zombie":[`rock`,`indie`],"Leaving on a Jet Plane":[`folk`],"Folsom Prison Blues":[`country`,`blues`],"Wonderwall":[`rock`,`pop`],"Riptide":[`indie`,`folk`,`pop`],"Sparks":[`indie`,`pop`],"Upside Down":[`pop`,`folk`],"Oh Yeah":[`indie`,`pop`],"12-bar blues in A":[`blues`,`rock`]};
+var SG={"Viva la Vida":[`pop`,`rock`],"Hurt":[`folk`,`rock`],"San Luis":[`indie`,`folk`],"Skinny Love":[`indie`,`folk`],"Big Black Car (bonus)":[`indie`],"Knockin’ on Heaven’s Door":[`rock`,`folk`],"Horse with No Name":[`folk`],"Stand By Me":[`pop`],"Let It Be":[`pop`,`rock`],"Wagon Wheel":[`country`,`folk`],"Brown Eyed Girl":[`pop`,`rock`],"Sweet Home Alabama":[`rock`,`country`],"Three Little Birds":[`pop`],"Bad Moon Rising":[`rock`,`country`],"Zombie":[`rock`,`indie`],"Leaving on a Jet Plane":[`folk`],"Folsom Prison Blues":[`country`,`blues`],"Wonderwall":[`rock`,`pop`],"Riptide":[`indie`,`folk`,`pop`],"Sparks":[`indie`,`pop`],"Upside Down":[`pop`,`folk`],"I’ll Be Alright":[`indie`,`folk`],"Oh Yeah":[`indie`,`pop`],"12-bar blues in A":[`blues`,`rock`]};
 SONGS.forEach(function(s){s.g=SG[s.n]||[];s.t=s.t||`Start slow, then work up to ${s.bpm} BPM.`});
 // Strum grid. One row per bar; labels count the beat (1 & / 1 & a / 1 e & a).
 var STL={2:[``,`&amp;`],3:[``,`&amp;`,`a`],4:[``,`e`,`&amp;`,`a`]};
@@ -1217,7 +1222,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261209-5',liveBuild=``;
+var BUILD='20261214-1',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
