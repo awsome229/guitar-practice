@@ -18,7 +18,7 @@ const USAGE = `node tools/web.mjs <command>
   check                          tests every song in the app; run after every change
   shot <out.png> [--light] [--js "go('songs')"]   app at iPhone size; --js runs first, what it returns is printed`;
 
-const launch = () => chromium.launch({ headless: true, channel: 'chromium' });
+const launch = () => chromium.launch({ headless: true, channel: 'chromium' }).catch(() => chromium.launch({ headless: true, channel: 'chrome' })); // or an installed Google Chrome
 const secs = t => t.split(':').reduce((a, b) => a * 60 + +b, 0);
 
 async function open(b, url, light = true) {
