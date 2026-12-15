@@ -1,0 +1,174 @@
+// Looks things up and checks the app with a real browser. Run `node tools/web.mjs` for the commands.
+import { chromium } from 'playwright-core';
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const UG = 'https://tabs.ultimate-guitar.com/tab/';
+const [cmd, ...args] = process.argv.slice(2);
+const flag = n => { const i = args.indexOf('--' + n); return i < 0 ? null : (args[i + 1] ?? ''); };
+const has = n => args.includes('--' + n);
+const USAGE = `node tools/web.mjs <command>
+  charts "song artist"           Ultimate Guitar versions, most ratings first
+  chart <path>                   chords, sections, strum, tabs, shapes of one version (never lyrics)
+  videos "song guitar lesson"    YouTube results
+  lesson <id> [--from 5:50 --to 7:00]   chapters, embeddable or not, and the lines where the strum is spelled out
+  text <url>                     visible text of any page (tempo sites, articles)
+  check                          tests every song in the app; run after every change
+  shot <out.png> [--light] [--js "go('songs')"]   app at iPhone size; --js runs first, what it returns is printed`;
+
+const launch = () => chromium.launch({ headless: true, channel: 'chromium' });
+const secs = t => t.split(':').reduce((a, b) => a * 60 + +b, 0);
+
+async function open(b, url, light = true) {
+  const p = await b.newPage();
+  if (light) await p.route('**/*', r => ['image', 'media', 'font'].includes(r.request().resourceType()) ? r.abort() : r.continue());
+  const r = await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 45000 });
+  if (!r || r.status() >= 400) throw new Error(`${url} answered ${r && r.status()}. Say so and use another source; don't work around a block.`);
+  return p;
+}
+
+function serve() {
+  const type = { html: 'text/html', js: 'text/javascript', png: 'image/png', webmanifest: 'application/json' };
+  const s = http.createServer((q, a) => {
+    const f = path.join(ROOT, path.normalize(new URL(q.url, 'http://x').pathname).replace(/\/$/, '/index.html'));
+    if (!f.startsWith(ROOT + path.sep) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { a.writeHead(404); return a.end(); }
+    a.writeHead(200, { 'content-type': type[f.split('.').pop()] || 'text/plain' }); fs.createReadStream(f).pipe(a);
+  });
+  return new Promise(ok => s.listen(0, '127.0.0.1', () => ok(s)));
+}
+
+async function withApp(b, fn) {
+  const s = await serve();
+  try {
+    const c = await b.newContext({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, colorScheme: has('light') ? 'light' : 'dark', serviceWorkers: 'block' });
+    const p = await c.newPage(), errors = [];
+    p.on('pageerror', e => errors.push(String(e)));
+    await p.goto(`http://127.0.0.1:${s.address().port}/`, { waitUntil: 'load' });
+    await p.evaluate(() => { prof = cleanProf({ name: 'Test', lv: 1, sty: ['indie'], goal: SONGS[0].n }); saveProf(); go('home'); });
+    const out = await fn(p);
+    if (errors.length) { console.error('Page errors:', errors); process.exitCode = 1; }
+    return out;
+  } finally { s.close(); s.closeAllConnections(); }
+}
+
+const commands = {
+  async charts(b) {
+    const p = await open(b, 'https://www.ultimate-guitar.com/search.php?search_type=title&value=' + encodeURIComponent(args[0]));
+    await p.waitForFunction(() => window.UGAPP?.store?.page?.data);
+    const rows = await p.evaluate(() => (UGAPP.store.page.data.results || []).filter(x => x.tab_url && /\/tab\//.test(x.tab_url) && x.type !== 'Official')
+      .sort((a, c) => (c.votes || 0) - (a.votes || 0)).slice(0, 25)
+      .map(x => `${x.type} v${x.version}  ${(x.rating || 0).toFixed(2)} (${x.votes || 0})  ${x.song_name} - ${x.artist_name}  ${x.tab_url.replace(/^.*\/tab\//, '')}`));
+    console.log(rows.join('\n') || 'Nothing found.');
+  },
+
+  async chart(b) {
+    const p = await open(b, args[0].startsWith('http') ? args[0] : UG + args[0]);
+    await p.waitForFunction(() => window.UGAPP?.store?.page?.data?.tab_view?.wiki_tab);
+    console.log(JSON.stringify(await p.evaluate(() => {
+      const { tab_view: tv, tab: t } = UGAPP.store.page.data;
+      // Ultimate Guitar's strum codes -> the app's letters
+      const S = { 1: 'D', 101: 'U', 202: '-', 203: '-', 201: 'x', 2: 'x', 102: 'z', 3: 'A', 103: 'B' };
+      const isTab = l => /^\s*[eBGDAEbgda]\s*[|:]?[-\d\w/\\~()^.|*]*-{2,}/.test(l);
+      const parts = [], tabs = [], notes = []; let cur, tb;
+      for (const l of (tv.wiki_tab.content || '').replace(/\r|\[\/?tab\]/g, '').split('\n')) {
+        if (isTab(l)) {
+          if (!tb) { tabs.push(tb = []); (cur ||= (parts.push({ n: 'Start', r: [] }), parts.at(-1))).r.push('TAB' + (tabs.length - 1)); }
+          tb.push(l.replace(/\[\/?ch\]/g, '').trimEnd()); continue;
+        }
+        tb = null;
+        const h = l.match(/^\s*\[([A-Za-z][^\]]{0,30})\]\s*$/);
+        if (h && !/\[ch\]/.test(l)) { parts.push(cur = { n: h[1], r: [] }); continue; }
+        const ch = s => [...s.matchAll(/\[ch\]([^[]*)\[\/ch\]/g)].map(m => m[1]).join(' ');
+        if (/\[ch\]/.test(l)) {
+          const bare = l.replace(/\[ch\][^[]*\[\/ch\]/g, '');
+          const row = bare.includes('|') ? '|' + l.split('|').map(ch).filter(Boolean).join('|') + '|' : ch(l);
+          const x = bare.match(/\bx\s?(\d)\b/i);
+          (cur ||= (parts.push({ n: 'Start', r: [] }), parts.at(-1))).r.push(row + (x ? ` (x${x[1]})` : ''));
+        } else if (/^\W*(tuning|capo|bpm|tempo|tune|strum)\b/i.test(l)) notes.push(l.trim().slice(0, 90)); // a lyric line is dropped, never printed
+      }
+      const shapes = {};
+      for (const [k, v] of Object.entries(tv.applicature || {})) if (v?.[0]) shapes[k] = { // low E to high e, as the app's CH wants them
+        f: v[0].frets.slice().reverse(), n: v[0].fingers.slice().reverse(), barre: (v[0].listCapos || []).map(c => [c.fret, 5 - c.lastString, 5 - c.startString]) };
+      const m = tv.meta || {};
+      return { song: t.song_name, artist: t.artist_name, src: [t.version, t.votes], rating: +(+t.rating).toFixed(2), capo: m.capo || 0, key: m.tonality, tuning: m.tuning?.value, notes,
+        strum: (tv.strummings || []).map(s => ({ n: s.part, bpm: s.bpm, b: s.is_triplet ? 3 : s.denuminator / 4, p: s.measures.map(x => S[x.measure] || `[${x.measure}]`).join('') })),
+        parts: parts.map(x => x.n + ': ' + x.r.join(' / ')), tabs: tabs.map(x => x.join('\n')), shapes };
+    }), null, 1));
+  },
+
+  async videos(b) {
+    const p = await open(b, 'https://www.youtube.com/results?search_query=' + encodeURIComponent(args[0]));
+    await p.waitForSelector('a[href*="/watch?v="]', { timeout: 20000 }); await p.waitForTimeout(1500);
+    console.log((await p.evaluate(() => {
+      const o = {};
+      document.querySelectorAll('a[href*="/watch?v="]').forEach(a => {
+        const id = a.href.match(/v=([\w-]{11})/)?.[1], t = (a.getAttribute('aria-label') || a.title || a.innerText).replace(/\s+/g, ' ').trim();
+        if (id && t.length > (o[id]?.length || 7)) o[id] = t.slice(0, 160);
+      });
+      return Object.entries(o).slice(0, 15).map(x => x.join('  '));
+    })).join('\n'));
+  },
+
+  async lesson(b) {
+    const p = await open(b, 'https://www.youtube.com/watch?v=' + args[0]);
+    await p.waitForFunction(() => window.ytInitialPlayerResponse?.videoDetails);
+    const d = await p.evaluate(() => { const r = ytInitialPlayerResponse, v = r.videoDetails; return { title: v.title, channel: v.author, views: v.viewCount, seconds: v.lengthSeconds, canEmbed: !!r.playabilityStatus?.playableInEmbed, chapters: (v.shortDescription || '').split('\n').filter(l => /\d:\d\d/.test(l)).slice(0, 25) }; });
+    console.log(JSON.stringify(d, null, 1));
+    await p.waitForTimeout(2500);
+    await p.locator('#description-inline-expander #expand').first().click({ timeout: 8000 }).catch(() => {});
+    const btn = p.locator('button', { hasText: /show transcript/i }).first();
+    if (!await btn.click({ timeout: 8000 }).then(() => true, () => false)) return console.log('No transcript: this lesson\'s strum can\'t be confirmed.');
+    const seg = 'ytd-transcript-segment-renderer,transcript-segment-view-model';
+    if (!await p.waitForSelector(seg, { timeout: 15000 }).then(() => true, () => false)) return console.log('Transcript did not load: this lesson\'s strum can\'t be confirmed.');
+    const lines = (await p.$$eval(seg, e => e.map(x => x.innerText.trim().split('\n').map(s => s.trim()).filter(Boolean)))).map(x => [x[0], x.at(-1)]);
+    const from = flag('from'), to = flag('to');
+    const pick = from ? lines.filter(x => secs(x[0]) >= secs(from) && secs(x[0]) <= (to ? secs(to) : 1e9))
+      : lines.filter(x => (x[1].match(/\b(down|up|miss|mute|chuck)s?\b/gi) || []).length > 1 || /strum/i.test(x[1]));
+    console.log(pick.map(x => `${x[0]} (${secs(x[0])}s)  ${x[1]}`).join('\n') || 'The teacher never spells the strum out.');
+  },
+
+  async text(b) {
+    const p = await open(b, args[0]); await p.waitForTimeout(2500);
+    console.log((await p.evaluate(() => document.body.innerText)).replace(/\n{3,}/g, '\n\n').slice(0, 5000));
+  },
+
+  async check(b) {
+    const r = await withApp(b, p => p.evaluate(() => {
+      const bad = [], seen = {};
+      SONGS.forEach((s, i) => {
+        const no = m => bad.push(`${s.n}: ${m}`);
+        (s.parts || '').split('\n').forEach(l => l.slice(l.indexOf(': ') + 2).replace(/\|/g, ' ').split(/ \/ | /).forEach(c => {
+          if (/^TAB\d*$/.test(c)) { if (!s.tabs?.[+c.slice(3)]) no(`${c} has no tab`); }
+          else if (c && !(s.sh?.[c] || CH[c])) no(`no diagram for ${c}`);
+          else if (c && !s.c.includes(c)) no(`${c} is missing from its chord list`);
+        }));
+        (s.st || []).forEach(q => {
+          if (!okPat(q.p) || q.p.length % q.b) no(`bad strum "${q.p}"`);
+          if (q.v) { if (!/^[\w-]{11}\?start=\d+$/.test(q.v)) no(`bad lesson "${q.v}"`); const id = q.v.slice(0, 11); if (seen[id] && seen[id] !== s.n) no(`lesson also used by ${seen[id]}`); seen[id] = s.n; }
+        });
+        if (SONGS.findIndex(x => x.n === s.n) !== i) no('is in the list twice');
+        if (!SG[s.n] && !s.u) no('has no styles in SG');
+        try { songHTML(s, i); stepBody({ k: 'song', id: s.n }); prof.goal = s.n; [10, 20, 30].forEach(plan); } catch (e) { no(e.message); }
+      });
+      Object.keys(VIEWS).filter(v => !['sess', 'done'].includes(v)).forEach(v => { try { go(v); } catch (e) { bad.push(`screen ${v}: ${e.message}`); } });
+      return { bad, order: SONGS.slice().sort((a, c) => songDiff(a) - songDiff(c)).map(s => `${diffName(songDiff(s)).padEnd(7)}${String(songDiff(s)).padEnd(6)}${s.n}${(s.st || []).some(q => q.v) ? '' : '   (no lesson)'}`) };
+    }));
+    console.log(r.order.join('\n') + '\n');
+    if (r.bad.length) { console.error('PROBLEMS\n' + r.bad.join('\n')); process.exitCode = 1; } else console.log(`All ${r.order.length} songs and every screen pass.`);
+  },
+
+  async shot(b) {
+    const out = path.resolve(args[0]), js = flag('js');
+    await withApp(b, async p => {
+      if (js) { const v = await p.evaluate(`(async()=>{${/\breturn\b/.test(js) ? js : js + ';'}})()`); if (v !== undefined) console.log(JSON.stringify(v, null, 1)); }
+      await p.waitForTimeout(1200); fs.mkdirSync(path.dirname(out), { recursive: true }); await p.screenshot({ path: out });
+    });
+    console.log('Saved ' + out);
+  },
+};
+
+if (!commands[cmd] || (!['check'].includes(cmd) && !args[0])) { console.log(USAGE); process.exit(cmd ? 1 : 0); }
+const browser = await launch();
+try { await commands[cmd](browser); } catch (e) { console.error(String(e.message || e)); process.exitCode = 1; } finally { await browser.close(); }
