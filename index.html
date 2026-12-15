@@ -89,6 +89,7 @@ summary{cursor:pointer;font-weight:600}
 .pt [data-sc]{cursor:pointer}.pt.ed .a{min-height:44px;display:flex;align-items:center;justify-content:center}
 .pt.dense{gap:2px}.pt.dense .a{font-size:17px}.pt.dense .c{font-size:10px}
 .h3{font:600 17px var(--f);margin:16px 0 4px}
+.ez{display:block;font:600 11px/1.3 var(--f);color:var(--ac);margin:2px 0 4px}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.g4 .ch{padding:4px 2px}.g4 .ch b{font-size:13px}
 .sec{margin:10px 0 2px}.sec>b{display:block;font-size:14px;margin-bottom:4px}.sec>.mu{display:block}
 .brow{display:flex;align-items:center;gap:8px}.brow .bars{flex:1}
@@ -268,7 +269,12 @@ else{var y=top+(f-base+.5)*fh;s+='<circle cx="'+x+'" cy="'+y+'" r="6.5" fill="va
 if(c.r&&f>=0&&c.r.indexOf(i)>-1)s+='<circle cx="'+x+'" cy="'+(f?top+(f-base+.5)*fh:19)+'" r="'+(f?9:6.5)+'" fill="none" stroke="var(--tx)" stroke-width="1.5"/>'}
 s+='<text x="50" y="122" text-anchor="middle" font-size="8" fill="var(--mu)">'+(lefty?"e B G D A E":"E A D G B e")+'</text></svg>';
 return s}
-function chordCard(n,c){return '<div class="ch"><b>'+n+'</b>'+dia(n,c&&c.f?c:0)+'</div>'}
+// z: a note under the diagram; the type check is because .map(chordCard) passes the array here
+function chordCard(n,c,z){return '<div class="ch"><b>'+n+'</b>'+dia(n,c&&c.f?c:0)+(typeof z==='string'?'<small class="ez">'+z+'</small>':'')+'</div>'}
+// hard chord -> easier chord that works in its place; song pages show the easier one right after it
+var EZ={F:`Fmaj7`,F6:`Fmaj7`,Bm:`Bm7`,Dadd11:`D`,"D/F#":`D`};
+function songCards(s){var L=[],z={};s.c.forEach(function(c){var e=EZ[c];if(L.indexOf(c)<0)L.push(c);if(e){(z[e]=z[e]||[]).push(c);if(L.indexOf(e)<0&&s.c.indexOf(e)<0)L.push(e)}});
+return L.filter(function(c){return(s.sh||{})[c]||CH[c]}).map(function(c){return chordCard(c,(s.sh||{})[c],z[c]&&`Easier ${z[c].join(`, `)}`)}).join(``)}
 function streak(ds){var set={},n=0,d=new Date();(ds||days).forEach(function(x){set[x]=1});
 function key(d){return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()}
 if(!set[key(d)])d.setDate(d.getDate()-1);
@@ -328,11 +334,11 @@ var SONGS=[
 {n:`Viva la Vida`,a:`Coldplay`,capo:1,bpm:138,ug:`coldplay/viva-la-vida-chords-675427`,src:[2,21777],c:[`C`,`Dadd11`,`G`,`Em`,`Bm`],pats:[[`Start with`,4]],
 st:[{n:`Whole song`,p:`D-D-D-DU-U-UD-D-`,v:`dO7t54nT90U?start=335`,b:2}],s:[[`Main loop`,[`C`,`D`,`G`,`Em`]]],
 parts:`Intro: C Dadd11 G Em\nVerse 1: C Dadd11 / G Em / C Dadd11 / G Em\nInterlude: C Dadd11 G Em\nVerse 2: C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em\nChorus: C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / Bm Em\nInterlude: C Dadd11 G Em\nVerse 3: C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em\nChorus: C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / Bm Em\nBridge: C Em / Dadd11 Dadd11 / C Dadd11 G Em / C Dadd11 G Em\nChorus: C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / Bm Em\nOutro: C Dadd11 Bm Em / C Dadd11 Bm Em`,
-x:`One chord per bar. Plain D works in place of Dadd11 while you learn.`},
+x:`One chord per bar.`},
 {n:`Hurt`,a:`Johnny Cash`,bpm:90,ug:`johnny-cash/hurt-chords-89849`,src:[1,21960],c:[`Am`,`C`,`D`,`G`,`F`],pats:[[`Start with`,0]],
 st:[{n:`Intro, verse`,p:`DDU-----DDU-DDU-`,v:`Zdpg6gNcg98?start=206`,b:2},{n:`Chorus`,p:`D-D-D-DU`,v:`Zdpg6gNcg98?start=497`,b:2}],s:[[`Verse`,[`Am`,`C`,`D`,`Am`]],[`Chorus`,[`Am`,`F`,`C`,`G`]]],
 parts:`Intro: Am C D Am C D\nVerse 1: Am C D Am C D Am / C D Am C D Am / C D Am C D Am / C D Am C D G\nChorus: Am F C G / Am F C G / Am F G G / Am F G Am\nTransition: Am C D Am C D\nVerse 2: Am C D Am C D Am / C D Am C D Am / C D Am C D Am / C D Am C D G\nChorus: Am F C G / Am F C G / Am F G G / Am F G G\nOutro: Am F G G / Am F G`,
-x:`In the verse, pick the A and D strings for the downs and strum the ups. Fmaj7 is an easier stand-in for F.`},
+x:`In the verse, pick the A and D strings for the downs and strum the ups.`},
 {n:`San Luis`,a:`Gregory Alan Isakov`,capo:3,bpm:165,ug:`gregory-alan-isakov/san-luis-chords-2484519`,src:[1,1274],c:[`Em`,`G`,`C`,`D`,`Am`,`Bm`],pats:[[`Start with`,2]],
 st:[{n:`Main`,p:`D-D--UDU`,v:`nSc9iY5RqO4?start=140`,b:2},{n:`Or`,p:`D-DU-UDU`,v:`nSc9iY5RqO4?start=140`,b:2}],s:[[`Verse`,[`Em`,`G`,`C`,`G`]],[`Chorus`,[`D`,`Am`,`G`,`C`]]],
 parts:`Intro: Em G C / G C / Em G C / G C / G\nVerse: Em G C / G C\nChorus: D / Am G C G C G\nInterlude: Em G C G C / G\nVerse: Em G C / Em G C / D / Am G C / D / Am G C\nInterlude: Em G C G C / G\nVerse: Bm / C / Em G C / Bm / C / Em G C / Em G C / Em G C / Em G C / C G C / C G C\nChorus: D / Am G C`,x:``},
@@ -342,7 +348,7 @@ parts:`Intro: |Am|C|C|C| / |Am|C|C|C| / |Am|C|C|C| / |D6sus2|D6sus2|Am|Am C| / |
 x:`A shuffle: count each beat in three, and the downs ring longer than the ups. The original is in open C tuning; this version keeps standard tuning.`},
 {n:`Big Black Car (bonus)`,a:`Gregory Alan Isakov`,capo:3,bpm:110,ug:`gregory-alan-isakov/big-black-car-chords-1405519`,src:[3,1127],c:[`Am`,`G`,`F`,`C`,`Em`,`Dsus2`],pats:[[`Start with`,1]],
 st:[{n:`Main`,p:`D-UD-UD-UD-U`,v:`uKecmcV0A5Q?start=165`,b:3},{n:`Or`,p:`D-UD-U--UD-U`,b:3}],s:[[`Verse`,[`Am`,`G`,`F`,`C`]],[`Chorus`,[`G`,`C`,`G`,`Am`]]],
-parts:`Intro: Am G F C / Am G F C\nVerse 1: Am G F C / Am G F C / Am G F C / Am G F C / Am C G C / Am C G C\nVerse 2: Am G F C / Am G F C / Am G F C / Am G F C / Am C G C / Am C G C\nChorus: G C / G Am / Em C / G Am / Dsus2\nVerse 3: Am G F C / Am G F C / Am G F C / Am G F C / Am C G C / Am C G C\nBridge: G F C G / G F C G\nVerse 4: Am G F C / Am G F C / Am G F C / Am G F C / Am G F C / Am G F C / Am C G C / Am C G C / Am G F C / Am G F C`,x:`Fmaj7 is an easier stand-in for F.`},
+parts:`Intro: Am G F C / Am G F C\nVerse 1: Am G F C / Am G F C / Am G F C / Am G F C / Am C G C / Am C G C\nVerse 2: Am G F C / Am G F C / Am G F C / Am G F C / Am C G C / Am C G C\nChorus: G C / G Am / Em C / G Am / Dsus2\nVerse 3: Am G F C / Am G F C / Am G F C / Am G F C / Am C G C / Am C G C\nBridge: G F C G / G F C G\nVerse 4: Am G F C / Am G F C / Am G F C / Am G F C / Am G F C / Am G F C / Am C G C / Am C G C / Am G F C / Am G F C`,x:``},
 {n:`Knockin’ on Heaven’s Door`,a:`Bob Dylan`,bpm:70,ug:`bob-dylan/knockin-on-heavens-door-chords-66559`,src:[2,17790],c:[`G`,`D`,`Am`,`C`],pats:[[`Start with`,2]],
 st:[{n:`G and D (half a bar each)`,p:`D---D-DU`,v:`zoPj5Z80AxA?start=359`,b:4},{n:`Am and C (a full bar)`,p:`D---D-DU-UDU-UDU`,b:4}],s:[[`Verse`,[`G`,`D`,`Am`,`Am`]],[`Chorus`,[`G`,`D`,`C`,`C`]]],
 parts:`Intro: G D Am / G D C / G D Am / G D C\nVerse 1: G D Am / G D C / G D Am / G D C\nChorus: G D Am / G D C / G D Am / G D C\nVerse 2: G D Am / G D C / G D Am / G D C\nChorus: G D Am / G D C / G D Am / G D C\nOutro: G D Am G`,x:``},
@@ -377,7 +383,7 @@ st:[{n:`Chorus`,p:`D--A--D-UA--`,v:`j0NX7xpyNEA?start=206`,b:3},{n:`Verse (2 bar
 parts:`Intro: |D|A G|D|D|\nVerse 1: D A G D / D A G D / D A G D / D A G D\nChorus: G / D / A G D\nVerse 2: D A G D / D A G D / D A G D / D A G D\nChorus: G / D / A G D\nSolo: |D|A G|D|D| / |D|A G|D|D| / |G|G|D|D| / |A|G|D|D|\nVerse 3: D A G D / D A G D / D A G D / D A G D\nChorus: G / D / A G D / G / D / A G D`,x:`A shuffle at a fast tempo: start slow.`},
 {n:`Zombie`,a:`The Cranberries`,bpm:82,ug:`the-cranberries/zombie-chords-844902`,src:[1,20057],c:[`Em`,`C`,`G`,`D/F#`],pats:[[`Start with`,4]],
 st:[{n:`Verse, chorus`,p:`D-D-D-DUD-D-D-DU`,v:`FJfgOLIE3fM?start=130`,b:4},{n:`Intro (2 bars)`,p:`D-D-D-DU-UD--UDUD-D-D-DU-UD-DUDU`,v:`QVjHerIcLqg?start=200`,b:4}],s:[[`Loop`,[`Em`,`C`,`G`,`D/F#`]]],
-parts:`Intro: Em C G D/F#\nVerse 1: Em C G D/F# / Em C G D/F# / Em C / G D/F# / Em C / G D/F#\nChorus: Em C G D/F# / Em C G D/F#\nInstrumental: Em C G D/F#\nVerse 2: Em C G D/F# / Em C G D/F# / Em C / G D/F# / Em C / G D/F#\nChorus: Em C G D/F# / Em C G D/F#\nInstrumental: Em C G D/F# / Em C Em C\nSolo: Em C G D/F#\nOutro: Em C Em C / Em C Em`,x:`One loop for the whole song. Plain D works in place of D/F#.`},
+parts:`Intro: Em C G D/F#\nVerse 1: Em C G D/F# / Em C G D/F# / Em C / G D/F# / Em C / G D/F#\nChorus: Em C G D/F# / Em C G D/F#\nInstrumental: Em C G D/F#\nVerse 2: Em C G D/F# / Em C G D/F# / Em C / G D/F# / Em C / G D/F#\nChorus: Em C G D/F# / Em C G D/F#\nInstrumental: Em C G D/F# / Em C Em C\nSolo: Em C G D/F#\nOutro: Em C Em C / Em C Em`,x:`One loop for the whole song.`},
 {n:`Leaving on a Jet Plane`,a:`John Denver`,bpm:133,ug:`john-denver/leaving-on-a-jet-plane-chords-32979`,src:[1,9818],c:[`G`,`C`,`D`],pats:[[`Start with`,2]],
 st:[{n:`Main`,p:`D-DU-UDU`,v:`L52rJJr0sdc?start=117`,b:2},{n:`Or`,p:`D-DUD-DU`,b:2}],s:[[`Verse`,[`G`,`C`,`G`,`C`]],[`Then`,[`G`,`C`,`D`,`D`]]],
 parts:`Intro: D\nVerse 1: G C / G C / G C D / G C / G C / G C D\nChorus: G C / G C / G C D / G C / G C / G C D\nVerse 2: G C / G C / G C D / G C / G C / G C D\nChorus: G C / G C / G C D / G C / G C / G C D\nVerse 3: G C / G C / G C D / G C / G C / G C D\nChorus: G C / G C / G C D / G C / G C / G C D / G C / G C / G C D`,x:``},
@@ -411,7 +417,7 @@ x:`Hook your thumb over the neck: it mutes the thickest string, and frets it on 
 {n:`Oh Yeah`,a:`Steve Lacy`,capo:1,bpm:144,ug:`steve-lacy/oh-yeah-chords-6530507`,src:[1,97],c:[`C`,`Cmaj7`,`F`,`Dm`,`Fmaj7`,`Dm9`],pats:[[`Start with`,2]],
 st:[{n:`Whole song (2 bars)`,p:`D-DUD-DU-UD-DUDU`,v:`RA6FAhJ5r5U?start=648`,b:2}],s:[[`Loop`,[`C`,`Cmaj7`,`F`,`Dm`]]],
 parts:`Intro: |C|Cmaj7|F|Dm|\nChorus: C Cmaj7 / F Dm / C Cmaj7 / F Dm / C Cmaj7 F Dm\nRefrain: C Cmaj7 / F / Dm\nVerse: C Cmaj7 / F Dm / C Cmaj7 / F / Dm\nBridge: C Cmaj7 F Dm / C Cmaj7 F Dm\nChorus: C Cmaj7 / F Dm / C Cmaj7 / F Dm\nOutro: |C|Cmaj7|Fmaj7|Dm Dm9|C|`,
-x:`One loop, one chord per bar. Fmaj7 is an easier stand-in for F.`},
+x:`One loop, one chord per bar.`},
 {n:`Upside Down`,a:`Jack Johnson`,bpm:103,ug:`jack-johnson/upside-down-chords-327857`,src:[1,2637],c:[`E`,`F#m`,`A`,`B`,`G#m`],pats:[[`Start with`,2]],
 st:[{n:`Most of the song`,p:`D--Ux-xU-U-UDUDU`,v:`F7npTXXINqE?start=364`,b:4}],s:[[`Verse`,[`E`,`E`,`F#m`,`F#m`]],[`Chorus`,[`A`,`B`,`E`,`F#m`]]],
 tabs:[`e|---0----------------0-------------------2----------------2------|
@@ -452,10 +458,10 @@ A|------------------------------------------|
 E|------------------------------------------|`],
 parts:`Intro: E E F#m F#m / TAB0\nVerse 1: E / E / F#m / F#m / E / E F#m F#m / E E / F#m F#m / E E / F#m F#m\nChorus: E F#m / A B E F#m / A B E F#m / A B E F#m / A B E\nInstrumental: E E F#m F#m / TAB1 / E E F#m F#m / TAB2\nVerse 2: E / E / F#m / F#m E / E F#m F#m\nChorus: E F#m / A B E F#m / A B E F#m / A B E F#m / A B G#m F#m / G#m A B / E F#m / A B E F#m / A B E\nOutro: E E F#m F#m / TAB3 / E E F#m F#m / TAB4 / E E F#m F#m A E / TAB5 / F#m A E / TAB6`,
 x:`Two bars of E, two of F#m through the verses. The tab parts are those same E and F#m shapes with a few notes added on top.`},
-{n:`I’ll Be Alright`,a:`Foxwarren`,bpm:76,df:36,ug:`foxwarren/ill-be-alright-chords-2632827`,src:[1,15],c:[`G`,`Bm`,`Bm7`,`Am`,`D7`,`C`],pats:[[`Start with`,2]],
+{n:`I’ll Be Alright`,a:`Foxwarren`,bpm:76,ug:`foxwarren/ill-be-alright-chords-2632827`,src:[1,15],c:[`G`,`Bm`,`Am`,`D7`,`C`],pats:[[`Start with`,2]],
 st:[{n:`Folk pattern, as a starter`,p:`D-DU-UDU`,v:`Q6Ge7NrxTw0?start=213`,b:2}],s:[[`Verse`,[`G`,`Bm`,`Am`,`D7`]],[`Chorus`,[`C`,`Bm`,`Am`,`C`]]],
 parts:`Intro: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nVerse 1: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nChorus: C / Bm / Am C\nInstrumental: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nVerse 2: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nChorus: C / Bm / Am C G / C / Bm / Am C\nOutro: G Bm Am`,
-x:`Bm7 is an easier stand-in for Bm: three fingers, no barre. No chart lists this song’s strum, so start with the folk pattern and adjust it by ear.`},
+x:`No chart lists this song’s strum, so start with the folk pattern and adjust it by ear.`},
 {n:`12-bar blues in A`,a:``,bpm:80,c:[`A7`,`D7`,`E7`],pats:[[`Start with`,1]],
 st:[{n:`Shuffle`,p:`D-UD-UD-UD-U`,v:`uKecmcV0A5Q?start=165`,b:3}],s:[[`Bars 1 to 4`,[`A7`,`A7`,`A7`,`A7`]],[`Bars 5 to 8`,[`D7`,`D7`,`A7`,`A7`]],[`Bars 9 to 12`,[`E7`,`D7`,`A7`,`E7`]]],
 parts:`12 bars: |A7|A7|A7|A7| / |D7|D7|A7|A7| / |E7|D7|A7|E7|`,x:`Not one song but the shape behind thousands of them. Loop it and make up riffs over it.`}
@@ -498,7 +504,7 @@ if(r.charAt(0)===`|`)return `<div class='brow'><div class='bars'>${r.slice(1,-1)
 return `<div class='crow'>${r.split(` `).map(function(c){return `<span class='cc'>${c}</span>`}).join(``)}${x}</div>`}).join(``)+`</div>`});return h}
 function songHTML(s,i){var ed=SE===i,st=stOf(s).map(function(p,j){return ed&&SE_W[j]!==undefined?{n:p.n,b:p.b,p:SE_W[j]}:p}),meta=[s.capo?`Capo ${s.capo}`:``,s.bpm?s.bpm+` BPM`:``].filter(Boolean).join(` · `),h=`<div class='card'>`;
 if(meta)h+=`<p class='mu'>${meta}</p>`;if(s.tun)h+=`<p class='mu'>Tuning: ${s.tun}</p>`;
-h+=`<div class='grid g4'>${s.c.filter(function(c){return (s.sh||{})[c]||CH[c]}).map(function(c){return chordCard(c,(s.sh||{})[c])}).join(``)}</div>`;
+h+=`<div class='grid g4'>${songCards(s)}</div>`;
 if(st.length){h+=`<div class='row sb'><h2 class='h3'>Strum</h2><button class='btn' data-sed='${i}'>${ed?`Cancel`:`Edit`}</button></div>`;
 st.forEach(function(p,j){h+=`<p><b>${p.n}</b></p>${stGrid(p.p,p.b,ed?i+`|`+j:0)}${ed?``:vidHTML(p)}`});
 if(ed)h+=`<p class='row' style='gap:8px'><button class='btn go' data-sv='${i}'>Save</button>${LFIX[s.n]||(GC.fix||{})[s.n]?`<button class='btn' data-sr='${i}'>Reset to original</button>`:``}</p>`}
@@ -1222,7 +1228,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261214-1',liveBuild=``;
+var BUILD='20261214-2',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
