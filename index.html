@@ -87,6 +87,9 @@ summary{cursor:pointer;font-weight:600}
 .bar span{font-size:11px;color:var(--mu);display:block}
 .pt .a{position:relative}.pt .a i{position:absolute;top:0;right:3px;font:700 11px var(--f);font-style:normal;color:var(--mu)}
 .pt [data-sc]{cursor:pointer}.pt.ed .a{min-height:44px;display:flex;align-items:center;justify-content:center}
+.pt:not(.ed) .a{border:0;background:none;font-size:30px;line-height:1.2;border-radius:10px}.pt .c.bt{color:var(--tx);font-weight:600}
+.pt .a.now{background:var(--ac);color:#fff;opacity:1}.pt .a.now i{color:inherit}.pt .c.now{color:var(--ac)}
+.sp{margin:8px 0}.sp>.btn{display:inline-flex;align-items:center;justify-content:center;width:44px;padding:0;border-radius:22px;background:var(--ac);border-color:var(--ac);color:#fff;margin-right:8px;vertical-align:middle}
 .pt.dense{gap:2px}.pt.dense .a{font-size:17px}.pt.dense .c{font-size:10px}
 .h3{font:600 17px var(--f);margin:16px 0 4px}
 .ez{display:block;font:600 11px/1.3 var(--f);color:var(--ac);margin:2px 0 4px}
@@ -471,12 +474,25 @@ var SG={"Viva la Vida":[`pop`,`rock`],"Hurt":[`folk`,`rock`],"San Luis":[`indie`
 SONGS.forEach(function(s){s.g=SG[s.n]||[];s.t=s.t||`Start slow, then work up to ${s.bpm} BPM.`});
 // Strum grid. One row per bar; labels count the beat (1 & / 1 & a / 1 e & a).
 var STL={2:[``,`&amp;`],3:[``,`&amp;`,`a`],4:[``,`e`,`&amp;`,`a`]};
-function stGrid(p,b,ed){b=b||2;var per=b*4,h=``,i,j,x,n;
+function stGrid(p,b,ed,s){b=b||2;var per=b*4,h=``,i,j,x,n,bp=s&&s.bpm||70,ch=s&&s.c.filter(function(c){return CH[c]})[0]||`G`;
+if(!ed)h+=`<div class='sp'><button class='btn sp-b' data-sp='${p}|${b}|${bp}|${ch}' aria-label='Play strum' aria-pressed='false'>${SP_I[0]}</button><span class='mu'>${bp} BPM</span>`;
 for(i=0;i<p.length;i+=per){n=Math.min(per,p.length-i);h+=`<div class='pt${n>12?` dense`:``}${ed?` ed`:``}' style='grid-template-columns:repeat(${n},minmax(0,1fr))'>`;
-for(j=0;j<n;j++)h+=`<div class='c'>${j%b?STL[b][j%b]:j/b+1}</div>`;
 for(j=0;j<n;j++){x=p.charAt(i+j);h+=`<div class='a ${x===`-`?`off`:`on`}'${ed?` data-sc='${ed}|${i+j}' role='button' aria-label='Slot ${i+j+1}: ${{D:`down`,U:`up`,x:`muted down`,z:`muted up`,A:`accented down`,B:`accented up`}[x]||`miss`}'`:``}>${`DxA`.indexOf(x)>-1?`↓`:`UzB`.indexOf(x)>-1?`↑`:`·`}${`xz`.indexOf(x)>-1?`<i>×</i>`:`AB`.indexOf(x)>-1?`<i>›</i>`:``}</div>`}
-h+=`</div>`}return h}
-function patGrid(s){return stGrid(s,2)}
+for(j=0;j<n;j++)h+=`<div class='c${j%b?``:` bt`}'>${j%b?STL[b][j%b]:j/b+1}</div>`;
+h+=`</div>`}return ed?h:h+`</div>`}
+// Hear the strum: plays the pattern on loop with a synthesized strum of the song's first chord and lights up each slot as it sounds.
+var SP_I=[`<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M7 4.5v15l13-7.5z' fill='currentColor'/></svg>`,`<svg viewBox='0 0 24 24' aria-hidden='true'><rect x='6' y='6' width='12' height='12' rx='2' fill='currentColor'/></svg>`],SP={b:null,t:null};
+function spNote(t,hz,v,mute){var o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain(),d=mute?.05:.9;o.type=`sawtooth`;o.frequency.value=hz;f.type=`lowpass`;f.frequency.setValueAtTime(mute?900:3200,t);f.frequency.exponentialRampToValueAtTime(300,t+(mute?.04:.25));
+g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f);f.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.02)}
+function spStrum(t,x,fr){if(x===`-`)return;var dn=`DxA`.indexOf(x)>-1,v=(`AB`.indexOf(x)>-1?.16:.09)*(dn?1:.7),hz=fr.map(function(f,i){return f<0?0:[82.41,110,146.83,196,246.94,329.63][i]*Math.pow(2,f/12)}).filter(Boolean);
+if(!dn)hz=hz.slice(-4).reverse();hz.forEach(function(h,i){spNote(t+i*(dn?.012:.009),h,v,`xz`.indexOf(x)>-1)})}
+function spStop(){if(SP.t)clearInterval(SP.t);SP.t=null;if(SP.b){SP.b.innerHTML=SP_I[0];SP.b.setAttribute(`aria-pressed`,`false`);SP.b.parentNode.querySelectorAll(`.now`).forEach(function(e){e.classList.remove(`now`)})}SP.b=null}
+function spToggle(btn){var was=SP.b===btn,a=btn.getAttribute(`data-sp`).split(`|`),p=a[0],b=+a[1],dt=60/+a[2]/b,fr=CH[a[3]].f,cells=btn.parentNode.querySelectorAll(`.a`),cnt=btn.parentNode.querySelectorAll(`.c`),i=0,next;spStop();if(was)return;
+try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume()}catch(e){return}
+SP.b=btn;btn.innerHTML=SP_I[1];btn.setAttribute(`aria-pressed`,`true`);next=ctx.currentTime+.08;
+SP.t=setInterval(function(){if(!btn.isConnected){spStop();return}while(next<ctx.currentTime+.12){var k=i%p.length,w=(next-ctx.currentTime)*1000;spStrum(next,p.charAt(k),fr);
+setTimeout(function(){if(SP.b!==btn)return;btn.parentNode.querySelectorAll(`.now`).forEach(function(e){e.classList.remove(`now`)});cells[k].classList.add(`now`);if(cnt[k])cnt[k].classList.add(`now`)},w);i++;next+=dt}},25)}
+function patGrid(p,s){return stGrid(p,2,0,s)}
 // Strum fixes: yours on this device, or the group owner's for everyone.
 var LFIX={};try{LFIX=JSON.parse(sg(`gp_fix`)||`{}`)||{}}catch(e){LFIX={}}
 var LY={};try{LY=JSON.parse(sg(`gp_ly`)||`{}`)||{}}catch(e){LY={}}
@@ -507,9 +523,9 @@ function songHTML(s,i){var ed=SE===i,st=stOf(s).map(function(p,j){return ed&&SE_
 if(meta)h+=`<p class='mu'>${meta}</p>`;if(s.tun)h+=`<p class='mu'>Tuning: ${s.tun}</p>`;
 h+=`<div class='grid g4'>${songCards(s)}</div>`;
 if(st.length){h+=`<div class='row sb'><h2 class='h3'>Strum</h2><button class='btn' data-sed='${i}'>${ed?`Cancel`:`Edit`}</button></div>`;
-st.forEach(function(p,j){h+=`<p><b>${p.n}</b></p>${stGrid(p.p,p.b,ed?i+`|`+j:0)}${ed?``:vidHTML(p)}`});
+st.forEach(function(p,j){h+=`<p><b>${p.n}</b></p>${stGrid(p.p,p.b,ed?i+`|`+j:0,s)}${ed?``:vidHTML(p)}`});
 if(ed)h+=`<p class='row' style='gap:8px'><button class='btn go' data-sv='${i}'>Save</button>${LFIX[s.n]||(GC.fix||{})[s.n]?`<button class='btn' data-sr='${i}'>Reset to original</button>`:``}</p>`}
-else s.pats.forEach(function(q){var p=PT[q[1]];h+=`<p><b>${q[0]}:</b> ${p.n}</p>${patGrid(p.s)}`});
+else s.pats.forEach(function(q){var p=PT[q[1]];h+=`<p><b>${q[0]}:</b> ${p.n}</p>${patGrid(p.s,s)}`});
 h+=`<h2 class='h3'>Chart</h2>`+(s.parts?partsHTML(s):s.s.map(function(r){return `<div class='sec'><b>${r[0]}</b><div class='bars'>${r[1].map(function(c){return `<div class='bar'><b>${c}</b></div>`}).join(``)}</div></div>`}).join(``));
 if(s.x)h+=`<p class='mu'>${s.x}</p>`;
 h+=`<details class='ly'><summary>My lyrics</summary><textarea data-ly='${i}' aria-label='Lyrics for ${s.n}' class='inp' rows='5' spellcheck='false' placeholder='Paste the lyrics, with chords if you like'>${pesc(LY[s.n]||``)}</textarea><pre class='lyo' id='ly${i}'>${LY[s.n]?psheet(LY[s.n]):``}</pre></details>`;
@@ -955,11 +971,11 @@ function skHow(k){return k.k===`ch`?CTIP[k.x]||``:k.k===`cg`?`Switch between ${k
 function ocBox(k){var b=SK[k.id]&&SK[k.id].b||0;return `<div class='card'><div class='row sb'><b>One-minute changes</b><span class='mu'>Best: ${b}</span></div><p><button class='btn go' id='oc-go'>Start 1 minute</button></p><div class='row'><input id='oc-n' class='inp' type='number' inputmode='numeric' min='0' max='200' aria-label='Clean changes' placeholder='Clean changes' style='margin:0'><button class='btn' id='oc-s'>Save</button></div><p class='mu' id='oc-m' role='status'></p></div>`}
 function stepBody(s){var h=``,k;
 if(s.k===`wu`)return `<div data-an='${s.id}'>${anBox(s.id)}</div><p class='mu'>Copy what you see, slowly and relaxed.</p>`;
-if(s.k===`song`){var S=SONGS.filter(function(x){return x.n===s.id})[0],p=PT[S.pats[0][1]];return `<p class='mu'>${S.t}</p>`+S.s.map(function(r){return `<p><b>${r[0]}</b></p><div class='bars'>${r[1].map(function(c){return `<div class='bar'><b>${c}</b><span>1 2 3 4</span></div>`}).join(``)}</div>`}).join(``)+(S.tabs||[]).map(function(t,i){var m=(S.parts||``).match(new RegExp(`(^|\\n)([^:\\n]+):[^\\n]*\\bTAB`+i+`\\b`));return `<p><b>${m?m[2]:`Tab`}</b></p>`+tabHTML(t)}).join(``)+`<p><b>Start with:</b> ${p.n}</p>${patGrid(p.s)}`+(S.st?[stOf(S).find(function(q){return q.v})||stOf(S)[0]].map(function(q){return `<p><b>The song’s strum:</b> ${q.n}</p>${stGrid(q.p,q.b)}${vidHTML(q)}`}).join(``):``)+`<p class='mu'>Play it slowly and keep going through mistakes. Loop the hardest part.</p>`+met()}
+if(s.k===`song`){var S=SONGS.filter(function(x){return x.n===s.id})[0],p=PT[S.pats[0][1]];return `<p class='mu'>${S.t}</p>`+S.s.map(function(r){return `<p><b>${r[0]}</b></p><div class='bars'>${r[1].map(function(c){return `<div class='bar'><b>${c}</b><span>1 2 3 4</span></div>`}).join(``)}</div>`}).join(``)+(S.tabs||[]).map(function(t,i){var m=(S.parts||``).match(new RegExp(`(^|\\n)([^:\\n]+):[^\\n]*\\bTAB`+i+`\\b`));return `<p><b>${m?m[2]:`Tab`}</b></p>`+tabHTML(t)}).join(``)+`<p><b>Start with:</b> ${p.n}</p>${patGrid(p.s,S)}`+(S.st?[stOf(S).find(function(q){return q.v})||stOf(S)[0]].map(function(q){return `<p><b>The song’s strum:</b> ${q.n}</p>${stGrid(q.p,q.b,0,S)}${vidHTML(q)}`}).join(``):``)+`<p class='mu'>Play it slowly and keep going through mistakes. Loop the hardest part.</p>`+met()}
 k=SKI[s.id];
 if(k.k===`ch`)h=`<div class='grid g1'>${chordCard(k.x)}</div><p>${CTIP[k.x]||``}</p><p class='mu'>Form it, pick each string to check for buzz, lift off and form it again.</p>`;
 else if(k.k===`cg`)h=`<div class='grid g2'>${k.x.map(chordCard).join(``)}</div><p>${skHow(k)}</p>`+ocBox(k);
-else if(k.k===`st`)h=patGrid(PT[k.x[0]].s)+`<p>${skHow(k)}</p>`+met();
+else if(k.k===`st`)h=patGrid(PT[k.x[0]].s,{bpm:k.x[1],c:[]})+`<p>${skHow(k)}</p>`+met();
 else if(k.k===`sc`)h=`<div style='max-width:160px;margin:0 auto'>${fb(PENT)}</div><p>${k.h}</p>`+met();
 else h=`<p>${k.h}</p>`+(k.k===`tm`?met():``);
 return h}
@@ -1151,7 +1167,7 @@ function hap(){try{if(navigator.vibrate)navigator.vibrate(8);else hapLabel.click
 function hapStep(el){if(el._last!==el.value){if(el._last!==undefined)hap();el._last=el.value}}
 document.addEventListener(`touchstart`,function(){},{passive:true});
 document.addEventListener(`gesturestart`,function(e){e.preventDefault()});
-function render(){Object.keys(ANIM).forEach(anStop);pscroll(false);clearInterval(pa.yti);if(tuner.on)tunerStop();if(rec.mr&&!(tab===`tools`&&tool===`rec`))rec.mr.stop();
+function render(){Object.keys(ANIM).forEach(anStop);spStop();pscroll(false);clearInterval(pa.yti);if(tuner.on)tunerStop();if(rec.mr&&!(tab===`tools`&&tool===`rec`))rec.mr.stop();
 if(!prof&&tab!==`group`)tab=`setup`;if((tab===`sess`||tab===`done`)&&!sess)tab=`home`;
 var top=tab===`setup`||tab===`set`||tab===`sess`||tab===`done`?`home`:PARENT[tab]||tab;
 document.body.classList.toggle(`full`,tab===`sess`||!prof);
@@ -1196,6 +1212,7 @@ if(g(`[data-ck]`)){cgk=x.getAttribute(`data-ck`);cgs=0;render();return}
 if(g(`[data-cs]`)){cgs=+x.getAttribute(`data-cs`);render();return}
 if(g(`[data-tool]`)){tool=x.getAttribute(`data-tool`);render();return}
 if(g(`#rc-b`)){recToggle();return}
+if(g(`[data-sp]`)){spToggle(x);return}
 if(g(`[data-sc]`)){seCycle(x.getAttribute(`data-sc`));hap();render();return}
 if(g(`[data-sed]`)){var si=+x.getAttribute(`data-sed`);SE=SE===si?null:si;SE_W={};render();return}
 if(g(`[data-sv]`)){seSave(+x.getAttribute(`data-sv`));return}
@@ -1223,13 +1240,13 @@ document.addEventListener(`change`,function(e){if(e.target.id===`gsel`){prof.goa
 document.addEventListener(`input`,function(e){var t=e.target;if(!t.matches||!t.matches(`[data-ly]`))return;var i=+t.getAttribute(`data-ly`),n=SONGS[i].n,v=t.value.slice(0,20000);if(v.trim())LY[n]=v;else delete LY[n];ss(`gp_ly`,JSON.stringify(LY));var o=$(`#ly`+i);if(o)o.innerHTML=v.trim()?psheet(v):``});
 document.addEventListener(`toggle`,function(e){var d=e.target,id;if(!d||d.tagName!==`DETAILS`)return;if(!d.open)d.querySelectorAll(`iframe`).forEach(function(f){f.src=f.src});id=d.getAttribute(`data-an`);if(!id)return;if(d.open)anOpen(d);else anStop(id)},true);
 var lastDay=today();
-document.addEventListener(`visibilitychange`,function(){if(document.hidden){if(tuner.on)tunerStop();if(tab!==`sess`)metStop();Object.keys(ANIM).forEach(anStop)}else{if(sess&&sess.run)tick();if(today()!==lastDay){lastDay=today();if(tab===`home`)render()}}});
+document.addEventListener(`visibilitychange`,function(){if(document.hidden){if(tuner.on)tunerStop();if(tab!==`sess`)metStop();spStop();Object.keys(ANIM).forEach(anStop)}else{if(sess&&sess.run)tick();if(today()!==lastDay){lastDay=today();if(tab===`home`)render()}}});
 render();
 var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261215-1',liveBuild=``;
+var BUILD='20261220-1',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
