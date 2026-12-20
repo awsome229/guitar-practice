@@ -490,7 +490,7 @@ function spStop(){if(SP.t)clearInterval(SP.t);SP.t=null;if(SP.b){SP.b.innerHTML=
 function spToggle(btn){var was=SP.b===btn,a=btn.getAttribute(`data-sp`).split(`|`),p=a[0],b=+a[1],dt=60/+a[2]/b,fr=CH[a[3]].f,cells=btn.parentNode.querySelectorAll(`.a`),cnt=btn.parentNode.querySelectorAll(`.c`),i=0,next;spStop();if(was)return;
 try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume()}catch(e){return}
 SP.b=btn;btn.innerHTML=SP_I[1];btn.setAttribute(`aria-pressed`,`true`);next=ctx.currentTime+.08;
-SP.t=setInterval(function(){if(!btn.isConnected){spStop();return}while(next<ctx.currentTime+.12){var k=i%p.length,w=(next-ctx.currentTime)*1000;spStrum(next,p.charAt(k),fr);
+SP.t=setInterval(function(){if(!btn.isConnected){spStop();return}while(next<ctx.currentTime+.12){var k=i%p.length,w=(next-ctx.currentTime)*1000;spStrum(next,p.charAt(k),fr);if(k%b===0)clickAt(next,k%(b*4)===0);
 setTimeout(function(){if(SP.b!==btn)return;btn.parentNode.querySelectorAll(`.now`).forEach(function(e){e.classList.remove(`now`)});cells[k].classList.add(`now`);if(cnt[k])cnt[k].classList.add(`now`)},w);i++;next+=dt}},25)}
 function patGrid(p,s){return stGrid(p,2,0,s)}
 // Strum fixes: yours on this device, or the group owner's for everyone.
@@ -1246,7 +1246,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261220-1',liveBuild=``;
+var BUILD='20261220-2',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
