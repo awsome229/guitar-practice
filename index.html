@@ -475,7 +475,7 @@ st:[{n:`Verse`,ch:`G|Dm|C/G|C/G`,p:`DU-U-UDU`,v:`9bKkeeXXcGo?start=51`,b:2},{n:`
 parts:`Intro: G Dm C/G C/G\nVerse 1: G Dm / C/G / G Dm / C/G\nChorus: G Dm / C/G Am / G Dm C/G\nVerse 2: G Dm / C/G / G Dm / C/G\nChorus: G Dm / C/G Am / G Dm C/G\nBreak: G C/G Em\nVerse 3: G Dm / C/G / G Dm / C/G\nChorus: G Dm / C/G Am / G Dm C/G Am / G Dm C/G\nBreak: G C/G Em / G C/G Em\nOutro: G Dm C/G Am / G Dm C/G Am / G C/G Em / G C/G Em / G C/G Em / G C/G Em / G / Dm C/G Am / G Dm C/G Am / G`,
 x:`C/G is a C chord with its bass note moved to the low E string, fret 3, so all six strings ring.`},
 {n:`White Winter Hymnal`,a:`Fleet Foxes`,bpm:125,ug:`fleet-foxes/white-winter-hymnal-chords-932697`,src:[2,861],c:[`E`,`F#m`,`A`,`B7`],pats:[[`Start with`,0]],
-st:[{n:`Whole song`,p:`D-DUDUDU`,v:`FkFnka8KhEs?start=99`,b:2}],s:[[`Verse`,[`E`,`F#m`,`A`,`B7`]],[`Ending`,[`E`,`A`]]],
+st:[{n:`Verse`,ch:`E|E|E|E|F#m|F#m|A|A|B7|B7`,p:`D-DUDUDU`,v:`FkFnka8KhEs?start=99`,b:2},{n:`Chorus`,ch:`E|E|E|E|A|A|E|E`,p:`D-DUDUDU`,v:`FkFnka8KhEs?start=99`,b:2}],s:[[`Verse`,[`E`,`F#m`,`A`,`B7`]],[`Ending`,[`E`,`A`]]],
 parts:`Intro: E\nVerse 1: E E E / E F#m / F#m F#m / F#m A A / B7 B7 E / E A E\nVerse 2: E E E / E F#m / F#m F#m / F#m A A / B7 B7 E / E A E / E A E / B7 A / E\nVerse 3: E`,
 x:`On beats 1 and 3, hit just the chord's lowest string (the root), then strum the rest of the pattern.`},
 {n:`12-bar blues in A`,a:``,bpm:80,c:[`A7`,`D7`,`E7`],pats:[[`Start with`,1]],
@@ -1283,7 +1283,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261220-8',liveBuild=``;
+var BUILD='20261220-9',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
