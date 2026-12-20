@@ -21,7 +21,7 @@ First time on a computer: `cd tools && npm install`, then `npx playwright-core i
 Publishing straight to `main` is the normal way to finish a change here; the owner expects it live without being asked. Put scratch screenshots in `shots/` (ignored by git). On Linux the text comes out wider than on an iPhone, which has Apple's font. If a site refuses, say so and use another source; don't work around the block.
 
 ## Adding a song
-The owner only has to name it. Do all of this:
+The owner only has to name it. The `add-song` skill (`/add-song`) runs the whole thing and goes straight to live. Do all of this:
 1. **Chart.** `charts`, then `chart` on the free Chords version with the most ratings (about 4.5 and up). Never write chords or a strum from memory: that went wrong before. Don't go around paid (Official/Pro) content. If the owner asks for a certain version (capo, easier shapes), find that one.
 2. **Cross-check** chords, strum, capo and tempo with a lesson or a second source. Where they disagree, keep the best-supported one and tell the owner to check it by ear. If no source gives the strum, use a starter and label it as one.
 3. **Lesson.** Every strum should get a `v:` video that is a lesson **for that song** and teaches **that strum**. A title proves nothing: use `lesson` and compare the downs and ups. Start it where the strum is taught. `canEmbed` must be true. If there is no such lesson, leave `v` out; never borrow another song's.
@@ -35,6 +35,7 @@ Never put lyrics in the app. People paste their own into "My lyrics", which stay
 - `n` name, `a` artist, `capo`, `bpm`, `tun` tuning note, `ug` chart path, `src:[version, ratings]`, `c` every chord used, `x` one short playing note.
 - `pats:[["Start with", i]]` the beginner pattern, an index into `PT`.
 - `st:[{n, p, b, v}]` strums. `p` has one letter per slot: `D` down, `U` up, `-` miss, `x`/`z` muted down/up, `A`/`B` accented down/up. `b` is slots per beat: 2 eighths, 3 shuffle, 4 sixteenths. Saved edits are stored by position, so add new strums at the end.
+- `ch` on a strum: the chords it is played over, shown above the arrows and played by the strum player. Bars split by `|`, chords by spaces; `Am:3` lasts 3 beats, a bare chord shares the rest of the bar. Example `Am G|C`. `m` = beats per bar if not 4. From a source, never from memory; `check` makes every bar add up.
 - `s:[[name, [chords]]]` short loops for practice sessions.
 - `parts` the full chart: `Name: row / row`, joined with `\n`. A row is `|bars|` or the chords of one line. `TAB0` points into `tabs`.
 - `tabs` tab text, 6 lines each. Keep the chart's riffs. Double every backslash. Stacked notes get their chord name automatically.

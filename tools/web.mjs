@@ -146,6 +146,20 @@ const commands = {
         }));
         (s.st || []).forEach(q => {
           if (!okPat(q.p) || q.p.length % q.b) no(`bad strum "${q.p}"`);
+          if (q.ch != null) { // chords under the strum: every bar must add up to m beats and land on slots
+            const m = q.m || 4;
+            if (q.p.length % (m * q.b) && (m * q.b) % q.p.length) no(`strum "${q.n}" neither fills whole ${m}-beat bars nor fits evenly into one`);
+            String(q.ch).split('|').forEach(bar => {
+              let fx = 0, fr = 0;
+              bar.trim().split(/ +/).forEach(x => {
+                const k = x.lastIndexOf(':'), c = k > 0 ? x.slice(0, k) : x, n = k > 0 ? +x.slice(k + 1) : 0;
+                if (k > 0 && !(n > 0)) no(`bad beats in "${x}"`);
+                if (!(s.sh?.[c] || CH[c])) no(`no diagram for ${c}`); else if (!s.c.includes(c)) no(`${c} is missing from its chord list`);
+                if (n) { fx += n; if ((n * q.b) % 1) no(`${x} does not land on a strum slot`); } else fr++;
+              });
+              if (fr ? fx >= m || ((m - fx) / fr * q.b) % 1 : fx !== m) no(`bar "${bar.trim()}" of "${q.n}" does not fill ${m} beats evenly`);
+            });
+          }
           if (q.v) { if (!/^[\w-]{11}\?start=\d+$/.test(q.v)) no(`bad lesson "${q.v}"`); const id = q.v.slice(0, 11); if (seen[id] && seen[id] !== s.n) no(`lesson also used by ${seen[id]}`); seen[id] = s.n; }
         });
         if (SONGS.findIndex(x => x.n === s.n) !== i) no('is in the list twice');
