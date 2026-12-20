@@ -510,6 +510,7 @@ function spOut(t,v,len,buf,lp){var s=ctx.createBufferSource(),g=ctx.createGain()
 if(lp){f=ctx.createBiquadFilter();f.type=`lowpass`;f.frequency.value=lp;s.connect(f);f.connect(g)}else s.connect(g);g.connect(ctx.destination);s.start(t);s.stop(t+len+.02)}
 function spStrum(t,x,fr){if(x===`-`)return;var dn=`DxA`.indexOf(x)>-1,mute=`xz`.indexOf(x)>-1,v=(`AB`.indexOf(x)>-1?.48:.3)*(dn?1:.65),hz=fr.map(function(f,i){return f<0?0:[82.41,110,146.83,196,246.94,329.63][i]*Math.pow(2,f/12)}).filter(Boolean);
 if(!dn)hz=hz.slice(-4).reverse();hz.forEach(function(h,i){spOut(t+i*(dn?.012:.009),v,mute?.06:1.8,spBuf(h,mute?.1:2))});if(mute)spOut(t,.25*v/.3,.04,spBuf(40,.05),1500)}
+document.addEventListener(`toggle`,function(e){if(!e.target.open&&SP.b&&e.target.contains(SP.b))spStop()},true);
 function spClear(w){w.querySelectorAll(`.now`).forEach(function(e){e.classList.remove(`now`)})}
 function spStop(){if(SP.t)clearInterval(SP.t);SP.t=null;if(SP.b){SP.b.innerHTML=SP_I[0];SP.b.setAttribute(`aria-pressed`,`false`);spClear(SP.b.closest(`.spw`))}SP.b=null}
 function spToggle(btn){var was=SP.b===btn,o=SPM[+btn.getAttribute(`data-sp`)],w=btn.closest(`.spw`),cells=w.querySelectorAll(`.a`),cnt=w.querySelectorAll(`.c`),bands=w.querySelectorAll(`.cb`),nw=w.querySelector(`.nw`),N=o.chs.length,bi=[],i=0,next;spStop();if(was||!o)return;
@@ -1274,7 +1275,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261220-4',liveBuild=``;
+var BUILD='20261220-5',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
