@@ -482,10 +482,13 @@ for(j=0;j<n;j++)h+=`<div class='c${j%b?``:` bt`}'>${j%b?STL[b][j%b]:j/b+1}</div>
 h+=`</div>`}return ed?h:h+`</div>`}
 // Hear the strum: plays the pattern on loop with a synthesized strum of the song's first chord and lights up each slot as it sounds.
 var SP_I=[`<svg viewBox='0 0 24 24' aria-hidden='true'><path d='M7 4.5v15l13-7.5z' fill='currentColor'/></svg>`,`<svg viewBox='0 0 24 24' aria-hidden='true'><rect x='6' y='6' width='12' height='12' rx='2' fill='currentColor'/></svg>`],SP={b:null,t:null};
-function spNote(t,hz,v,mute){var o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain(),d=mute?.05:.9;o.type=`sawtooth`;o.frequency.value=hz;f.type=`lowpass`;f.frequency.setValueAtTime(mute?900:3200,t);f.frequency.exponentialRampToValueAtTime(300,t+(mute?.04:.25));
-g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(f);f.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+d+.02)}
-function spStrum(t,x,fr){if(x===`-`)return;var dn=`DxA`.indexOf(x)>-1,v=(`AB`.indexOf(x)>-1?.16:.09)*(dn?1:.7),hz=fr.map(function(f,i){return f<0?0:[82.41,110,146.83,196,246.94,329.63][i]*Math.pow(2,f/12)}).filter(Boolean);
-if(!dn)hz=hz.slice(-4).reverse();hz.forEach(function(h,i){spNote(t+i*(dn?.012:.009),h,v,`xz`.indexOf(x)>-1)})}
+// Nylon-string pluck (Karplus-Strong), rendered once per note and reused.
+var SPC={};function spBuf(hz,dur){var k=hz+`|`+dur;if(SPC[k])return SPC[k];var sr=ctx.sampleRate,n=Math.round(sr/hz),len=Math.round(sr*dur),b=ctx.createBuffer(1,len,sr),o=b.getChannelData(0),w=new Float32Array(n),p=0,i,j;
+for(i=0;i<n;i++){p+=(Math.random()*2-1-p)*.35;w[i]=p}for(i=0;i<len;i++){j=i%n;o[i]=w[j];w[j]=.495*(w[j]+w[(j+1)%n])}return SPC[k]=b}
+function spOut(t,v,len,buf,lp){var s=ctx.createBufferSource(),g=ctx.createGain(),f;s.buffer=buf;g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+len*.7);g.gain.exponentialRampToValueAtTime(.0001,t+len);
+if(lp){f=ctx.createBiquadFilter();f.type=`lowpass`;f.frequency.value=lp;s.connect(f);f.connect(g)}else s.connect(g);g.connect(ctx.destination);s.start(t);s.stop(t+len+.02)}
+function spStrum(t,x,fr){if(x===`-`)return;var dn=`DxA`.indexOf(x)>-1,mute=`xz`.indexOf(x)>-1,v=(`AB`.indexOf(x)>-1?.48:.3)*(dn?1:.65),hz=fr.map(function(f,i){return f<0?0:[82.41,110,146.83,196,246.94,329.63][i]*Math.pow(2,f/12)}).filter(Boolean);
+if(!dn)hz=hz.slice(-4).reverse();hz.forEach(function(h,i){spOut(t+i*(dn?.012:.009),v,mute?.06:1.8,spBuf(h,mute?.1:2))});if(mute)spOut(t,.25*v/.3,.04,spBuf(40,.05),1500)}
 function spStop(){if(SP.t)clearInterval(SP.t);SP.t=null;if(SP.b){SP.b.innerHTML=SP_I[0];SP.b.setAttribute(`aria-pressed`,`false`);SP.b.parentNode.querySelectorAll(`.now`).forEach(function(e){e.classList.remove(`now`)})}SP.b=null}
 function spToggle(btn){var was=SP.b===btn,a=btn.getAttribute(`data-sp`).split(`|`),p=a[0],b=+a[1],dt=60/+a[2]/b,fr=CH[a[3]].f,cells=btn.parentNode.querySelectorAll(`.a`),cnt=btn.parentNode.querySelectorAll(`.c`),i=0,next;spStop();if(was)return;
 try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume()}catch(e){return}
@@ -1246,7 +1249,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261220-2',liveBuild=``;
+var BUILD='20261220-3',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
