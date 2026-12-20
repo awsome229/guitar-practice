@@ -471,7 +471,7 @@ st:[{n:`Folk pattern, as a starter`,p:`D-DU-UDU`,b:2}],s:[[`Verse`,[`G`,`Bm`,`Am
 parts:`Intro: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nVerse 1: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nChorus: C / Bm / Am C\nInstrumental: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nVerse 2: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nChorus: C / Bm / Am C G / C / Bm / Am C\nOutro: G Bm Am`,
 x:`No chart lists this song’s strum, so start with the folk pattern and adjust it by ear.`},
 {n:`Angela`,a:`The Lumineers`,capo:4,bpm:130,ug:`the-lumineers/angela-chords-1831583`,src:[1,2807],c:[`G`,`Dm`,`C/G`,`Am`,`Em`],pats:[[`Start with`,2]],
-st:[{n:`Verse`,ch:`G|Dm|C/G|C/G`,p:`DU-U-UDU`,v:`9bKkeeXXcGo?start=51`,b:2},{n:`Chorus`,ch:`G|Dm|C/G|Am|G|Dm|C/G|C/G`,p:`DU-U-UDU`,b:2}],s:[[`Verse`,[`G`,`Dm`,`C/G`,`C/G`]],[`Chorus`,[`G`,`Dm`,`C/G`,`Am`]]],
+st:[{n:`Verse`,ch:`G|Dm|C/G|C/G`,p:`DU-U-UDU`,v:`9bKkeeXXcGo?start=51`,b:2},{n:`Chorus`,ch:`G|Dm|C/G|Am|G|Dm|C/G|C/G`,p:`DU-U-UDU`,v:`9bKkeeXXcGo?start=51`,b:2}],s:[[`Verse`,[`G`,`Dm`,`C/G`,`C/G`]],[`Chorus`,[`G`,`Dm`,`C/G`,`Am`]]],
 parts:`Intro: G Dm C/G C/G\nVerse 1: G Dm / C/G / G Dm / C/G\nChorus: G Dm / C/G Am / G Dm C/G\nVerse 2: G Dm / C/G / G Dm / C/G\nChorus: G Dm / C/G Am / G Dm C/G\nBreak: G C/G Em\nVerse 3: G Dm / C/G / G Dm / C/G\nChorus: G Dm / C/G Am / G Dm C/G Am / G Dm C/G\nBreak: G C/G Em / G C/G Em\nOutro: G Dm C/G Am / G Dm C/G Am / G C/G Em / G C/G Em / G C/G Em / G C/G Em / G / Dm C/G Am / G Dm C/G Am / G`,
 x:`C/G is a C chord with its bass note moved to the low E string, fret 3, so all six strings ring.`},
 {n:`12-bar blues in A`,a:``,bpm:80,c:[`A7`,`D7`,`E7`],pats:[[`Start with`,1]],
@@ -1279,7 +1279,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261220-6',liveBuild=``;
+var BUILD='20261220-7',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
