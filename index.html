@@ -252,7 +252,9 @@ Bm7:{f:[-1,2,0,2,0,2],n:[0,1,0,2,0,3]},
 "Bm easy":{f:[-1,-1,4,4,3,2],n:[0,0,3,4,2,1]},
 "F#m":{f:[2,4,4,2,2,2],n:[1,3,4,1,1,1],b:[2,0,5]},
 B:{f:[-1,2,4,4,4,2],n:[0,1,2,3,4,1],b:[2,1,5]},"C#m":{f:[-1,4,6,6,5,4],n:[0,1,3,4,2,1],b:[4,1,5]},
-"G#m":{f:[4,6,6,4,4,4],n:[1,3,4,1,1,1],b:[4,0,5]}
+"G#m":{f:[4,6,6,4,4,4],n:[1,3,4,1,1,1],b:[4,0,5]},
+Fm:{f:[1,3,3,1,1,1],n:[1,3,4,1,1,1],b:[1,0,5]},"Fm easy":{f:[-1,-1,3,1,1,1],n:[0,0,3,1,1,1],b:[1,3,5]},
+G6:{f:[3,2,0,0,0,0],n:[2,1,0,0,0,0]}
 };
 var $=function(s){return document.querySelector(s)};
 function sg(k){try{return localStorage.getItem(k)}catch(e){return null}}
@@ -280,7 +282,7 @@ return s}
 // z: a note under the diagram; the type check is because .map(chordCard) passes the array here
 function chordCard(n,c,z){return '<div class="ch"><b>'+n+'</b>'+dia(n,c&&c.f?c:0)+(typeof z==='string'?'<small class="ez">'+z+'</small>':'')+'</div>'}
 // hard chord -> easier chord (or several) that works in its place; song pages show the easier one right after it
-var EZ={F:`Fmaj7`,F6:`Fmaj7`,Bm:[`Bm7`,`Bm easy`],Dadd11:`D`,"D/F#":`D`};
+var EZ={F:`Fmaj7`,F6:`Fmaj7`,Bm:[`Bm7`,`Bm easy`],Fm:`Fm easy`,Dadd11:`D`,"D/F#":`D`};
 function songCards(s){var L=[],z={};s.c.forEach(function(c){if(L.indexOf(c)<0)L.push(c);[].concat(EZ[c]||[]).forEach(function(e){(z[e]=z[e]||[]).push(c);if(L.indexOf(e)<0&&s.c.indexOf(e)<0)L.push(e)})});
 return L.filter(function(c){return(s.sh||{})[c]||CH[c]}).map(function(c){return chordCard(c,(s.sh||{})[c],z[c]&&`Easier ${z[c].join(`, `)}`)}).join(``)}
 function streak(ds){var set={},n=0,d=new Date();(ds||days).forEach(function(x){set[x]=1});
@@ -482,11 +484,15 @@ x:`On beats 1 and 3, hit just the chord's lowest string (the root), then strum t
 st:[{n:`Folk pattern, as a starter`,ch:`E|A|B|A`,p:`D-DU-UDU`,b:2}],s:[[`Intro`,[`E`,`A`,`B`,`A`]],[`Chorus`,[`C#m`,`A`,`B`,`E`]]],
 parts:`Intro: |E|A|B|A| / |E|A|B|A|E|\nChorus: A B / E / C#m A B E / A B / E / |C#m A B B|A|\nVerse 1: B E / A / |B E|A| / B E / A / B E\nChorus: A B / E / C#m A B E / A B / E / |C#m A B B|A|\nVerse 2: B E / A / |B E|A| / B E / A / B E\nChorus: A B / E / |C#m A B|\nBridge: |E|A|E|A|E|A| / |E|A| / |E|A|E| / |C#m|A| / |B|A|E|\nChorus: A B / E / C#m A B E / A B / E / |C#m A B B|E|`,
 x:`No chart lists this song’s strum, so start with the folk pattern and adjust it by ear.`},
+{n:`Ripped Pants`,a:`SpongeBob SquarePants`,bpm:123,ug:`misc-cartoons/spongebob-squarepants-ripped-pants-chords-655517`,src:[2,1879],c:[`C`,`Am`,`Dm`,`G`,`Em`,`A7`,`Fm`,`G6`,`G7`],pats:[[`Start with`,0]],
+st:[{n:`Verse`,ch:`C|Am|Dm|G|Em|A7|Dm|G`,p:`D-DU-UDU`,v:`2URCqD8Fxnc?start=25`,b:2},{n:`Bridge`,ch:`Em|A7|Dm|Fm|Em|A7|Dm|G`,p:`D-DU-UDU`,v:`2URCqD8Fxnc?start=25`,b:2}],s:[[`Verse, first half`,[`C`,`Am`,`Dm`,`G`]],[`Verse, second half`,[`Em`,`A7`,`Dm`,`G`]],[`Bridge`,[`Em`,`A7`,`Dm`,`Fm`]]],
+parts:`Intro: C Am / Dm G / Em A7 / Dm G\nVerse 1: |C|Am|Dm|G| / |Em|A7|Dm|G|\nBridge: |Em|A7|Dm|Fm| / |Em|A7|Dm|G|\nVerse 2: |C|Am|Dm|G| / |Em|A7|Dm|G|\nOutro: G6 G7 G C`,
+x:`In the intro, strum each chord once and let it ring. The full strum starts with verse 1.`},
 {n:`12-bar blues in A`,a:``,bpm:80,c:[`A7`,`D7`,`E7`],pats:[[`Start with`,1]],
 st:[{n:`Shuffle`,ch:`A7|A7|A7|A7|D7|D7|A7|A7|E7|D7|A7|E7`,p:`D-UD-UD-UD-U`,v:`uKecmcV0A5Q?start=165`,b:3}],s:[[`Bars 1 to 4`,[`A7`,`A7`,`A7`,`A7`]],[`Bars 5 to 8`,[`D7`,`D7`,`A7`,`A7`]],[`Bars 9 to 12`,[`E7`,`D7`,`A7`,`E7`]]],
 parts:`12 bars: |A7|A7|A7|A7| / |D7|D7|A7|A7| / |E7|D7|A7|E7|`,x:`Not one song but the shape behind thousands of them. Loop it and make up riffs over it.`}
 ];
-var SG={"Viva la Vida":[`pop`,`rock`],"Hurt":[`folk`,`rock`],"San Luis":[`indie`,`folk`],"Skinny Love":[`indie`,`folk`],"Big Black Car (bonus)":[`indie`],"Knockin’ on Heaven’s Door":[`rock`,`folk`],"Horse with No Name":[`folk`],"Stand By Me":[`pop`],"Let It Be":[`pop`,`rock`],"Wagon Wheel":[`country`,`folk`],"Brown Eyed Girl":[`pop`,`rock`],"Sweet Home Alabama":[`rock`,`country`],"Three Little Birds":[`pop`],"Bad Moon Rising":[`rock`,`country`],"Zombie":[`rock`,`indie`],"Leaving on a Jet Plane":[`folk`],"Folsom Prison Blues":[`country`,`blues`],"Wonderwall":[`rock`,`pop`],"Riptide":[`indie`,`folk`,`pop`],"Sparks":[`indie`,`pop`],"Upside Down":[`pop`,`folk`],"I’ll Be Alright":[`indie`,`folk`],"Oh Yeah":[`indie`,`pop`],"Angela":[`indie`,`folk`],"White Winter Hymnal":[`indie`,`folk`],"Ancient Love":[`indie`,`folk`],"12-bar blues in A":[`blues`,`rock`]};
+var SG={"Viva la Vida":[`pop`,`rock`],"Hurt":[`folk`,`rock`],"San Luis":[`indie`,`folk`],"Skinny Love":[`indie`,`folk`],"Big Black Car (bonus)":[`indie`],"Knockin’ on Heaven’s Door":[`rock`,`folk`],"Horse with No Name":[`folk`],"Stand By Me":[`pop`],"Let It Be":[`pop`,`rock`],"Wagon Wheel":[`country`,`folk`],"Brown Eyed Girl":[`pop`,`rock`],"Sweet Home Alabama":[`rock`,`country`],"Three Little Birds":[`pop`],"Bad Moon Rising":[`rock`,`country`],"Zombie":[`rock`,`indie`],"Leaving on a Jet Plane":[`folk`],"Folsom Prison Blues":[`country`,`blues`],"Wonderwall":[`rock`,`pop`],"Riptide":[`indie`,`folk`,`pop`],"Sparks":[`indie`,`pop`],"Upside Down":[`pop`,`folk`],"I’ll Be Alright":[`indie`,`folk`],"Oh Yeah":[`indie`,`pop`],"Angela":[`indie`,`folk`],"White Winter Hymnal":[`indie`,`folk`],"Ancient Love":[`indie`,`folk`],"Ripped Pants":[`pop`,`rock`],"12-bar blues in A":[`blues`,`rock`]};
 SONGS.forEach(function(s){s.g=SG[s.n]||[];s.t=s.t||`Start slow, then work up to ${s.bpm} BPM.`});
 // Strum grid. One row per bar; labels count the beat (1 & / 1 & a / 1 e & a).
 var STL={2:[``,`&amp;`],3:[``,`&amp;`,`a`],4:[``,`e`,`&amp;`,`a`]};
@@ -1287,7 +1293,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261220-10',liveBuild=``;
+var BUILD='20261221-1',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
