@@ -490,7 +490,7 @@ x:`No chart lists this song’s strum, so start with the folk pattern and adjust
 st:[{n:`Verse`,ch:`C|Am|Dm|G|Em|A7|Dm|G`,p:`D-DU-UDU`,v:`2URCqD8Fxnc?start=25`,b:2},{n:`Bridge`,ch:`Em|A7|Dm|Fm|Em|A7|Dm|G`,p:`D-DU-UDU`,v:`2URCqD8Fxnc?start=25`,b:2}],s:[[`Verse, first half`,[`C`,`Am`,`Dm`,`G`]],[`Verse, second half`,[`Em`,`A7`,`Dm`,`G`]],[`Bridge`,[`Em`,`A7`,`Dm`,`Fm`]]],
 parts:`Intro: C Am / Dm G / Em A7 / Dm G\nVerse 1: |C|Am|Dm|G| / |Em|A7|Dm|G|\nBridge: |Em|A7|Dm|Fm| / |Em|A7|Dm|G|\nVerse 2: |C|Am|Dm|G| / |Em|A7|Dm|G|\nOutro: G6 G7 G C`,
 x:`In the intro, strum each chord once and let it ring. The full strum starts with verse 1.`},
-{n:`Creep (acoustic)`,a:`Radiohead`,df:52,bpm:92,ug:`radiohead/creep-chords-4169`,src:[1,45506],c:[`G`,`B`,`C`,`Cm`,`Gsus4`,`Bsus4`,`Cadd9`,`Csus4`],pats:[[`Start with`,0]],
+{n:`Creep (acoustic)`,a:`Radiohead`,df:42,bpm:92,ug:`radiohead/creep-chords-4169`,src:[1,45506],c:[`G`,`B`,`C`,`Cm`,`Gsus4`,`Bsus4`,`Cadd9`,`Csus4`],pats:[[`Start with`,0]],
 st:[{n:`Whole song`,ch:`G|G|B|B|C|C|Cm|Cm`,p:`D---D--UD-D--UDU`,v:`yYET_PKj5ew?start=644`,b:4},{n:`With the added notes`,ch:`G|Gsus4:2 G|B|Bsus4:2 B|C|Cadd9:2 C|Cm|Csus4:2 Cm`,p:`D---D--UD-D--UDU`,v:`yYET_PKj5ew?start=795`,b:4}],s:[[`Whole song`,[`G`,`B`,`C`,`Cm`]]],
 parts:`Intro: |G|G|B|B| / |C|C|Cm|Cm|\nVerse 1: |G|G|B|B| / |C|C|Cm|Cm| / |G|G|B|B| / |C|C|Cm|Cm|\nChorus: |G|G|B|B| / |C|C|Cm|Cm|\nVerse 2: |G|G|B|B| / |C|C|Cm|Cm| / |G|G|B|B| / |C|C|Cm|Cm|\nChorus: |G|G|B|B| / |C|C|Cm|Cm|\nBridge: |G|G|B|B| / |C|C|Cm|Cm| / |G|G|B|B| / |C|C|Cm|Cm|\nVerse 3: |G|G|B|B| / |C|C|Cm|Cm|\nChorus: |G|G|B|B| / |C|C|Cm|Cm| / G`,
 x:`The same four chords go round the whole song, two bars each. Play the verses quietly and build up into each chorus.`},
@@ -1299,7 +1299,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261222-1',liveBuild=``;
+var BUILD='20261222-2',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
