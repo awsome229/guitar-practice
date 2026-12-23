@@ -94,17 +94,15 @@ summary{cursor:pointer;font-weight:600}
 .nw{display:flex;align-items:center;gap:8px;margin:4px 0 8px}.nw .ch{width:64px;min-width:min-content;padding:4px}.nw .ch b{font-size:15px}.nw .nx{opacity:.5}
 .pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 14px}.pg.two{grid-template-columns:repeat(2,minmax(0,1fr))}.pg.one{grid-template-columns:minmax(0,1fr)}.pgb{display:grid;row-gap:4px;padding:6px 0 8px;border-radius:8px;background:var(--seg);overflow:hidden}
 .pgc{grid-row:1;height:22px;line-height:22px;padding-left:6px;font-size:15px;font-weight:700;white-space:nowrap;border-left:3px solid transparent}.pgc.chg{border-color:var(--ac)}.pgc.now{color:var(--ac)}.pgd{grid-row:2;justify-self:start;margin-left:9px;width:6px;height:6px;border-radius:50%;background:var(--mu);opacity:.5}.pgd.now{background:var(--ac);opacity:1}
-.pc{row-gap:2px;margin:0 0 14px}.pc .cb{grid-row:1;text-align:left;font-weight:700;font-size:15px;padding:3px 6px;border-radius:8px 8px 0 0;background:var(--seg);white-space:nowrap;overflow:hidden;text-overflow:clip;border-left:2px solid var(--card)}
-.pc .a{grid-row:2}.pc .c{grid-row:3}.pc .cb.now{color:var(--ac)}
 .pt.dense{gap:2px}.pt.dense .a{font-size:17px}.pt.dense .c{font-size:10px}
 .h3{font:600 17px var(--f);margin:16px 0 4px}
 .ez{display:block;font:600 11px/1.3 var(--f);color:var(--ac);margin:2px 0 4px}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.g4 .ch{padding:4px 2px}.g4 .ch b{font-size:13px}
-.sec{margin:10px 0 2px}.sec>b{display:block;font-size:14px;margin-bottom:4px}.sec>.mu{display:block}
+.sec{margin:14px 0 2px}.sec>b{display:block;font-size:13px;color:var(--mu);margin-bottom:4px}.sec>.mu{display:block}
 .brow{display:flex;align-items:center;gap:8px}.brow .bars{flex:1}
 .crow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0}
-.cc{font:600 16px var(--f);color:var(--ac);background:var(--bg);border-radius:8px;padding:4px 10px}
-.sec .bars{margin:4px 0}.sec .bar{padding:6px 2px}.sec .bar b{font-size:16px}
+.cc{font:600 17px var(--f);color:var(--tx);min-width:44px}
+.sec .bars{margin:4px 0;gap:4px 0}.sec .bar{padding:2px 8px;text-align:left;border:0;border-left:1px solid var(--bd);border-radius:0;background:none}.sec .bar b{font-size:17px;color:var(--tx)}
 .vid{border:0;padding:0;margin:0 0 8px}.vid summary{color:var(--ac);min-height:44px;display:flex;align-items:center}.vid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;display:block}
 .ly{margin:14px 0 6px}.ly summary{font-weight:600;cursor:pointer;padding:8px 0}
 .neck{width:100%;height:auto;display:block}
@@ -526,17 +524,17 @@ function shp(c,s){var x=s&&s.sh&&s.sh[c]||CH[c];return x&&x.f}
 // Strum + chords. ch: bars split by |, chords by spaces; "Am:3" lasts 3 beats, a bare chord shares what is left of the bar. m = beats per bar (4).
 function chSlots(ch,m,b){var o=[];ch.split(`|`).forEach(function(bar){var cs=bar.trim().split(/ +/).map(function(x){var k=x.lastIndexOf(`:`);return k>0?[x.slice(0,k),+x.slice(k+1)]:[x,0]}),fx=0,fr=0;
 cs.forEach(function(c){if(c[1])fx+=c[1];else fr++});cs.forEach(function(c){for(var j=0,n=Math.round((c[1]||(m-fx)/fr)*b);j<n;j++)o.push(c[0])})});return o}
-function stView(q,s){if(!q.ch)return stGrid(q.p,q.b,0,s);var b=q.b,per=(q.m||4)*b,L=chSlots(q.ch,q.m||4,b),P=q.p.length,N=P,i,j,k,h,x,c;
+function stView(q,s){if(!q.ch)return stGrid(q.p,q.b,0,s);var b=q.b,per=(q.m||4)*b,L=chSlots(q.ch,q.m||4,b),P=q.p.length,N=P,i,j,k,h,x;
 while(N%L.length)N+=P;var chs=[];for(k=0;k<N;k++)chs.push(L[k%L.length]);
 h=spHead({p:q.p,b:b,m:q.m,s:s,chs:chs})+`<div class='nw'>${nwHTML(chs,0,s)}</div>${pgHTML(L,b,per)}`;
-for(i=0;i<N;i+=per){h+=`<div class='pt pc${per>12?` dense`:``}' style='grid-template-columns:repeat(${per},minmax(0,1fr))'>`;
-for(j=0;j<per;j=k){c=chs[i+j];for(k=j+1;k<per&&chs[i+k]===c;k++);h+=`<div class='cb' style='grid-column:${j+1}/span ${k-j}'>${c}</div>`}
-for(j=0;j<per;j++){x=q.p.charAt((i+j)%P);h+=`<div class='a ${x===`-`?`off`:`on`}' style='grid-column:${j+1}'>${`DxA`.indexOf(x)>-1?`↓`:`UzB`.indexOf(x)>-1?`↑`:`·`}${`xz`.indexOf(x)>-1?`<i>×</i>`:`AB`.indexOf(x)>-1?`<i>›</i>`:``}</div>`}
-for(j=0;j<per;j++)h+=`<div class='c${j%b?``:` bt`}' style='grid-column:${j+1}'>${j%b?STL[b][j%b]:j/b+1}</div>`;h+=`</div>`}return h+`</div>`}
-// the whole progression at a glance: one box per bar, a dot per beat, a chord named only where it changes (screen readers get the same from the rows below)
+// the strum once (at least a full bar): the map above carries the chords
+for(i=0;i<Math.max(P,per);i+=per){h+=`<div class='pt${per>12?` dense`:``}' style='grid-template-columns:repeat(${per},minmax(0,1fr))'>`;
+for(j=0;j<per;j++){x=q.p.charAt((i+j)%P);h+=`<div class='a ${x===`-`?`off`:`on`}'>${`DxA`.indexOf(x)>-1?`↓`:`UzB`.indexOf(x)>-1?`↑`:`·`}${`xz`.indexOf(x)>-1?`<i>×</i>`:`AB`.indexOf(x)>-1?`<i>›</i>`:``}</div>`}
+for(j=0;j<per;j++)h+=`<div class='c${j%b?``:` bt`}'>${j%b?STL[b][j%b]:j/b+1}</div>`;h+=`</div>`}return h+`</div>`}
+// the whole progression at a glance: one box per bar, a dot per beat, a chord named only where it changes
 function pgHTML(L,b,per){var h=``,i,j,k,min=per;for(i=0;i<L.length;i+=per){h+=`<div class='pgb' style='grid-template-columns:repeat(${per},minmax(0,1fr))'>`;
 for(j=0;j<per;j=k){for(k=j+1;k<per&&L[i+k]===L[i+j];k++);min=Math.min(min,k-j);var nw=i+j===0||L[i+j-1]!==L[i+j];h+=`<div class='pgc${nw?` chg`:``}' style='grid-column:${j+1}/span ${k-j}'>${nw?L[i+j]:``}</div>`}
-for(j=0;j<per;j+=b)h+=`<i class='pgd' style='grid-column:${j+1}/span ${b}'></i>`;h+=`</div>`}return `<div class='pg${min<=b?` one`:min<per?` two`:``}' aria-hidden='true'>${h}</div>`}
+for(j=0;j<per;j+=b)h+=`<i class='pgd' style='grid-column:${j+1}/span ${b}'></i>`;h+=`</div>`}return `<div class='pg${min<=b?` one`:min<per?` two`:``}' role='img' aria-label='Chords by bar: ${L.map(function(c,i){return i%per===0?(i?`; `:``)+c:c!==L[i-1]?`, `+c:``}).join(``)}'>${h}</div>`}
 // the chord at slot k and the next different one
 function nwHTML(chs,k,s){var c=chs[k],n=c,i;for(i=1;i<chs.length&&n===c;i++)n=chs[(k+i)%chs.length];function d(x,cl){return `<div class='ch${cl}'><b>${x}</b>${dia(x,s&&s.sh&&s.sh[x]||0)}</div>`}return d(c,``)+(n!==c?`<span class='mu' aria-hidden='true'>→</span>`+d(n,` nx`):``)}
 var SPM=[],SPB={};
@@ -555,13 +553,13 @@ if(!dn)hz=hz.slice(-4).reverse();hz.forEach(function(h,i){spOut(t+i*(dn?.012:.00
 document.addEventListener(`toggle`,function(e){if(!e.target.open&&SP.b&&e.target.contains(SP.b))spStop()},true);
 function spClear(w){w.querySelectorAll(`.now`).forEach(function(e){e.classList.remove(`now`)})}
 function spStop(){if(SP.t)clearInterval(SP.t);SP.t=null;if(SP.b){SP.b.innerHTML=SP_I[0];SP.b.setAttribute(`aria-pressed`,`false`);spClear(SP.b.closest(`.spw`))}SP.b=null}
-function spToggle(btn){var was=SP.b===btn,o=SPM[+btn.getAttribute(`data-sp`)],w=btn.closest(`.spw`),cells=w.querySelectorAll(`.a`),cnt=w.querySelectorAll(`.c`),bands=w.querySelectorAll(`.cb`),nw=w.querySelector(`.nw`),pgc=w.querySelectorAll(`.pgc`),pgd=w.querySelectorAll(`.pgd`),N=o.chs.length,bi=[],i=0,next;spStop();if(was||!o)return;
-// which band each slot sits in: bands are laid out in slot order
-(function(){var n=0;bands.forEach(function(b,j){var sp=+(b.style.gridColumn.split(`span `)[1]||1);for(var q=0;q<sp;q++)bi[n++]=j})})();
+function spToggle(btn){var was=SP.b===btn,o=SPM[+btn.getAttribute(`data-sp`)],w=btn.closest(`.spw`),cells=w.querySelectorAll(`.a`),cnt=w.querySelectorAll(`.c`),nw=w.querySelector(`.nw`),pgc=w.querySelectorAll(`.pgc`),pgd=w.querySelectorAll(`.pgd`),N=o.chs.length,bi=[],i=0,next;spStop();if(was||!o)return;
+// which map segment each slot sits in: segments are laid out in slot order
+(function(){var n=0;pgc.forEach(function(b,j){var sp=+(b.style.gridColumn.split(`span `)[1]||1);for(var q=0;q<sp;q++)bi[n++]=j})})();
 try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume()}catch(e){return}
 SP.b=btn;btn.innerHTML=SP_I[1];btn.setAttribute(`aria-pressed`,`true`);next=ctx.currentTime+.08;
 SP.t=setInterval(function(){if(!btn.isConnected){spStop();return}while(next<ctx.currentTime+.12){var k=i%N,c=o.chs[k],wt=(next-ctx.currentTime)*1000;spStrum(next,o.p.charAt(k%o.p.length),shp(c,o.s)||CH.G.f);if(k%o.b===0)clickAt(next,k%(o.b*(o.m||4))===0);
-setTimeout(function(){if(SP.b!==btn)return;spClear(w);if(cells[k])cells[k].classList.add(`now`);if(cnt[k])cnt[k].classList.add(`now`);if(bands[bi[k]])bands[bi[k]].classList.add(`now`);if(pgd.length){pgc[bi[k]%pgc.length].classList.add(`now`);pgd[Math.floor(k/o.b)%pgd.length].classList.add(`now`)}if(nw&&(k===0||o.chs[k-1]!==c))nw.innerHTML=nwHTML(o.chs,k,o.s)},wt);i++;next+=60/spBpm(o)/o.b}},25)}
+setTimeout(function(){if(SP.b!==btn)return;spClear(w);var q=k%(cells.length||1);if(cells[q])cells[q].classList.add(`now`);if(cnt[q])cnt[q].classList.add(`now`);if(pgd.length){var g=bi[k%bi.length];while(g&&!pgc[g].classList.contains(`chg`))g--;pgc[g].classList.add(`now`);pgd[Math.floor(k/o.b)%pgd.length].classList.add(`now`)}if(nw&&(k===0||o.chs[k-1]!==c))nw.innerHTML=nwHTML(o.chs,k,o.s)},wt);i++;next+=60/spBpm(o)/o.b}},25)}
 function patGrid(p,s){return stGrid(p,2,0,s)}
 // Strum fixes: yours on this device, or the group owner's for everyone.
 var LFIX={};try{LFIX=JSON.parse(sg(`gp_fix`)||`{}`)||{}}catch(e){LFIX={}}
@@ -582,8 +580,9 @@ return `<pre class='tab'>${top?top+`\n`:``}${pesc(t)}</pre>`}
 assert(chordOf([0,2,2,1,0,0])===`E`&&chordOf([2,4,4,2,2,2])===`F#m`&&chordOf([-1,3,2,0,1,0])===`C`&&chordOf([-1,0,2,2,-1,-1])===`A5`&&chordOf([0,-1,-1,-1,-1,-1])===null);
 function assert(c){if(!c)console.error(`chordOf self-check failed`)}
 function partsHTML(s){var seen={},h=``;s.parts.split(`\n`).forEach(function(l){var k=l.indexOf(`: `),nm=l.slice(0,k),body=l.slice(k+2);
-if(seen[nm]===body){h+=`<div class='sec'><b>${nm}</b><span class='mu'>Same as before</span></div>`;return}seen[nm]=body;
-var rows=[];body.split(` / `).forEach(function(r){var last=rows[rows.length-1];if(last&&last.r===r)last.n++;else rows.push({r:r,n:1})});
+if(seen[body]){h+=`<div class='sec'><b>${nm}</b><span>Same as ${seen[body]===nm?`before`:seen[body]}</span></div>`;return}seen[body]=nm;
+// bar lines only when the whole section has them; a mix reads as clutter
+var rows=[],rs=body.split(` / `),bars=rs.every(function(r){return /^(\||TAB)/.test(r)});rs.forEach(function(r){if(!bars&&r.charAt(0)===`|`)r=r.slice(1,-1).replace(/\|/g,` `);var last=rows[rows.length-1];if(last&&last.r===r)last.n++;else rows.push({r:r,n:1})});
 h+=`<div class='sec'><b>${nm}</b>`+rows.map(function(o){var r=o.r,x=o.n>1?`<span class='mu'>×${o.n}</span>`:``;
 if(/^TAB\d+$/.test(r)&&s.tabs&&s.tabs[+r.slice(3)])return tabHTML(s.tabs[+r.slice(3)]);
 if(r===`TAB`)return `<div class='crow'><span class='mu'>Riff (see the full tab)</span></div>`;
@@ -1317,7 +1316,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261223-4',liveBuild=``;
+var BUILD='20261223-5',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
