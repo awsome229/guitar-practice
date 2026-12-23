@@ -92,6 +92,8 @@ summary{cursor:pointer;font-weight:600}
 .sp{display:flex;align-items:center;gap:6px;margin:8px 0}.sp .btn{display:inline-flex;align-items:center;justify-content:center;width:44px;padding:0;border-radius:22px}
 .sp .sp-b{background:var(--ac);border-color:var(--ac);color:#fff;margin-right:auto}.sp .sp-m{border:0;background:var(--seg);color:var(--ac);font-size:22px}.sp .spv{min-width:64px;text-align:center}
 .nw{display:flex;align-items:center;gap:8px;margin:4px 0 8px}.nw .ch{width:64px;min-width:min-content;padding:4px}.nw .ch b{font-size:15px}.nw .nx{opacity:.5}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 14px}.pg.two{grid-template-columns:repeat(2,minmax(0,1fr))}.pg.one{grid-template-columns:minmax(0,1fr)}.pgb{display:grid;row-gap:4px;padding:6px 0 8px;border-radius:8px;background:var(--seg);overflow:hidden}
+.pgc{grid-row:1;height:22px;line-height:22px;padding-left:6px;font-size:15px;font-weight:700;white-space:nowrap;border-left:3px solid transparent}.pgc.chg{border-color:var(--ac)}.pgc.now{color:var(--ac)}.pgd{grid-row:2;justify-self:start;margin-left:9px;width:6px;height:6px;border-radius:50%;background:var(--mu);opacity:.5}.pgd.now{background:var(--ac);opacity:1}
 .pc{row-gap:2px;margin:0 0 14px}.pc .cb{grid-row:1;text-align:left;font-weight:700;font-size:15px;padding:3px 6px;border-radius:8px 8px 0 0;background:var(--seg);white-space:nowrap;overflow:hidden;text-overflow:clip;border-left:2px solid var(--card)}
 .pc .a{grid-row:2}.pc .c{grid-row:3}.pc .cb.now{color:var(--ac)}
 .pt.dense{gap:2px}.pt.dense .a{font-size:17px}.pt.dense .c{font-size:10px}
@@ -526,11 +528,15 @@ function chSlots(ch,m,b){var o=[];ch.split(`|`).forEach(function(bar){var cs=bar
 cs.forEach(function(c){if(c[1])fx+=c[1];else fr++});cs.forEach(function(c){for(var j=0,n=Math.round((c[1]||(m-fx)/fr)*b);j<n;j++)o.push(c[0])})});return o}
 function stView(q,s){if(!q.ch)return stGrid(q.p,q.b,0,s);var b=q.b,per=(q.m||4)*b,L=chSlots(q.ch,q.m||4,b),P=q.p.length,N=P,i,j,k,h,x,c;
 while(N%L.length)N+=P;var chs=[];for(k=0;k<N;k++)chs.push(L[k%L.length]);
-h=spHead({p:q.p,b:b,m:q.m,s:s,chs:chs})+`<div class='nw'>${nwHTML(chs,0,s)}</div>`;
+h=spHead({p:q.p,b:b,m:q.m,s:s,chs:chs})+`<div class='nw'>${nwHTML(chs,0,s)}</div>${pgHTML(L,b,per)}`;
 for(i=0;i<N;i+=per){h+=`<div class='pt pc${per>12?` dense`:``}' style='grid-template-columns:repeat(${per},minmax(0,1fr))'>`;
 for(j=0;j<per;j=k){c=chs[i+j];for(k=j+1;k<per&&chs[i+k]===c;k++);h+=`<div class='cb' style='grid-column:${j+1}/span ${k-j}'>${c}</div>`}
 for(j=0;j<per;j++){x=q.p.charAt((i+j)%P);h+=`<div class='a ${x===`-`?`off`:`on`}' style='grid-column:${j+1}'>${`DxA`.indexOf(x)>-1?`↓`:`UzB`.indexOf(x)>-1?`↑`:`·`}${`xz`.indexOf(x)>-1?`<i>×</i>`:`AB`.indexOf(x)>-1?`<i>›</i>`:``}</div>`}
 for(j=0;j<per;j++)h+=`<div class='c${j%b?``:` bt`}' style='grid-column:${j+1}'>${j%b?STL[b][j%b]:j/b+1}</div>`;h+=`</div>`}return h+`</div>`}
+// the whole progression at a glance: one box per bar, a dot per beat, a chord named only where it changes (screen readers get the same from the rows below)
+function pgHTML(L,b,per){var h=``,i,j,k,min=per;for(i=0;i<L.length;i+=per){h+=`<div class='pgb' style='grid-template-columns:repeat(${per},minmax(0,1fr))'>`;
+for(j=0;j<per;j=k){for(k=j+1;k<per&&L[i+k]===L[i+j];k++);min=Math.min(min,k-j);var nw=i+j===0||L[i+j-1]!==L[i+j];h+=`<div class='pgc${nw?` chg`:``}' style='grid-column:${j+1}/span ${k-j}'>${nw?L[i+j]:``}</div>`}
+for(j=0;j<per;j+=b)h+=`<i class='pgd' style='grid-column:${j+1}/span ${b}'></i>`;h+=`</div>`}return `<div class='pg${min<=b?` one`:min<per?` two`:``}' aria-hidden='true'>${h}</div>`}
 // the chord at slot k and the next different one
 function nwHTML(chs,k,s){var c=chs[k],n=c,i;for(i=1;i<chs.length&&n===c;i++)n=chs[(k+i)%chs.length];function d(x,cl){return `<div class='ch${cl}'><b>${x}</b>${dia(x,s&&s.sh&&s.sh[x]||0)}</div>`}return d(c,``)+(n!==c?`<span class='mu' aria-hidden='true'>→</span>`+d(n,` nx`):``)}
 var SPM=[],SPB={};
@@ -549,13 +555,13 @@ if(!dn)hz=hz.slice(-4).reverse();hz.forEach(function(h,i){spOut(t+i*(dn?.012:.00
 document.addEventListener(`toggle`,function(e){if(!e.target.open&&SP.b&&e.target.contains(SP.b))spStop()},true);
 function spClear(w){w.querySelectorAll(`.now`).forEach(function(e){e.classList.remove(`now`)})}
 function spStop(){if(SP.t)clearInterval(SP.t);SP.t=null;if(SP.b){SP.b.innerHTML=SP_I[0];SP.b.setAttribute(`aria-pressed`,`false`);spClear(SP.b.closest(`.spw`))}SP.b=null}
-function spToggle(btn){var was=SP.b===btn,o=SPM[+btn.getAttribute(`data-sp`)],w=btn.closest(`.spw`),cells=w.querySelectorAll(`.a`),cnt=w.querySelectorAll(`.c`),bands=w.querySelectorAll(`.cb`),nw=w.querySelector(`.nw`),N=o.chs.length,bi=[],i=0,next;spStop();if(was||!o)return;
+function spToggle(btn){var was=SP.b===btn,o=SPM[+btn.getAttribute(`data-sp`)],w=btn.closest(`.spw`),cells=w.querySelectorAll(`.a`),cnt=w.querySelectorAll(`.c`),bands=w.querySelectorAll(`.cb`),nw=w.querySelector(`.nw`),pgc=w.querySelectorAll(`.pgc`),pgd=w.querySelectorAll(`.pgd`),N=o.chs.length,bi=[],i=0,next;spStop();if(was||!o)return;
 // which band each slot sits in: bands are laid out in slot order
 (function(){var n=0;bands.forEach(function(b,j){var sp=+(b.style.gridColumn.split(`span `)[1]||1);for(var q=0;q<sp;q++)bi[n++]=j})})();
 try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume()}catch(e){return}
 SP.b=btn;btn.innerHTML=SP_I[1];btn.setAttribute(`aria-pressed`,`true`);next=ctx.currentTime+.08;
 SP.t=setInterval(function(){if(!btn.isConnected){spStop();return}while(next<ctx.currentTime+.12){var k=i%N,c=o.chs[k],wt=(next-ctx.currentTime)*1000;spStrum(next,o.p.charAt(k%o.p.length),shp(c,o.s)||CH.G.f);if(k%o.b===0)clickAt(next,k%(o.b*(o.m||4))===0);
-setTimeout(function(){if(SP.b!==btn)return;spClear(w);if(cells[k])cells[k].classList.add(`now`);if(cnt[k])cnt[k].classList.add(`now`);if(bands[bi[k]])bands[bi[k]].classList.add(`now`);if(nw&&(k===0||o.chs[k-1]!==c))nw.innerHTML=nwHTML(o.chs,k,o.s)},wt);i++;next+=60/spBpm(o)/o.b}},25)}
+setTimeout(function(){if(SP.b!==btn)return;spClear(w);if(cells[k])cells[k].classList.add(`now`);if(cnt[k])cnt[k].classList.add(`now`);if(bands[bi[k]])bands[bi[k]].classList.add(`now`);if(pgd.length){pgc[bi[k]%pgc.length].classList.add(`now`);pgd[Math.floor(k/o.b)%pgd.length].classList.add(`now`)}if(nw&&(k===0||o.chs[k-1]!==c))nw.innerHTML=nwHTML(o.chs,k,o.s)},wt);i++;next+=60/spBpm(o)/o.b}},25)}
 function patGrid(p,s){return stGrid(p,2,0,s)}
 // Strum fixes: yours on this device, or the group owner's for everyone.
 var LFIX={};try{LFIX=JSON.parse(sg(`gp_fix`)||`{}`)||{}}catch(e){LFIX={}}
@@ -1311,7 +1317,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261223-3',liveBuild=``;
+var BUILD='20261223-4',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};

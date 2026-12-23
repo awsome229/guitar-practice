@@ -35,7 +35,7 @@ Never put lyrics in the app. People paste their own into "My lyrics", which stay
 - `n` name, `a` artist, `capo`, `bpm`, `tun` tuning note, `ug` chart path, `src:[version, ratings]`, `c` every chord used, `x` one short playing note.
 - `pats:[["Start with", i]]` the beginner pattern, an index into `PT`.
 - `st:[{n, p, b, v}]` strums. `p` has one letter per slot: `D` down, `U` up, `-` miss, `x`/`z` muted down/up, `A`/`B` accented down/up. `b` is slots per beat: 2 eighths, 3 shuffle, 4 sixteenths. Saved edits are stored by position, so add new strums at the end.
-- `ch` on a strum: the chords it is played over, shown above the arrows and played by the strum player. Bars split by `|`, chords by spaces; `Am:3` lasts 3 beats, a bare chord shares the rest of the bar. Example `Am G|C`. `m` = beats per bar if not 4. From a source, never from memory; `check` makes every bar add up.
+- `ch` on a strum: the chords it is played over, shown above the arrows, drawn as the progression map (one box per bar, a chord named only where it changes) and played by the strum player. Bars split by `|`, chords by spaces; `Am:3` lasts 3 beats, a bare chord shares the rest of the bar. Example `Am G|C`. `m` = beats per bar if not 4. From a source, never from memory; `check` makes every bar add up.
 - `s:[[name, [chords]]]` short loops for practice sessions.
 - `parts` the full chart: `Name: row / row`, joined with `\n`. A row is `|bars|` or the chords of one line. `TAB0` points into `tabs`.
 - `tabs` tab text, 6 lines each. Keep the chart's riffs. Double every backslash. Stacked notes get their chord name automatically.
