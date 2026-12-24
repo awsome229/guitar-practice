@@ -29,11 +29,13 @@ p{margin:6px 0}
 @supports (backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px)){#tabs{background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}}
 #tabs button{background:none;border:0;color:var(--mu);font:600 11px var(--f);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;cursor:pointer}
 #tabs button[aria-current=page]{color:var(--ac)}
+#tabs [data-t=songs]{color:var(--tx)}#tabs [data-t=songs] svg{width:48px;height:48px;padding:11px;margin-top:-24px;border-radius:50%;background:var(--tx);color:var(--bg)}#tabs [data-t=songs][aria-current=page] svg{background:var(--ac);color:var(--on)}
 body.full #tabs{display:none}
 .song>summary{padding:14px 0;font:600 19px var(--f);list-style:none;display:flex;justify-content:space-between;align-items:center}
 .song>summary::-webkit-details-marker{display:none}
 .song>summary::after{content:"+";color:var(--ac);font-size:24px}
 .song[open]>summary::after{content:"−"}
+.song.hero{border:0}.song.hero>summary{padding:0;gap:14px;font-size:22px;line-height:1.2}.song.hero>summary>span{flex:1;min-width:0}.song.hero[open]>summary{margin-bottom:14px}
 .song .card{border:0;margin:0;padding:0 0 14px}
 .tn-note{font:700 64px/1 var(--f);margin:6px 0}
 .tn-gauge{position:relative;height:40px;margin:14px 0 4px;border:1px solid var(--bd);border-radius:6px;background:var(--bg)}
@@ -611,10 +613,9 @@ function songDiff(s){if(s.df!==undefined)return s.df;var u={},lv,st=0;s.c.forEac
 lv=Object.keys(u).map(function(c){return chLv(c,s)});(s.st||[]).forEach(function(p){st=Math.max(st,(p.b===3?4:p.b===4?6:0)+(/[xzAB]/.test(p.p)?2:0)+(p.p.length>p.b*4?1:0))});
 return s.df=Math.max.apply(null,lv)*10+lv.filter(function(l){return l>1}).length*2+lv.length*.5+st+(s.bpm>=140?2:0)}
 function diffName(d){return d<=21?`Easy`:d<=38?`Medium`:`Hard`}
-function songs_(){var h=`<h1>Songs</h1>`+hand()+`<div class='card list'>`;
-SONGS.map(function(s,i){return{s:s,i:i,f:songDiff(s)}}).sort(function(a,b){return a.f-b.f}).forEach(function(o){var s=o.s,gl=prof&&prof.goal===s.n;
-h+=`<details class='song'${gl||SE===o.i?` open`:``}><summary><span>${s.n}${gl?`<span class='tag'>Goal</span>`:``}<small class='mu' style='display:block;font:500 13px var(--f)'>${diffName(o.f)} · ${s.a?s.a+` · `:``}${songProg(s)}% ready</small></span></summary>${songHTML(s,o.i)}</details>`});
-return h+`</div>`}
+function songs_(){var gl=goalSong();
+function row(s){var g=s===gl,i=SONGS.indexOf(s),pc=songProg(s);return `<details class='song${g?` card hero`:``}'${SE===i?` open`:``}><summary>${g?ringHTML(pc):``}<span>${g?`<small class='lab' style='display:block'>Working toward</small>`:``}${s.n}<small class='mu' style='display:block;font:500 13px var(--f)'>${[diffName(songDiff(s)),s.a,g?``:pc+`% ready`].filter(Boolean).join(` · `)}</small></span></summary>${songHTML(s,i)}</details>`}
+return `<h1>Songs</h1>${gl?row(gl):``}<div class='card list'>${SONGS.filter(function(s){return s!==gl}).sort(function(a,b){return a.n.localeCompare(b.n)}).map(row).join(``)}</div>`}
 function seCycle(k){var a=k.split(`|`),s=SONGS[+a[0]],j=+a[1],pos=+a[2],st=stOf(s),cur=(SE_W[j]!==undefined?SE_W[j]:st[j].p),c=cur.charAt(pos),nx={'-':`D`,D:`U`,U:`x`,x:`-`,z:`-`,A:`U`,B:`x`}[c]||`-`;SE_W[j]=cur.slice(0,pos)+nx+cur.slice(pos+1)}
 var SE_W={};
 async function seSave(i){var s=SONGS[i],st=stOf(s),f=st.map(function(p,j){return SE_W[j]!==undefined?SE_W[j]:p.p});LFIX[s.n]=f;ss(`gp_fix`,JSON.stringify(LFIX));
@@ -1028,11 +1029,12 @@ ids.forEach(function(id,i){if(st(id)<3)SK[id]={st:3,h:0,r:0,iv:0,due:t+1+i%7,S:1
 // ---- Screens ----
 var GEAR=`<svg width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><circle cx='12' cy='12' r='3'/><path d='M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z'/></svg>`;
 function stepRow(s,i){return `<div class='stp' style='animation-delay:${i*40}ms'><span class='ic' style='background:${s.bg}' aria-hidden='true'>${s.ic}</span><div><b>${s.n}${s.tag?`<span class='tag'>${s.tag}</span>`:``}</b><small>${s.sub}</small></div><span class='m'>${s.m} min</span></div>`}
+function ringHTML(pc){return `<div class='ring'><svg viewBox='0 0 64 64' width='64' height='64' aria-hidden='true'><circle cx='32' cy='32' r='27' fill='none' stroke='var(--bd)' stroke-width='7'/><circle cx='32' cy='32' r='27' fill='none' stroke='var(--ac)' stroke-width='7' stroke-linecap='round' stroke-dasharray='169.6' stroke-dashoffset='${169.6*(1-pc/100)}' transform='rotate(-90 32 32)'/></svg><span>${pc}%</span></div>`}
 function home_(){
 var P=plan(mins),S=goalSong(),d=new Date(),done=days.indexOf(today())>-1,h=``;
 h+=`<div class='hello'><div><p class='mu'>${FULL[d.getDay()]} · ${LV[level()]}</p><h1>Hey ${pesc(prof.name||`there`)} 👋</h1></div><button class='circ' data-t='set' aria-label='Settings'>${GEAR}</button></div>`;
 h+=`<div class='card hero'><div class='row sb'><span class='lab'>${done?`Practiced today ✓`:`Today’s session`}</span><div class='pill' role='group' aria-label='Time today'>${[10,20,30].map(function(m){return `<button data-min='${m}' aria-pressed='${m===mins}' aria-label='${m} minutes'>${m}${m===30?` min`:``}</button>`}).join(``)}</div></div><div class='steps'>${P.steps.map(stepRow).join(``)}</div><button class='big go' id='go'><svg width='18' height='18' viewBox='0 0 24 24' fill='currentColor' aria-hidden='true'><path d='M7 4.5v15l13-7.5z'/></svg>${done?`Practice again`:`Start practice`}</button>${P.why?`<p class='mu' style='margin-top:10px'>Picked for you: ${P.why}</p>`:``}</div>`;
-if(S){var ks=songSkills(S),pc=songProg(S);h+=`<div class='card hero'><div class='row sb'><span class='lab'>Working toward</span><span class='gpick'><button class='back' tabindex='-1' aria-hidden='true'>Change</button><select id='gsel' aria-label='Change goal song'>${SONGS.slice().sort(function(a,b){return songDiff(a)-songDiff(b)}).map(function(x){return `<option${x.n===S.n?` selected`:``}>${pesc(x.n)}</option>`}).join(``)}</select></span></div><div class='goal'><div class='ring'><svg viewBox='0 0 64 64' width='64' height='64' aria-hidden='true'><circle cx='32' cy='32' r='27' fill='none' stroke='var(--bd)' stroke-width='7'/><circle cx='32' cy='32' r='27' fill='none' stroke='var(--ac)' stroke-width='7' stroke-linecap='round' stroke-dasharray='169.6' stroke-dashoffset='${169.6*(1-pc/100)}' transform='rotate(-90 32 32)'/></svg><span>${pc}%</span></div><div><b>${S.n}</b><div class='chips'>${ks.map(function(id){return `<span class='chip s${st(id)}'>${chipName(SKI[id])}${st(id)>=3?` ✓`:``}</span>`}).join(``)}</div></div></div></div>`}
+if(S){var ks=songSkills(S),pc=songProg(S);h+=`<div class='card hero'><div class='row sb'><span class='lab'>Working toward</span><span class='gpick'><button class='back' tabindex='-1' aria-hidden='true'>Change</button><select id='gsel' aria-label='Change goal song'>${SONGS.slice().sort(function(a,b){return songDiff(a)-songDiff(b)}).map(function(x){return `<option${x.n===S.n?` selected`:``}>${pesc(x.n)}</option>`}).join(``)}</select></span></div><div class='goal'>${ringHTML(pc)}<div><b>${S.n}</b><div class='chips'>${ks.map(function(id){return `<span class='chip s${st(id)}'>${chipName(SKI[id])}${st(id)>=3?` ✓`:``}</span>`}).join(``)}</div></div></div></div>`}
 else h+=`<div class='card hero'><span class='lab'>Working toward</span><p>Pick a goal song and your sessions will build toward it.</p><button class='btn go' data-t='songs'>Choose a song</button></div>`;
 var off=(d.getDay()+6)%7,dots=``,i,x,k;for(i=0;i<7;i++){x=new Date(d.getFullYear(),d.getMonth(),d.getDate()-off+i);k=x.getFullYear()+`-`+(x.getMonth()+1)+`-`+x.getDate();dots+=`<div class='dd'>${`MTWTFSS`[i]}<i class='${days.indexOf(k)>-1?`y`:i===off?`t`:``}'></i></div>`}
 h+=`<div class='row sb' style='margin-top:20px'><h2 style='margin:0'>This week</h2><span class='mu'>${streak()?`🔥 ${streak()}-day streak`:`Start your streak today`}</span></div><div class='days' aria-label='Days practiced this week'>${dots}</div>`;
@@ -1320,7 +1322,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261224-1',liveBuild=``;
+var BUILD='20261224-2',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
