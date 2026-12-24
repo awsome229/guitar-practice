@@ -61,6 +61,9 @@ Songs is the tab people use most: it has the raised button in the tab bar, and t
 - Friends have real progress saved. Never change `SK` fields, skill ids or song names without migrating what people already have.
 - The curriculum covers all the fundamentals, not just the songs people ask for.
 
+## Chord builder
+On the Learn tab (`build_()`): tap frets to place fingers, tap above the nut for open or not played. `cbRead()` names the shape from `QB`, which is `QL` plus rarer chords; a new type also needs its full name in `QN`. Tab labels use only `QL`, so they don't change.
+
 ## Group features
 Accounts, feed and riffs use the owner's Supabase project; the tables and access rules are in `supabase-setup.sql`. The key in `index.html` is the public one. The app must keep working without any Claude subscription.
 

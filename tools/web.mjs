@@ -169,6 +169,7 @@ const commands = {
       Object.keys(VIEWS).filter(v => !['sess', 'done'].includes(v)).forEach(v => { try { go(v); } catch (e) { bad.push(`screen ${v}: ${e.message}`); } });
       go('songs'); openSong(1); if (document.querySelector('#song').hidden || document.querySelector('#song-n').textContent !== SONGS[1].n) bad.push('Tapping a song does not open it');
       go('home'); if (!document.querySelector('#song').hidden) bad.push('An open song stays over other tabs');
+      go('build'); ['clear', '0|0', '1|3', '2|2', '4|1'].forEach(k => document.querySelector(`[data-cb="${k}"]`).click()); if (document.querySelector('.cbr b').textContent !== 'C') bad.push('Chord builder does not recognise a C');
       if ((pgHTML(chSlots('G|G|C D', 4, 2), 2, 8).match(/ chg/g) || []).length !== 3) bad.push('Progression map marks the wrong chord changes');
       return { bad, order: SONGS.slice().sort((a, c) => songDiff(a) - songDiff(c)).map(s => `${diffName(songDiff(s)).padEnd(7)}${String(songDiff(s)).padEnd(6)}${s.n}${(s.st || []).some(q => q.v) ? '' : '   (no lesson)'}`) };
     }));
