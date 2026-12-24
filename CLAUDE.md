@@ -43,13 +43,13 @@ Never put lyrics in the app. People paste their own into "My lyrics", which stay
 - A new chord goes in `CH`: `f` frets low E to high e (-1 = skip), `n` fingers (`T` = thumb), `b:[fret, from string, to string]` for a barre. `chart` prints these as `f`, `n` and `barre`; give the barred strings finger 1, which it shows as 0.
 - An easier stand-in for a hard chord goes in `EZ`, which labels it "Easier Bm" in every song that needs it.
 
-Songs is the tab people use most: it has the raised button in the tab bar, and the goal song sits on top as a big card. The list below is alphabetical. `songDiff()` sets each song's label (Easy up to 21, Medium up to 38, then Hard). If a new song lands somewhere silly, set `df`.
+Songs is the tab people use most: it has the raised button in the tab bar, and the goal song sits on top as a big card. Below it is an alphabetical grid of squares, three across on a phone, so there is little scrolling. A square shows the name, artist, progress once there is some, and an accent-colour plus; difficulty is only on the song's page. It grows into the full song page (`openSong()`) and shrinks back. `songDiff()` sets each song's label (Easy up to 21, Medium up to 38, then Hard). If a new song lands somewhere silly, set `df`.
 
 ## Look and wording
 - Read `DESIGN.md` before any visual work. It describes apple.com, so where it differs from iOS (dark mode, system blue, iOS controls) keep iOS. One accent colour, 44 pt touch targets.
 - **No text that explains how the app works.** If something confuses people, fix how it behaves. Text that teaches guitar is welcome.
 - Reactions are emoji only. Icons on buttons are drawn SVGs, not emoji. The emoji on practice steps, streaks and greetings are there on purpose.
-- Lists are one grouped card with dividers, not a card per row.
+- Lists are one grouped card with dividers, not a card per row. The Songs grid is the exception; the owner asked for squares.
 - Run new UI past the slop-patterns check and a UI review before showing it, if those plugins are installed.
 
 ## How learning works

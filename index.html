@@ -35,7 +35,15 @@ body.full #tabs{display:none}
 .song>summary::-webkit-details-marker{display:none}
 .song>summary::after{content:"+";color:var(--ac);font-size:24px}
 .song[open]>summary::after{content:"−"}
-.song.hero{border:0}.song.hero>summary{padding:0;gap:14px;font-size:22px;line-height:1.2}.song.hero>summary>span{flex:1;min-width:0}.song.hero[open]>summary{margin-bottom:14px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:10px 0}@media (min-width:600px){.tiles{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.tile{aspect-ratio:1;display:flex;flex-direction:column;min-width:0;padding:10px;border:0;border-radius:16px;background:var(--card);color:var(--tx);font:inherit;text-align:left;cursor:pointer}
+.tile b{font:600 15px/1.2 var(--f);overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-bottom:auto}
+.tile small{font:500 12px/1.35 var(--f);color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.goalt{grid-column:1/-1;aspect-ratio:auto;flex-direction:row;align-items:center;gap:14px;padding:18px;border-radius:20px}.goalt b{font-size:22px}.tile>svg,.ft svg{color:var(--ac);flex:none}.ft{display:flex;align-items:center;justify-content:space-between;min-height:18px}.goalt>span{flex:1;min-width:0;display:grid}.goalt .lab{margin:0;font-weight:600}.goalt .ring span{font-size:15px}
+#song{position:fixed;inset:0;z-index:5;overflow-y:auto;overscroll-behavior:contain;background:var(--card);transform-origin:0 0}#song[hidden]{display:none}#song:focus{outline:0}
+#song>.song{max-width:640px;margin:0 auto;border:0;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 110px)}
+#song h1{font-size:28px}#song .x{float:right;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:2;margin:0 0 8px 12px;border:0;background:var(--bg)}
+main{transition:opacity .35s}body.pop{overflow:hidden}body.pop main{opacity:.4}
 .song .card{border:0;margin:0;padding:0 0 14px}
 .tn-note{font:700 64px/1 var(--f);margin:6px 0}
 .tn-gauge{position:relative;height:40px;margin:14px 0 4px;border:1px solid var(--bd);border-radius:6px;background:var(--bg)}
@@ -200,6 +208,7 @@ button:active:not(:disabled){transform:scale(.96)}
 </head>
 <body>
 <main id="app"></main>
+<div id="song" role="dialog" aria-modal="true" aria-labelledby="song-n" tabindex="-1" hidden></div>
 <nav id="tabs" aria-label="Main"></nav>
 <button class="upd" id="upd" hidden>New version. Tap to update</button>
 <script>
@@ -614,8 +623,24 @@ lv=Object.keys(u).map(function(c){return chLv(c,s)});(s.st||[]).forEach(function
 return s.df=Math.max.apply(null,lv)*10+lv.filter(function(l){return l>1}).length*2+lv.length*.5+st+(s.bpm>=140?2:0)}
 function diffName(d){return d<=21?`Easy`:d<=38?`Medium`:`Hard`}
 function songs_(){var gl=goalSong();
-function row(s){var g=s===gl,i=SONGS.indexOf(s),pc=songProg(s);return `<details class='song${g?` card hero`:``}'${SE===i?` open`:``}><summary>${g?ringHTML(pc):``}<span>${g?`<small class='lab' style='display:block'>Working toward</small>`:``}${s.n}<small class='mu' style='display:block;font:500 13px var(--f)'>${[diffName(songDiff(s)),s.a,g?``:pc+`% ready`].filter(Boolean).join(` · `)}</small></span></summary>${songHTML(s,i)}</details>`}
-return `<h1>Songs</h1>${gl?row(gl):``}<div class='card list'>${SONGS.filter(function(s){return s!==gl}).sort(function(a,b){return a.n.localeCompare(b.n)}).map(row).join(``)}</div>`}
+function tile(s){var g=s===gl,pc=songProg(s),x=`<svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' aria-hidden='true'><path d='M12 4v16M4 12h16'/></svg>`;return `<button class='tile${g?` goalt`:``}' data-open='${SONGS.indexOf(s)}' aria-haspopup='dialog'>${g?`${ringHTML(pc)}<span><small class='lab'>Working toward</small><b>${s.n}</b><small>${s.a||``}</small></span>${x}`:`<b>${s.n}</b><small>${s.a||``}</small><span class='ft'><small>${pc?`${pc}% ready`:``}</small>${x}</span>`}</button>`}
+return `<h1>Songs</h1><div class='tiles'>${gl?tile(gl):``}${SONGS.filter(function(s){return s!==gl}).sort(function(a,b){return a.n.localeCompare(b.n)}).map(tile).join(``)}</div>`}
+// The open song is a page over the grid that grows out of its square. By name, because group songs can shift the indexes.
+var openS=null,zoomA=null,popped=false;
+function drawSong(){var el=$(`#song`),i=tab===`songs`?SONGS.findIndex(function(s){return s.n===openS}):-1,s=SONGS[i];
+if(!s){openS=null;popped=false;if(zoomA){zoomA.cancel();zoomA=null}}
+el.hidden=!s;document.body.classList.toggle(`pop`,popped);$(`#app`).inert=popped;
+el.innerHTML=s?`<div class='song'><button class='circ x' id='song-x' aria-label='Close'><svg width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2.5' stroke-linecap='round' aria-hidden='true'><path d='M5 5l14 14M19 5L5 19'/></svg></button><h1 id='song-n'>${s.n}</h1><p class='mu'>${[diffName(songDiff(s)),s.a,songProg(s)+`% ready`].filter(Boolean).join(` · `)}</p>${songHTML(s,i)}</div>`:``}
+function songTile(){return $(`#app [data-open='${SONGS.findIndex(function(s){return s.n===openS})}']`)}
+function zoomSong(){var el=$(`#song`),t=songTile(),f=[{opacity:0},{opacity:1}],q,k;
+if(zoomA&&zoomA.playState===`running`){zoomA.reverse();return}
+if(t&&!calm()){q=t.getBoundingClientRect();k=q.width/el.offsetWidth;
+f=[{opacity:0,transform:`translate(${q.left}px,${q.top}px) scale(${k})`,clipPath:`inset(0 0 ${el.offsetHeight-q.height/k}px 0 round ${16/k}px)`},{opacity:1,offset:.25},{opacity:1,transform:`none`,clipPath:`inset(0 0 0 0 round 0)`}]}
+if(!popped){f.reverse();if(f[2])f[1].offset=.75}
+zoomA=el.animate(f,{duration:calm()?200:popped?460:380,easing:SPRING,fill:`both`});
+zoomA.onfinish=function(){zoomA.cancel();zoomA=null;if(!popped)drawSong(openS=null)}}
+function openSong(i){var n=SONGS[i].n;if(popped)return;if(n!==openS){if(zoomA){zoomA.cancel();zoomA=null}openS=n}popped=true;drawSong();if(!zoomA)$(`#song`).scrollTop=0;zoomSong();$(`#song`).focus({preventScroll:true})}
+function closeSong(){if(!popped)return;var t=songTile();popped=false;SE=null;SE_W={};spStop();document.body.classList.remove(`pop`);$(`#app`).inert=false;zoomSong();if(t)t.focus({preventScroll:true})}
 function seCycle(k){var a=k.split(`|`),s=SONGS[+a[0]],j=+a[1],pos=+a[2],st=stOf(s),cur=(SE_W[j]!==undefined?SE_W[j]:st[j].p),c=cur.charAt(pos),nx={'-':`D`,D:`U`,U:`x`,x:`-`,z:`-`,A:`U`,B:`x`}[c]||`-`;SE_W[j]=cur.slice(0,pos)+nx+cur.slice(pos+1)}
 var SE_W={};
 async function seSave(i){var s=SONGS[i],st=stOf(s),f=st.map(function(p,j){return SE_W[j]!==undefined?SE_W[j]:p.p});LFIX[s.n]=f;ss(`gp_fix`,JSON.stringify(LFIX));
@@ -1248,12 +1273,12 @@ var top=tab===`setup`||tab===`set`||tab===`sess`||tab===`done`?`home`:PARENT[tab
 document.body.classList.toggle(`full`,tab===`sess`||!prof);
 $(`#tabs`).innerHTML=TABS.map(function(t){return `<button data-t='${t[0]}' aria-current='${t[0]===top?`page`:`false`}'>${t[2]}${t[1]}</button>`}).join(``);
 var app=$(`#app`);app.innerHTML=(PARENT[tab]&&prof?`<button class='back' data-t='${PARENT[tab]}'>‹ ${PNAME[PARENT[tab]]}</button>`:``)+VIEWS[tab]();
-if(tab!==lastTab||navDir)enterScreen(app,navDir||(PARENT[tab]===lastTab?1:PARENT[lastTab]===tab?-1:0));navDir=0;lastTab=tab;setupSegs(document)
+if(tab!==lastTab||navDir)enterScreen(app,navDir||(PARENT[tab]===lastTab?1:PARENT[lastTab]===tab?-1:0));navDir=0;lastTab=tab;drawSong();setupSegs(document)
 document.querySelectorAll(`details[data-an][open],div[data-an]`).forEach(anOpen);
 if($(`#ps-in`))paInit();
 if($(`#br`)){var r=$(`#br`);r.oninput=function(){hapStep(r);setBpm(r.value)};$(`#mb`).onclick=toggleMet;if(tmr){$(`#mb`).textContent=`Stop`;$(`#mb`).setAttribute(`aria-pressed`,`true`)}}
 drawT()}
-function go(t){metStop();if(t===`group`){G.edit=false;gLoad()}if(t===`setup`)su=null;if(t!==`done`&&tab===`done`)sess=null;tab=t;render();window.scrollTo(0,0)}
+function go(t){if(t===`songs`&&popped){closeSong();return}metStop();openS=null;SE=null;SE_W={};if(t===`group`){G.edit=false;gLoad()}if(t===`setup`)su=null;if(t!==`done`&&tab===`done`)sess=null;tab=t;render();window.scrollTo(0,0)}
 document.addEventListener(`click`,function(e){var x,g=function(s){return x=e.target.closest(s)};
 if(e.target.closest(`[data-rate],[data-min],[data-re],[data-tool],[data-m],[data-a],[data-h],[data-lv],[data-sty],#rt-b,#oc-go,#rc-b`))hap();
 if(g(`[data-a]`)){acc=parseInt(x.getAttribute(`data-a`),10);ss(`gp_acc`,acc);applyAcc();render();return}
@@ -1261,6 +1286,8 @@ if(g(`[data-m]`)){mode=x.getAttribute(`data-m`);ss(`gp_mode`,mode);applyAcc();re
 if(g(`[data-q]`)){if(Q.pick===null){Q.pick=parseInt(x.getAttribute(`data-q`),10);qn++;if(Q.o[Q.pick]===Q.ans)qc++}$(`#qz`).innerHTML=quizHTML();return}
 if(g(`[data-nq]`)){newQ();$(`#qz`).innerHTML=quizHTML();return}
 if(g(`[data-k]`)){nk=x.getAttribute(`data-k`);render();return}
+if(g(`[data-open]`)){openSong(+x.getAttribute(`data-open`));return}
+if(g(`#song-x`)){closeSong();return}
 if(g(`[data-t]`)){go(x.getAttribute(`data-t`));return}
 if(g(`[data-h]`)){lefty=x.getAttribute(`data-h`)===`l`;ss(`gp_left`,lefty?`1`:`0`);render();return}
 if(g(`#bk-ex`)){var tx=bkData(),m=$(`#bk-msg`),fb2=function(){$(`#bk-in`).value=tx;$(`#bk-in`).select();m.textContent=`Copy the text in the box below.`};try{navigator.clipboard.writeText(tx).then(function(){m.textContent=`Copied. Paste it somewhere safe, like a note.`},fb2)}catch(er){fb2()}return}
@@ -1312,6 +1339,7 @@ if(g(`#g-out`)){sb.auth.signOut();return}
 if(g(`[data-re]`)){var ra=x.getAttribute(`data-re`).split(`|`);react(ra[0],ra[1],x);return}
 if(g(`[data-pd]`)){delPost(x.getAttribute(`data-pd`));return}
 if(g(`[data-sh]`)){shareTake(+x.getAttribute(`data-sh`));return}});
+document.addEventListener(`keydown`,function(e){if(e.key===`Escape`)closeSong()});
 document.addEventListener(`change`,function(e){if(e.target.id===`gsel`){prof.goal=e.target.value;saveProf();hap();render()}});
 document.addEventListener(`input`,function(e){var t=e.target;if(!t.matches||!t.matches(`[data-ly]`))return;var i=+t.getAttribute(`data-ly`),n=SONGS[i].n,v=t.value.slice(0,20000);if(v.trim())LY[n]=v;else delete LY[n];ss(`gp_ly`,JSON.stringify(LY));var o=$(`#ly`+i);if(o)o.innerHTML=v.trim()?psheet(v):``});
 document.addEventListener(`toggle`,function(e){var d=e.target,id;if(!d||d.tagName!==`DETAILS`)return;if(!d.open)d.querySelectorAll(`iframe`).forEach(function(f){f.src=f.src});id=d.getAttribute(`data-an`);if(!id)return;if(d.open)anOpen(d);else anStop(id)},true);
@@ -1322,7 +1350,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261224-2',liveBuild=``;
+var BUILD='20261224-3',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
