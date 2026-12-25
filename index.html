@@ -100,6 +100,7 @@ summary{cursor:pointer;font-weight:600}
 .bar{border:1px solid var(--bd);border-radius:6px;padding:8px 2px;text-align:center;background:var(--bg)}
 .bar b{font:600 22px var(--f);color:var(--ac);display:block}
 .bar span{font-size:11px;color:var(--mu);display:block}
+.nb{font:inherit;color:var(--tx);cursor:pointer;min-width:0}.nb span{font-size:13px;font-weight:600;line-height:22px}.nb .na{color:var(--tx);white-space:nowrap}.nb[aria-pressed=false] .na,.nb[aria-pressed=true] .nq{display:none}
 .pt .a{position:relative}.pt .a i{position:absolute;top:0;right:3px;font:700 11px var(--f);font-style:normal;color:var(--mu)}
 .pt [data-sc]{cursor:pointer}.pt.ed .a{min-height:44px;display:flex;align-items:center;justify-content:center}
 .pt:not(.ed) .a{border:0;background:none;font-size:30px;line-height:1.2;border-radius:10px}.pt .c.bt{color:var(--tx);font-weight:600}
@@ -359,46 +360,46 @@ return h}
 // s: the practice loops sessions use; pats: the learning pattern (PT) to start with.
 var UG=`https://tabs.ultimate-guitar.com/tab/`;
 var SONGS=[
-{n:`Viva la Vida`,a:`Coldplay`,capo:1,bpm:138,ug:`coldplay/viva-la-vida-chords-675427`,src:[2,21777],c:[`C`,`Dadd11`,`G`,`Em`,`Bm`],pats:[[`Start with`,4]],
+{n:`Viva la Vida`,key:`G`,a:`Coldplay`,capo:1,bpm:138,ug:`coldplay/viva-la-vida-chords-675427`,src:[2,21777],c:[`C`,`Dadd11`,`G`,`Em`,`Bm`],pats:[[`Start with`,4]],
 st:[{n:`Whole song`,ch:`C|Dadd11|G|Em`,p:`D-D-D-DU-U-UD-D-`,v:`dO7t54nT90U?start=335`,b:2}],s:[[`Main loop`,[`C`,`D`,`G`,`Em`]]],
 parts:`Intro: C Dadd11 G Em\nVerse 1: C Dadd11 / G Em / C Dadd11 / G Em\nInterlude: C Dadd11 G Em\nVerse 2: C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em\nChorus: C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / Bm Em\nInterlude: C Dadd11 G Em\nVerse 3: C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em\nChorus: C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / Bm Em\nBridge: C Em / Dadd11 Dadd11 / C Dadd11 G Em / C Dadd11 G Em\nChorus: C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / G Em / C Dadd11 / Bm Em\nOutro: C Dadd11 Bm Em / C Dadd11 Bm Em`,
 x:`One chord per bar.`},
-{n:`Hurt`,a:`Johnny Cash`,bpm:90,ug:`johnny-cash/hurt-chords-89849`,src:[1,21960],c:[`Am`,`C`,`D`,`G`,`F`],pats:[[`Start with`,0]],
+{n:`Hurt`,key:`Am`,a:`Johnny Cash`,bpm:90,ug:`johnny-cash/hurt-chords-89849`,src:[1,21960],c:[`Am`,`C`,`D`,`G`,`F`],pats:[[`Start with`,0]],
 st:[{n:`Intro, verse`,ch:`Am|C D`,p:`DDU-----DDU-DDU-`,v:`Zdpg6gNcg98?start=206`,b:2},{n:`Chorus`,ch:`Am|F|C|G`,p:`D-D-D-DU`,v:`Zdpg6gNcg98?start=497`,b:2}],s:[[`Verse`,[`Am`,`C`,`D`,`Am`]],[`Chorus`,[`Am`,`F`,`C`,`G`]]],
 parts:`Intro: Am C D Am C D\nVerse 1: Am C D Am C D Am / C D Am C D Am / C D Am C D Am / C D Am C D G\nChorus: Am F C G / Am F C G / Am F G G / Am F G Am\nTransition: Am C D Am C D\nVerse 2: Am C D Am C D Am / C D Am C D Am / C D Am C D Am / C D Am C D G\nChorus: Am F C G / Am F C G / Am F G G / Am F G G\nOutro: Am F G G / Am F G`,
 x:`In the verse, pick the A and D strings for the downs and strum the ups.`},
-{n:`San Luis`,a:`Gregory Alan Isakov`,capo:3,bpm:165,ug:`gregory-alan-isakov/san-luis-chords-2484519`,src:[1,1274],c:[`Em`,`G`,`C`,`D`,`Am`,`Bm`],pats:[[`Start with`,2]],
+{n:`San Luis`,key:`G`,a:`Gregory Alan Isakov`,capo:3,bpm:165,ug:`gregory-alan-isakov/san-luis-chords-2484519`,src:[1,1274],c:[`Em`,`G`,`C`,`D`,`Am`,`Bm`],pats:[[`Start with`,2]],
 st:[{n:`Main`,ch:`Em|Em|G|C|C|C|G|C`,p:`D-D--UDU`,v:`nSc9iY5RqO4?start=140`,b:2},{n:`Or`,ch:`Em|Em|G|C|C|C|G|C`,p:`D-DU-UDU`,v:`nSc9iY5RqO4?start=140`,b:2}],s:[[`Verse`,[`Em`,`G`,`C`,`G`]],[`Chorus`,[`D`,`Am`,`G`,`C`]]],
 parts:`Intro: Em G C / G C / Em G C / G C / G\nVerse: Em G C / G C\nChorus: D / Am G C G C G\nInterlude: Em G C G C / G\nVerse: Em G C / Em G C / D / Am G C / D / Am G C\nInterlude: Em G C G C / G\nVerse: Bm / C / Em G C / Bm / C / Em G C / Em G C / Em G C / Em G C / C G C / C G C\nChorus: D / Am G C`,x:``},
-{n:`Skinny Love`,a:`Bon Iver`,bpm:150,tun:`Standard. Tune a quarter step down to match the recording.`,ug:`bon-iver/skinny-love-chords-835053`,src:[2,4326],c:[`Am`,`C`,`D6sus2`,`Fmaj7/C`,`C/B`,`F`,`G`],pats:[[`Start with`,0]],
+{n:`Skinny Love`,key:`Am`,a:`Bon Iver`,bpm:150,tun:`Standard. Tune a quarter step down to match the recording.`,ug:`bon-iver/skinny-love-chords-835053`,src:[2,4326],c:[`Am`,`C`,`D6sus2`,`Fmaj7/C`,`C/B`,`F`,`G`],pats:[[`Start with`,0]],
 st:[{n:`Whole song`,ch:`Am|C|C|C`,p:`D--D----UD-U`,v:`n-qJ5qz-a34?start=118`,b:3}],s:[[`Intro`,[`Am`,`C`,`C`,`C`]],[`Chorus`,[`C`,`C/B`,`F`,`F`]]],
 parts:`Intro: |Am|C|C|C| / |Am|C|C|C| / |Am|C|C|C| / |D6sus2|D6sus2|Am|Am C| / |C|C|C|C|\nVerse 1: Am C / Am C / Am C / D6sus2 Am Fmaj7/C\nVerse 2: Am C / Am C / Am C / D6sus2 Am\nChorus: C / C/B F / C / G F / C / C/B F / C / C/B F\nVerse 3: Am C / Am C / Am C / D6sus2 Am Fmaj7/C\nChorus: C / C/B F / C / G F / C / C/B F / C / C/B F\nOutro: C / C/B F / C C/B F\nCoda: |Am|C|C|C| / |Am|C|C|C| / |Am|C|C|C| / |D6sus2|D6sus2|Am|Am C|C|`,
 x:`A shuffle: count each beat in three, and the downs ring longer than the ups. The original is in open C tuning; this version keeps standard tuning.`},
-{n:`Big Black Car (bonus)`,a:`Gregory Alan Isakov`,capo:3,bpm:110,ug:`gregory-alan-isakov/big-black-car-chords-1405519`,src:[3,1127],c:[`Am`,`G`,`F`,`C`,`Em`,`Dsus2`],pats:[[`Start with`,1]],
+{n:`Big Black Car (bonus)`,key:`C`,a:`Gregory Alan Isakov`,capo:3,bpm:110,ug:`gregory-alan-isakov/big-black-car-chords-1405519`,src:[3,1127],c:[`Am`,`G`,`F`,`C`,`Em`,`Dsus2`],pats:[[`Start with`,1]],
 st:[{n:`Main`,p:`D-UD-UD-UD-U`,b:3},{n:`Or`,p:`D-UD-U--UD-U`,b:3},{n:`Chorus and bridge`,p:`D--D-U--UD-U`,v:`-Oa3_KEUhOE?start=351`,b:3}],s:[[`Verse`,[`Am`,`G`,`F`,`C`]],[`Chorus`,[`G`,`C`,`G`,`Am`]]],
 parts:`Intro: Am G F C / Am G F C\nVerse 1: Am G F C / Am G F C / Am G F C / Am G F C / Am C G C / Am C G C\nVerse 2: Am G F C / Am G F C / Am G F C / Am G F C / Am C G C / Am C G C\nChorus: G C / G Am / Em C / G Am / Dsus2\nVerse 3: Am G F C / Am G F C / Am G F C / Am G F C / Am C G C / Am C G C\nBridge: G F C G / G F C G\nVerse 4: Am G F C / Am G F C / Am G F C / Am G F C / Am G F C / Am G F C / Am C G C / Am C G C / Am G F C / Am G F C`,x:`The lesson fingerpicks the verses and strums the chorus and bridge.`},
-{n:`Knockin’ on Heaven’s Door`,a:`Bob Dylan`,bpm:70,ug:`bob-dylan/knockin-on-heavens-door-chords-66559`,src:[2,17790],c:[`G`,`D`,`Am`,`C`],pats:[[`Start with`,2]],
+{n:`Knockin’ on Heaven’s Door`,key:`G`,a:`Bob Dylan`,bpm:70,ug:`bob-dylan/knockin-on-heavens-door-chords-66559`,src:[2,17790],c:[`G`,`D`,`Am`,`C`],pats:[[`Start with`,2]],
 st:[{n:`G and D (half a bar each)`,ch:`G D`,p:`D---D-DU`,v:`zoPj5Z80AxA?start=359`,b:4},{n:`Am and C (a full bar)`,ch:`Am|C`,p:`D---D-DU-UDU-UDU`,b:4}],s:[[`Verse`,[`G`,`D`,`Am`,`Am`]],[`Chorus`,[`G`,`D`,`C`,`C`]]],
 parts:`Intro: G D Am / G D C / G D Am / G D C\nVerse 1: G D Am / G D C / G D Am / G D C\nChorus: G D Am / G D C / G D Am / G D C\nVerse 2: G D Am / G D C / G D Am / G D C\nChorus: G D Am / G D C / G D Am / G D C\nOutro: G D Am G`,x:``},
-{n:`Horse with No Name`,a:`America`,bpm:123,ug:`america/a-horse-with-no-name-chords-59609`,src:[1,8289],c:[`Em`,`D6/9`,`Em9`,`Dmaj9`],pats:[[`Start with`,1]],
+{n:`Horse with No Name`,key:`Em`,a:`America`,bpm:123,ug:`america/a-horse-with-no-name-chords-59609`,src:[1,8289],c:[`Em`,`D6/9`,`Em9`,`Dmaj9`],pats:[[`Start with`,1]],
 st:[{n:`Whole song (2 bars)`,ch:`Em|D6/9`,p:`D--D-Ux-UD-Ux-Bx-Bx-UD-U`,v:`Zv-_tOYf7H0?start=244`,b:3}],s:[[`Verse`,[`Em`,`D6/9`]],[`Chorus`,[`Em9`,`Dmaj9`]]],
 parts:`Intro: Em D6/9\nVerse 1: Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9\nChorus: Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9\nVerse 2: Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9\nChorus: Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9\nSolo: Em D6/9\nVerse 3: Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9 / Em D6/9\nChorus: Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9 / Em9 Dmaj9`,x:`Two chords, one bar each. The strum has muted chops and accents.`},
-{n:`Stand By Me`,a:`Ben E. King`,capo:2,bpm:120,ug:`ben-e-king/stand-by-me-chords-1724608`,src:[7,8688],c:[`G`,`Em`,`C`,`D`],pats:[[`Start with`,2]],
+{n:`Stand By Me`,key:`G`,a:`Ben E. King`,capo:2,bpm:120,ug:`ben-e-king/stand-by-me-chords-1724608`,src:[7,8688],c:[`G`,`Em`,`C`,`D`],pats:[[`Start with`,2]],
 st:[{n:`Whole song`,ch:`G|G|Em|Em|C|D|G|G`,p:`D-xU-Ux-`,v:`KlHFye6_Icc?start=397`,b:2}],s:[[`Loop`,[`G`,`G`,`Em`,`Em`,`C`,`D`,`G`,`G`]]],
 parts:`Intro: |G|G|Em|Em| / |C|D|G|G|\nVerse 1: |G|G|Em|Em| / |C|D|G|G| / |G|G|Em|Em| / |C|D|G|G|\nChorus: |G|G|Em|Em| / |C|D|G|G|\nVerse 2: |G|G|Em|Em| / |C|D|G|G| / |G|G|Em|Em| / |C|D|G|G|\nChorus: |G|G|Em|Em| / |C|D|G|G|\nSolo: |G|G|Em|Em| / |C|D|G|G| / |G|G|Em|Em| / |C|D|G|G|\nChorus: |G|G|Em|Em| / |C|D|G|G| / |G|G|Em|Em| / |C|D|G|G|`,x:`One chord per bar.`},
-{n:`Let It Be`,a:`The Beatles`,bpm:76,ug:`the-beatles/let-it-be-chords-17427`,src:[1,14285],c:[`C`,`G`,`Am`,`Am/G`,`Fmaj7`,`F6`,`F`,`C/E`,`Dm7`,`Bb`,`F/A`],pats:[[`Start with`,1]],
+{n:`Let It Be`,key:`C`,a:`The Beatles`,bpm:76,ug:`the-beatles/let-it-be-chords-17427`,src:[1,14285],c:[`C`,`G`,`Am`,`Am/G`,`Fmaj7`,`F6`,`F`,`C/E`,`Dm7`,`Bb`,`F/A`],pats:[[`Start with`,1]],
 st:[{n:`Whole song`,ch:`C G|Am Am/G Fmaj7 F6|C G|F C/E Dm7 C`,p:`A-DUA-DU`,v:`rpwzUoXW1EU?start=140`,b:2}],s:[[`Verse`,[`C`,`G`,`Am`,`F`]],[`Chorus`,[`Am`,`G`,`F`,`C`]]],
 parts:`Intro: C G Am Fmaj7 F6 / C G F C/E Dm7 C\nVerse 1: C G Am Am/G Fmaj7 F6 / C G F C/E Dm7 C / C G Am Am/G Fmaj7 F6 / C G F C/E Dm7 C\nChorus: Am G F C / C G F C/E Dm7 C\nVerse 2: C G Am Am/G Fmaj7 F6 / C G F C/E Dm7 C / C G Am Am/G Fmaj7 F6 / C G F C/E Dm7 C\nChorus: Am G F C / C G F C/E Dm7 C / Am G F C / C G F C/E Dm7 C\nInstrumental: F C/E Dm7 C Bb F/A G F C\nSolo: C G Am F C G F C\nChorus: Am G F C / C G F C/E Dm7 C\nVerse 3: C G Am Am/G Fmaj7 F6 / C G F C/E Dm7 C / C G Am Am/G Fmaj7 F6 / C G F C/E Dm7 C\nChorus: Am G F C / C G F C/E Dm7 C / Am G F C / C G F C/E Dm7 C / Am G F C / C G F C/E Dm7 C\nOutro: F C/E Dm7 C Bb F/A G F C`,x:`Most chords last two beats. Plain F works for Fmaj7 and F6 while you learn.`},
-{n:`Wagon Wheel`,a:`Darius Rucker`,capo:2,bpm:148,ug:`darius-rucker/wagon-wheel-chords-1215756`,src:[1,15743],c:[`G`,`D`,`Em`,`C`],pats:[[`Start with`,2]],
+{n:`Wagon Wheel`,key:`G`,a:`Darius Rucker`,capo:2,bpm:148,ug:`darius-rucker/wagon-wheel-chords-1215756`,src:[1,15743],c:[`G`,`D`,`Em`,`C`],pats:[[`Start with`,2]],
 st:[{n:`Whole song`,ch:`G|D|Em|C|G|D|C|C`,p:`D--D-U--UD-U`,v:`6fBR8umVFRY?start=345`,b:3}],s:[[`Loop`,[`G`,`D`,`Em`,`C`]],[`Then`,[`G`,`D`,`C`,`C`]]],
 parts:`Intro: G D Em C / G D C\nVerse 1: G D / Em C / G D C / G D / Em C / G D C\nChorus: G D / Em C / G D C / G D / Em C / G D C\nInstrumental: G D Em C / G D C\nVerse 2: G D / Em C / G D C / G D / Em C / G D C\nChorus: G D / Em C / G D C / G D / Em C / G D C\nInstrumental: G D Em C / G D C\nVerse 3: G D / Em C / G D C / G D / Em C / G D C\nChorus: G D / Em C / G D C / G D / Em C / G D C\nOutro: G D Em C / G D C / G D Em C / G D C`,x:`Two loops all the way through. Verse 3 starts with one strum per chord, then back to the full strum.`},
-{n:`Brown Eyed Girl`,a:`Van Morrison`,bpm:151,ug:`van-morrison/brown-eyed-girl-chords-819644`,src:[4,10251],c:[`G`,`C`,`D`,`Em`,`D7`],pats:[[`Start with`,2]],
+{n:`Brown Eyed Girl`,key:`G`,a:`Van Morrison`,bpm:151,ug:`van-morrison/brown-eyed-girl-chords-819644`,src:[4,10251],c:[`G`,`C`,`D`,`Em`,`D7`],pats:[[`Start with`,2]],
 st:[{n:`Main`,ch:`G|C|G|D`,p:`D-DU-UDU`,v:`Q6Ge7NrxTw0?start=213`,b:2},{n:`Intro (4 bars)`,ch:`G|C|G|D`,p:`DU-U-UD-DU-U-UD-DU-U-UD-D--U-UD-`,b:2}],s:[[`Verse`,[`G`,`C`,`G`,`D`]],[`Pre-chorus`,[`C`,`D`,`G`,`Em`]]],
 parts:`Intro: G C G D / G C G D\nVerse 1: G C G D / G C G D / G C G D / G C G D C / D G Em C D G D7\nVerse 2: G C G D / G C G D / G C G D / G C G D C / D G Em C D G\nChorus: D7 / G C G D / G C G D G\nBass solo: G C G D\nVerse 3: G C G D / G C G D / G C G D / G C G D C / D G Em C D G\nChorus: D7 / G C G D / G C G D / G C G D / G C G D`,x:`The intro riff is its own lesson; strum the chords first.`},
-{n:`Sweet Home Alabama`,a:`Lynyrd Skynyrd`,bpm:98,ug:`lynyrd-skynyrd/sweet-home-alabama-chords-1053582`,src:[2,4088],c:[`D`,`C`,`G`,`F`],pats:[[`Start with`,2]],
+{n:`Sweet Home Alabama`,key:`D`,a:`Lynyrd Skynyrd`,bpm:98,ug:`lynyrd-skynyrd/sweet-home-alabama-chords-1053582`,src:[2,4088],c:[`D`,`C`,`G`,`F`],pats:[[`Start with`,2]],
 st:[{n:`Main (2 bars)`,ch:`D C|G`,p:`x-D-DU-Ux-D-DU-Ux-D-D---DUDUDUD-`,v:`GafriAIHtZ4?start=200`,b:4}],s:[[`Loop`,[`D`,`C`,`G`,`G`]]],
 parts:`Intro: D C G / D C G\nVerse: D C G / D C G / D C G / D C G / D C G / D C G / D C G / D C G / D C G\nChorus: D C G / D C G / D C G / D C G F C / D C G\nVerse: D C G F C D / D C G / D C G / D C G\nChorus: D C G / D C G / D C G / D C G F C\nInstrumental: D C G / D C G / D C G\nVerse: D C G / D C G / D C G / D C G\nChorus: D C G / D C G / D C G / D C G / D C G / D C G / D C G / D C G\nOutro: D C G`,x:`D, C, G nearly the whole way: D and C for two beats each, then G for a full bar. The strum is from a second chart (version 1), since this one has none.`},
-{n:`Three Little Birds`,a:`Bob Marley`,bpm:76,ug:`bob-marley/three-little-birds-chords-166605`,src:[1,8066],c:[`A`,`D`,`E`],pats:[[`Start with`,1]],
+{n:`Three Little Birds`,key:`A`,a:`Bob Marley`,bpm:76,ug:`bob-marley/three-little-birds-chords-166605`,src:[1,8066],c:[`A`,`D`,`E`],pats:[[`Start with`,1]],
 st:[{n:`Whole song`,ch:`A|A|D|A`,p:`-x-x-x-x`,v:`aHD4jrYnCsc?start=99`,b:2}],s:[[`Chorus`,[`A`,`A`,`D`,`A`]],[`Verse`,[`A`,`E`,`A`,`D`]]],
 tabs:[`e|-------------0------------|
 B|---------0-------2--0-----|
@@ -406,16 +407,16 @@ G|-2--2--2---2----------2---|
 D|-2--2---------------------| x4
 A|-0--0---------------------|
 E|--------------------------|`],parts:`Intro: A / TAB0\nChorus: A / D A / A / D A\nVerse: A / E / A D / A / E / D A\nChorus: A / D A / A / D A\nVerse: A / E / A D / A / E / D A\nChorus: A / D A / A / D A\nSolo: A E / A D / A E / D A\nChorus: A / D A / A / D A / A / D A`,x:`Reggae chop: short, muted strums on the off-beats only. Let go of the chord pressure right after each one.`},
-{n:`Bad Moon Rising`,a:`Creedence Clearwater Revival`,bpm:179,ug:`creedence-clearwater-revival/bad-moon-rising-chords-15892`,src:[1,16318],c:[`D`,`A`,`G`],pats:[[`Start with`,1]],
+{n:`Bad Moon Rising`,key:`D`,a:`Creedence Clearwater Revival`,bpm:179,ug:`creedence-clearwater-revival/bad-moon-rising-chords-15892`,src:[1,16318],c:[`D`,`A`,`G`],pats:[[`Start with`,1]],
 st:[{n:`Chorus`,ch:`G|D|A G|D`,p:`D--A--D-UA--`,v:`j0NX7xpyNEA?start=206`,b:3},{n:`Verse (2 bars)`,ch:`D|A G`,p:`D--A--D-UA--D-UA--D--A--`,b:3},{n:`Intro (2 bars)`,ch:`D|A G`,p:`D--A----BA--D--D--D--D--`,b:3}],s:[[`Verse`,[`D`,`A`,`G`,`D`]],[`Chorus`,[`G`,`G`,`D`,`D`]]],
 parts:`Intro: |D|A G|D|D|\nVerse 1: D A G D / D A G D / D A G D / D A G D\nChorus: G / D / A G D\nVerse 2: D A G D / D A G D / D A G D / D A G D\nChorus: G / D / A G D\nSolo: |D|A G|D|D| / |D|A G|D|D| / |G|G|D|D| / |A|G|D|D|\nVerse 3: D A G D / D A G D / D A G D / D A G D\nChorus: G / D / A G D / G / D / A G D`,x:`A shuffle at a fast tempo: start slow.`},
-{n:`Zombie`,a:`The Cranberries`,bpm:82,ug:`the-cranberries/zombie-chords-844902`,src:[1,20057],c:[`Em`,`C`,`G`,`D/F#`],pats:[[`Start with`,4]],
+{n:`Zombie`,key:`Em`,a:`The Cranberries`,bpm:82,ug:`the-cranberries/zombie-chords-844902`,src:[1,20057],c:[`Em`,`C`,`G`,`D/F#`],pats:[[`Start with`,4]],
 st:[{n:`Verse, chorus`,ch:`Em|C|G|D/F#`,p:`D-D-D-DUD-D-D-DU`,v:`FJfgOLIE3fM?start=130`,b:4},{n:`Intro (2 bars)`,ch:`Em|C|G|D/F#`,p:`D-D-D-DU-UD--UDUD-D-D-DU-UD-DUDU`,v:`QVjHerIcLqg?start=200`,b:4}],s:[[`Loop`,[`Em`,`C`,`G`,`D/F#`]]],
 parts:`Intro: Em C G D/F#\nVerse 1: Em C G D/F# / Em C G D/F# / Em C / G D/F# / Em C / G D/F#\nChorus: Em C G D/F# / Em C G D/F#\nInstrumental: Em C G D/F#\nVerse 2: Em C G D/F# / Em C G D/F# / Em C / G D/F# / Em C / G D/F#\nChorus: Em C G D/F# / Em C G D/F#\nInstrumental: Em C G D/F# / Em C Em C\nSolo: Em C G D/F#\nOutro: Em C Em C / Em C Em`,x:`One loop for the whole song.`},
-{n:`Leaving on a Jet Plane`,a:`John Denver`,bpm:133,ug:`john-denver/leaving-on-a-jet-plane-chords-32979`,src:[1,9818],c:[`G`,`C`,`D`],pats:[[`Start with`,2]],
+{n:`Leaving on a Jet Plane`,key:`G`,a:`John Denver`,bpm:133,ug:`john-denver/leaving-on-a-jet-plane-chords-32979`,src:[1,9818],c:[`G`,`C`,`D`],pats:[[`Start with`,2]],
 st:[{n:`Main`,ch:`G|C|G|C|G|C|D|D`,p:`D-DU-UDU`,v:`L52rJJr0sdc?start=117`,b:2},{n:`Or`,ch:`G|C|G|C|G|C|D|D`,p:`D-DUD-DU`,b:2}],s:[[`Verse`,[`G`,`C`,`G`,`C`]],[`Then`,[`G`,`C`,`D`,`D`]]],
 parts:`Intro: D\nVerse 1: G C / G C / G C D / G C / G C / G C D\nChorus: G C / G C / G C D / G C / G C / G C D\nVerse 2: G C / G C / G C D / G C / G C / G C D\nChorus: G C / G C / G C D / G C / G C / G C D\nVerse 3: G C / G C / G C D / G C / G C / G C D\nChorus: G C / G C / G C D / G C / G C / G C D / G C / G C / G C D`,x:``},
-{n:`Folsom Prison Blues`,a:`Johnny Cash`,capo:1,bpm:200,ug:`johnny-cash/folsom-prison-blues-chords-811776`,src:[4,9462],c:[`E`,`E7`,`A`,`B7`],pats:[[`Start with`,0]],
+{n:`Folsom Prison Blues`,key:`E`,a:`Johnny Cash`,capo:1,bpm:200,ug:`johnny-cash/folsom-prison-blues-chords-811776`,src:[4,9462],c:[`E`,`E7`,`A`,`B7`],pats:[[`Start with`,0]],
 st:[{n:`Whole song`,ch:`E|E7|E|E7|A|A|E|E|B7|B7|E|E`,p:`D-DUD-DU`,v:`RbLJy3I-DGg?start=301`,b:2}],s:[[`Verse`,[`E`,`E`,`E7`,`E7`]],[`Then`,[`A`,`E`,`B7`,`E`]]],
 tabs:[`e|----------------------|
 B|----------------------|
@@ -423,12 +424,12 @@ G|----------------------|
 D|-------1-1------------|
 A|-2-2-2-----2----------|
 E|------------2b3-0-----|`],parts:`Intro: TAB0\nVerse 1: E / E7 / A E / B7 E\nVerse 2: E / E7 / A E / B7 E\nSolo: |E|E7|E|E7| / |A|A|E|E| / |B7|B7|E|\nVerse 3: E / E7 / A E / B7 E\nSolo: |E|E7|E|E7| / |A|A|E|E| / |B7|B7|E|\nVerse 4: E / E7 / A E / B7 E`,x:`Boom-chicka: hit the bass note on the downs, brush the strings on the rest.`},
-{n:`Wonderwall`,a:`Oasis`,capo:2,bpm:88,ug:`oasis/wonderwall-chords-39144`,src:[3,12663],c:[`Em7`,`G`,`Dsus4`,`A7sus4`,`Cadd9`,`G/F#`],pats:[[`Start with`,2]],
+{n:`Wonderwall`,key:`Em`,a:`Oasis`,capo:2,bpm:88,ug:`oasis/wonderwall-chords-39144`,src:[3,12663],c:[`Em7`,`G`,`Dsus4`,`A7sus4`,`Cadd9`,`G/F#`],pats:[[`Start with`,2]],
 sh:{Em7:{f:[0,2,2,0,3,3],n:[0,1,2,0,3,4]},G:{f:[3,2,0,0,3,3],n:[2,1,0,0,3,4]},Dsus4:{f:[-1,-1,0,2,3,3],n:[0,0,0,1,3,4]},A7sus4:{f:[-1,0,2,0,3,3],n:[0,0,1,0,3,4]},Cadd9:{f:[-1,3,2,0,3,3],n:[0,2,1,0,3,4]},"G/F#":{f:[2,2,0,0,3,3],n:[1,2,0,0,3,4]}},
 st:[{n:`Verse (2 bars)`,ch:`Em7 G|Dsus4 A7sus4`,p:`D-D-A-DUDUD-A-DUDUD-A-DU-B-UDUDU`,v:`gHvfCn3dKOc?start=450`,b:4},{n:`Chorus`,ch:`Cadd9 Em7|G Em7`,p:`D-D-A--UDUD-A--B`,b:4}],s:[[`Verse`,[`Em7`,`G`,`Dsus4`,`A7sus4`]],[`Chorus`,[`Cadd9`,`Em7`,`G`,`Em7`]]],
 parts:`Intro: Em7 G Dsus4 A7sus4\nVerse 1: Em7 G / Dsus4 A7sus4 / Em7 G / Dsus4 A7sus4 / Em7 G Dsus4 A7sus4 / Cadd9 Dsus4 A7sus4\nVerse 2: Em7 G / Dsus4 A7sus4 / Em7 G / Dsus4 A7sus4 / Em7 G Dsus4 A7sus4 / Em7 G Dsus4 A7sus4\nBridge: Cadd9 Dsus4 Em7 / Cadd9 Dsus4 Em7 / Cadd9 Dsus4 G G/F# Em7 / G A7sus4\nChorus: Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G Em7\nVerse 3: Em7 G / Dsus4 A7sus4 / Em7 G / Dsus4 A7sus4 / Em7 G Dsus4 A7sus4 / Em7 G Dsus4 A7sus4\nBridge: Cadd9 Dsus4 Em7 / Cadd9 Dsus4 Em7 / Cadd9 Dsus4 G G/F# Em7 / G A7sus4\nChorus: Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G Em7 / Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G Em7\nOutro: Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G / Em7 Cadd9 Em7 G Em7 / Cadd9 Em7 G Em7`,
 x:`Your ring and pinky fingers stay on the 3rd fret of the B and high e strings for every chord; only the other fingers move.`},
-{n:`Riptide`,a:`Vance Joy`,capo:1,bpm:102,ug:`vance-joy/riptide-chords-1237247`,src:[2,35239],c:[`Am`,`G`,`C`,`Fmaj7`],pats:[[`Start with`,2]],
+{n:`Riptide`,key:`Am`,a:`Vance Joy`,capo:1,bpm:102,ug:`vance-joy/riptide-chords-1237247`,src:[2,35239],c:[`Am`,`G`,`C`,`Fmaj7`],pats:[[`Start with`,2]],
 st:[{n:`Intro, verse`,ch:`Am G|C`,p:`D-D--UDUD-D--UDU`,v:`-CdQtjH6iug?start=361`,b:4},{n:`Chorus`,ch:`Am G|C`,p:`D-DU-UDUD-DU-UDU`,b:4},{n:`Bridge (2 bars)`,p:`D-DU-UDUD-DU-UDUD-DU-UD-DU-UD-DU`,b:4}],s:[[`Loop`,[`Am`,`G`,`C`,`C`]]],
 tabs:[`e|-------3---------|
 B|-3h5-5-------5---|
@@ -437,16 +438,16 @@ D|-----------------| x4
 A|-----------------|
 E|-----------------|`],parts:`Intro: Am G C C / Am G C C\nVerse 1: Am G C / Am G C / Am G C / Am G C / Am G C / Am G C\nChorus: Am G C / Am G C / Am G C / Am G C\nVerse 2: Am G C / Am G C / Am G C / Am G C / Am G C / Am G C\nChorus: Am G C / Am G C / Am G C / Am G C / C / TAB0\nBridge: Am G / C Fmaj7 / Am G / C Fmaj7 / Am G C / Am G C\nChorus: Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C / Am G C`,
 x:`Am and G get two beats each, C gets a full bar. Right before each chorus, strum each chord once and let it ring.`},
-{n:`Sparks`,a:`Coldplay`,capo:6,bpm:137,tun:`Standard. Tune the thinnest string down to D to match the recording.`,ug:`coldplay/sparks-chords-812858`,src:[4,185],c:[`Em7*`,`Em(maj9)`,`Em7`,`Em7/G`,`G9`,`Em7/C#`,`Cmaj7`,`Gmaj7`,`Amadd9/11`,`G`,`Em(maj7)`],pats:[[`Start with`,0]],
+{n:`Sparks`,key:`G`,a:`Coldplay`,capo:6,bpm:137,tun:`Standard. Tune the thinnest string down to D to match the recording.`,ug:`coldplay/sparks-chords-812858`,src:[4,185],c:[`Em7*`,`Em(maj9)`,`Em7`,`Em7/G`,`G9`,`Em7/C#`,`Cmaj7`,`Gmaj7`,`Amadd9/11`,`G`,`Em(maj7)`],pats:[[`Start with`,0]],
 sh:{"Em7*":{f:[-1,7,5,0,0,0],n:[0,3,1,0,0,0]},"Em(maj9)":{f:[-1,6,4,0,0,0],n:[0,3,1,0,0,0]},Em7:{f:[0,2,2,0,0,0],n:[0,1,2,0,0,0]},"Em7/G":{f:[0,0,0,0,-1,-1],n:[0,0,0,0,0,0]},G9:{f:[-1,8,7,0,0,0],n:[0,3,2,0,0,0]},"Em7/C#":{f:[-1,4,2,0,0,0],n:[0,3,1,0,0,0]},Gmaj7:{f:[-1,5,4,0,0,0],n:[0,2,1,0,0,0]},"Amadd9/11":{f:[5,7,7,5,0,0],n:[`T`,3,4,1,0,0]},G:{f:[3,5,5,4,0,0],n:[`T`,3,4,1,0,0]},"Em(maj7)":{f:[-1,6,5,0,0,0],n:[0,2,1,0,0,0]}},
 st:[{n:`Main (3 beats)`,ch:`Gmaj7|Gmaj7|Em7*|Em7*`,m:3,p:`A--D-UD-U`,v:`ZXa1yZGaF38?start=50`,b:3}],s:[[`Verse`,[`Gmaj7`,`Em7*`,`Gmaj7`,`Em7*`]],[`Bridge`,[`Em7`,`Em(maj9)`,`Em7*`,`G9`]]],
 parts:`Intro: Em7* Em(maj9) Em7/G G9 Cmaj7 / Gmaj7 Em7* Gmaj7 Em7*\nVerse 1: Gmaj7 Em7* Gmaj7 / Em7* / Amadd9/11 Gmaj7 G Gmaj7 / Em7* Gmaj7 / Gmaj7\nBridge: Em7 Em(maj9) Em7* G9 Em7/C# Cmaj7 / Em7 Em(maj9) Em7* G9 Em7/C# Cmaj7\nLink: Gmaj7 Em7* Gmaj7 Em7\nVerse 2: Gmaj7 Em7* Gmaj7 / Gmaj7 G Gmaj7 / Em7* Em(maj7) Gmaj7 / Em7\nBridge: Em7 Em(maj9) Em7* G9 Em7/C# Cmaj7 / Em7 Em(maj9) Em7* G9 Em7/C# Cmaj7\nChorus: Gmaj7 Em7* / Gmaj7 Em7* / Gmaj7 Em7* / Gmaj7\nCoda: Em7* Gmaj7 / Em7* Gmaj7 / Em7* Gmaj7 / Em7* Gmaj7 / G`,
 x:`Hook your thumb over the neck: it mutes the thickest string, and frets it on G and Amadd9/11. The other chords are two fingers sliding along the A and D strings while the top strings ring open. The intro is two guitars playing together; the second line is the second guitar.`},
-{n:`Oh Yeah`,a:`Steve Lacy`,capo:1,bpm:144,ug:`steve-lacy/oh-yeah-chords-6530507`,src:[1,97],c:[`C`,`Cmaj7`,`F`,`Dm`,`Fmaj7`,`Dm9`],pats:[[`Start with`,2]],
+{n:`Oh Yeah`,key:`C`,a:`Steve Lacy`,capo:1,bpm:144,ug:`steve-lacy/oh-yeah-chords-6530507`,src:[1,97],c:[`C`,`Cmaj7`,`F`,`Dm`,`Fmaj7`,`Dm9`],pats:[[`Start with`,2]],
 st:[{n:`Whole song (2 bars)`,ch:`C|Cmaj7|F|Dm`,p:`D-DUD-DU-UD-DUDU`,v:`RA6FAhJ5r5U?start=648`,b:2}],s:[[`Loop`,[`C`,`Cmaj7`,`F`,`Dm`]]],
 parts:`Intro: |C|Cmaj7|F|Dm|\nChorus: C Cmaj7 / F Dm / C Cmaj7 / F Dm / C Cmaj7 F Dm\nRefrain: C Cmaj7 / F / Dm\nVerse: C Cmaj7 / F Dm / C Cmaj7 / F / Dm\nBridge: C Cmaj7 F Dm / C Cmaj7 F Dm\nChorus: C Cmaj7 / F Dm / C Cmaj7 / F Dm\nOutro: |C|Cmaj7|Fmaj7|Dm Dm9|C|`,
 x:`One loop, one chord per bar.`},
-{n:`Upside Down`,a:`Jack Johnson`,bpm:103,ug:`jack-johnson/upside-down-chords-327857`,src:[1,2637],c:[`E`,`F#m`,`A`,`B`,`G#m`],pats:[[`Start with`,2]],
+{n:`Upside Down`,key:`E`,a:`Jack Johnson`,bpm:103,ug:`jack-johnson/upside-down-chords-327857`,src:[1,2637],c:[`E`,`F#m`,`A`,`B`,`G#m`],pats:[[`Start with`,2]],
 st:[{n:`Most of the song`,ch:`E|E|F#m|F#m`,p:`D--Ux-xU-U-UDUDU`,v:`F7npTXXINqE?start=364`,b:4}],s:[[`Verse`,[`E`,`E`,`F#m`,`F#m`]],[`Chorus`,[`A`,`B`,`E`,`F#m`]]],
 tabs:[`e|---0----------------0-------------------2----------------2------|
 B|---0----------------0-------------------2----------------2------|
@@ -486,52 +487,52 @@ A|------------------------------------------|
 E|------------------------------------------|`],
 parts:`Intro: E E F#m F#m / TAB0\nVerse 1: E / E / F#m / F#m / E / E F#m F#m / E E / F#m F#m / E E / F#m F#m\nChorus: E F#m / A B E F#m / A B E F#m / A B E F#m / A B E\nInstrumental: E E F#m F#m / TAB1 / E E F#m F#m / TAB2\nVerse 2: E / E / F#m / F#m E / E F#m F#m\nChorus: E F#m / A B E F#m / A B E F#m / A B E F#m / A B G#m F#m / G#m A B / E F#m / A B E F#m / A B E\nOutro: E E F#m F#m / TAB3 / E E F#m F#m / TAB4 / E E F#m F#m A E / TAB5 / F#m A E / TAB6`,
 x:`Two bars of E, two of F#m through the verses. The tab parts are those same E and F#m shapes with a few notes added on top.`},
-{n:`I’ll Be Alright`,a:`Foxwarren`,bpm:76,ug:`foxwarren/ill-be-alright-chords-2632827`,src:[1,15],c:[`G`,`Bm`,`Am`,`D7`,`C`],pats:[[`Start with`,2]],
+{n:`I’ll Be Alright`,key:`G`,a:`Foxwarren`,bpm:76,ug:`foxwarren/ill-be-alright-chords-2632827`,src:[1,15],c:[`G`,`Bm`,`Am`,`D7`,`C`],pats:[[`Start with`,2]],
 st:[{n:`Folk pattern, as a starter`,p:`D-DU-UDU`,b:2}],s:[[`Verse`,[`G`,`Bm`,`Am`,`D7`]],[`Chorus`,[`C`,`Bm`,`Am`,`C`]]],
 parts:`Intro: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nVerse 1: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nChorus: C / Bm / Am C\nInstrumental: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nVerse 2: G Bm Am D7 / G Bm Am D7 / G Bm Am D7 / G Bm Am D7\nChorus: C / Bm / Am C G / C / Bm / Am C\nOutro: G Bm Am`,
 x:`No chart lists this song’s strum, so start with the folk pattern and adjust it by ear.`},
-{n:`Angela`,a:`The Lumineers`,capo:4,bpm:130,ug:`the-lumineers/angela-chords-1831583`,src:[1,2807],c:[`G`,`Dm`,`C/G`,`Am`,`Em`],pats:[[`Start with`,2]],
+{n:`Angela`,key:`G`,a:`The Lumineers`,capo:4,bpm:130,ug:`the-lumineers/angela-chords-1831583`,src:[1,2807],c:[`G`,`Dm`,`C/G`,`Am`,`Em`],pats:[[`Start with`,2]],
 st:[{n:`Verse`,ch:`G|Dm|C/G|C/G`,p:`DU-U-UDU`,v:`9bKkeeXXcGo?start=51`,b:2},{n:`Chorus`,ch:`G|Dm|C/G|Am|G|Dm|C/G|C/G`,p:`DU-U-UDU`,v:`9bKkeeXXcGo?start=51`,b:2}],s:[[`Verse`,[`G`,`Dm`,`C/G`,`C/G`]],[`Chorus`,[`G`,`Dm`,`C/G`,`Am`]]],
 parts:`Intro: G Dm C/G C/G\nVerse 1: G Dm / C/G / G Dm / C/G\nChorus: G Dm / C/G Am / G Dm C/G\nVerse 2: G Dm / C/G / G Dm / C/G\nChorus: G Dm / C/G Am / G Dm C/G\nBreak: G C/G Em\nVerse 3: G Dm / C/G / G Dm / C/G\nChorus: G Dm / C/G Am / G Dm C/G Am / G Dm C/G\nBreak: G C/G Em / G C/G Em\nOutro: G Dm C/G Am / G Dm C/G Am / G C/G Em / G C/G Em / G C/G Em / G C/G Em / G / Dm C/G Am / G Dm C/G Am / G`,
 x:`C/G is a C chord with its bass note moved to the low E string, fret 3, so all six strings ring.`},
-{n:`White Winter Hymnal`,a:`Fleet Foxes`,bpm:125,ug:`fleet-foxes/white-winter-hymnal-chords-932697`,src:[2,861],c:[`E`,`F#m`,`A`,`B7`],pats:[[`Start with`,0]],
+{n:`White Winter Hymnal`,key:`E`,a:`Fleet Foxes`,bpm:125,ug:`fleet-foxes/white-winter-hymnal-chords-932697`,src:[2,861],c:[`E`,`F#m`,`A`,`B7`],pats:[[`Start with`,0]],
 st:[{n:`Verse`,ch:`E|E|E|E|F#m|F#m|A|A|B7|B7`,p:`D-DUDUDU`,v:`FkFnka8KhEs?start=99`,b:2},{n:`Chorus`,ch:`E|E|E|E|A|A|E|E`,p:`D-DUDUDU`,v:`FkFnka8KhEs?start=99`,b:2}],s:[[`Verse`,[`E`,`F#m`,`A`,`B7`]],[`Ending`,[`E`,`A`]]],
 parts:`Intro: E\nVerse 1: E E E / E F#m / F#m F#m / F#m A A / B7 B7 E / E A E\nVerse 2: E E E / E F#m / F#m F#m / F#m A A / B7 B7 E / E A E / E A E / B7 A / E\nVerse 3: E`,
 x:`On beats 1 and 3, hit just the chord's lowest string (the root), then strum the rest of the pattern.`},
-{n:`Ancient Love`,a:`John Mark McMillan`,bpm:96,ug:`john-mark-mcmillan/ancient-love-chords-5651034`,src:[1,9],c:[`E`,`A`,`B`,`C#m`],pats:[[`Start with`,2]],
+{n:`Ancient Love`,key:`E`,a:`John Mark McMillan`,bpm:96,ug:`john-mark-mcmillan/ancient-love-chords-5651034`,src:[1,9],c:[`E`,`A`,`B`,`C#m`],pats:[[`Start with`,2]],
 st:[{n:`Folk pattern, as a starter`,ch:`E|A|B|A`,p:`D-DU-UDU`,b:2}],s:[[`Intro`,[`E`,`A`,`B`,`A`]],[`Chorus`,[`C#m`,`A`,`B`,`E`]]],
 parts:`Intro: |E|A|B|A| / |E|A|B|A|E|\nChorus: A B / E / C#m A B E / A B / E / |C#m A B B|A|\nVerse 1: B E / A / |B E|A| / B E / A / B E\nChorus: A B / E / C#m A B E / A B / E / |C#m A B B|A|\nVerse 2: B E / A / |B E|A| / B E / A / B E\nChorus: A B / E / |C#m A B|\nBridge: |E|A|E|A|E|A| / |E|A| / |E|A|E| / |C#m|A| / |B|A|E|\nChorus: A B / E / C#m A B E / A B / E / |C#m A B B|E|`,
 x:`No chart lists this song’s strum, so start with the folk pattern and adjust it by ear.`},
-{n:`Ripped Pants`,a:`SpongeBob SquarePants`,bpm:123,ug:`misc-cartoons/spongebob-squarepants-ripped-pants-chords-655517`,src:[2,1879],c:[`C`,`Am`,`Dm`,`G`,`Em`,`A7`,`Fm`,`G6`,`G7`],pats:[[`Start with`,0]],
+{n:`Ripped Pants`,key:`C`,a:`SpongeBob SquarePants`,bpm:123,ug:`misc-cartoons/spongebob-squarepants-ripped-pants-chords-655517`,src:[2,1879],c:[`C`,`Am`,`Dm`,`G`,`Em`,`A7`,`Fm`,`G6`,`G7`],pats:[[`Start with`,0]],
 st:[{n:`Verse`,ch:`C|Am|Dm|G|Em|A7|Dm|G`,p:`D-DU-UDU`,v:`2URCqD8Fxnc?start=25`,b:2},{n:`Bridge`,ch:`Em|A7|Dm|Fm|Em|A7|Dm|G`,p:`D-DU-UDU`,v:`2URCqD8Fxnc?start=25`,b:2}],s:[[`Verse, first half`,[`C`,`Am`,`Dm`,`G`]],[`Verse, second half`,[`Em`,`A7`,`Dm`,`G`]],[`Bridge`,[`Em`,`A7`,`Dm`,`Fm`]]],
 parts:`Intro: C Am / Dm G / Em A7 / Dm G\nVerse 1: |C|Am|Dm|G| / |Em|A7|Dm|G|\nBridge: |Em|A7|Dm|Fm| / |Em|A7|Dm|G|\nVerse 2: |C|Am|Dm|G| / |Em|A7|Dm|G|\nOutro: G6 G7 G C`,
 x:`In the intro, strum each chord once and let it ring. The full strum starts with verse 1.`},
-{n:`Creep (acoustic)`,a:`Radiohead`,df:42,bpm:92,ug:`radiohead/creep-chords-4169`,src:[1,45506],c:[`G`,`B`,`C`,`Cm`,`Gsus4`,`Bsus4`,`Cadd9`,`Csus4`],pats:[[`Start with`,0]],
+{n:`Creep (acoustic)`,key:`G`,a:`Radiohead`,df:42,bpm:92,ug:`radiohead/creep-chords-4169`,src:[1,45506],c:[`G`,`B`,`C`,`Cm`,`Gsus4`,`Bsus4`,`Cadd9`,`Csus4`],pats:[[`Start with`,0]],
 st:[{n:`Whole song`,ch:`G|G|B|B|C|C|Cm|Cm`,p:`D---D--UD-D--UDU`,v:`yYET_PKj5ew?start=644`,b:4},{n:`With the added notes`,ch:`G|Gsus4:2 G|B|Bsus4:2 B|C|Cadd9:2 C|Cm|Csus4:2 Cm`,p:`D---D--UD-D--UDU`,v:`yYET_PKj5ew?start=795`,b:4}],s:[[`Whole song`,[`G`,`B`,`C`,`Cm`]]],
 parts:`Intro: |G|G|B|B| / |C|C|Cm|Cm|\nVerse 1: |G|G|B|B| / |C|C|Cm|Cm| / |G|G|B|B| / |C|C|Cm|Cm|\nChorus: |G|G|B|B| / |C|C|Cm|Cm|\nVerse 2: |G|G|B|B| / |C|C|Cm|Cm| / |G|G|B|B| / |C|C|Cm|Cm|\nChorus: |G|G|B|B| / |C|C|Cm|Cm|\nBridge: |G|G|B|B| / |C|C|Cm|Cm| / |G|G|B|B| / |C|C|Cm|Cm|\nVerse 3: |G|G|B|B| / |C|C|Cm|Cm|\nChorus: |G|G|B|B| / |C|C|Cm|Cm| / G`,
 x:`The same four chords go round the whole song, two bars each. Play the verses quietly and build up into each chorus.`},
-{n:`How He Loves`,a:`David Crowder Band`,bpm:150,ug:`david-crowderband/how-he-loves-chords-847349`,src:[1,3089],c:[`C`,`Am7`,`G`,`Fmaj7`],pats:[[`Start with`,0]],
+{n:`How He Loves`,key:`C`,a:`David Crowder Band`,bpm:150,ug:`david-crowderband/how-he-loves-chords-847349`,src:[1,3089],c:[`C`,`Am7`,`G`,`Fmaj7`],pats:[[`Start with`,0]],
 st:[{n:`Whole song (3 beats)`,ch:`C|C|C|C|Am7|Am7|Am7|Am7|G|G|G|G|Fmaj7|Fmaj7|Fmaj7|Fmaj7`,m:3,p:`A-DUDU`,v:`QlLZgCRgrP4?start=404`,b:2}],s:[[`Whole song`,[`C`,`Am7`,`G`,`Fmaj7`]]],
 parts:`Verse 1: C / Am7 / G Fmaj7 / C / Am7 / G / Fmaj7\nPre-chorus: C Am7 / G / Fmaj7\nInstrumental: C Am7 G Fmaj7\nVerse 1 again: C / Am7 / G Fmaj7 / C / Am7 / G / Fmaj7\nPre-chorus: C Am7 / G / Fmaj7\nChorus: C / Am7 / G / Fmaj7\nVerse 2: C / Am7 / G Fmaj7 / C / Am7 / G / Fmaj7\nChorus: C / Am7 / G / Fmaj7 / C / Am7 / G / Fmaj7 C`,
 x:`Count in threes and lean on beat 1. Every chord lasts four bars, all the way through.`},
-{n:`Nutshell`,a:`Alice in Chains (City and Colour version)`,capo:2,bpm:68,ug:`city-and-colour/nutshell-chords-1949659`,src:[2,51],c:[`Em`,`G`,`D`,`Cmaj7/G`,`Cmaj7`],pats:[[`Start with`,0]],
+{n:`Nutshell`,key:`Em`,a:`Alice in Chains (City and Colour version)`,capo:2,bpm:68,ug:`city-and-colour/nutshell-chords-1949659`,src:[2,51],c:[`Em`,`G`,`D`,`Cmaj7/G`,`Cmaj7`],pats:[[`Start with`,0]],
 st:[{n:`Whole song`,ch:`Cmaj7/G|Cmaj7/G:3.5 Em:.5|Em:2.75 G:.75 D:.5`,p:`D---D-DUD-DUD-DUD-DUD-DUD--U-UD---------D-DU-UD-`,v:`8LybNypoWOs?start=130`,b:4}],s:[[`Whole song`,[`Cmaj7/G`,`Em`,`G`,`D`]]],
 parts:`Intro: Em G D Cmaj7 / TAB0 / Em G D Cmaj7 / TAB1\nVerse 1: Cmaj7/G Em G D / Cmaj7/G Em G D / Cmaj7/G Em G D / Cmaj7/G Em G D\nInterlude: Cmaj7/G Em G D / Cmaj7/G Em G D\nVerse 2: Cmaj7/G Em G D / Cmaj7/G Em G D / Cmaj7/G Em G D / Cmaj7/G Em G D\nInterlude: Cmaj7/G Em G D / Cmaj7/G Em\nOutro: Em G D Cmaj7/G / TAB2 / Em G D Cmaj7 / TAB3`,tabs:[`e|------------------------------------------------------------0------|\nB|------------3----------0--3p0------3p0------0h3--3/5--------0------|\nG|--0---------2p0--0-----0------0-------0-----0--------0------0------|\nD|--2----0----0----0h2---2--------------------2--------2------2------|\nA|--2----0h2-------3-----3--------3-------3---3--------0h2----2------|\nE|--0----3---------------------------------------------0---0--0------|`,`e|---------------------------------------------------------------0---|\nB|------------3----------0--3p0------3p0------0h3----------------0---|\nG|--0---------2p0--------0------0-------0-----0-----------0------0---|\nD|--2----0----0----------2--------------------2----2/4----0h2----2---|\nA|--2----0h2-------3-----3--------3-------3---3----3/5----0h2----2---|\nE|--0----3------------------------------------------------0---0--0---|`,`e|------------------------------------------------------------0------|\nB|------------3----------0----------------0------0------------0------|\nG|--0---------2p0--0-----0--------0-------0------0-----0------0------|\nD|--0h2--0----0----0h2---2--------2p0-----0h2----4-----0h2----2------|\nA|--2----0h2-------3-----3-----------3----3------5-----2------2------|\nE|--0----3---------3-----3-----------3----3------5-----0---0--0------|`,`e|-------------------------------------------------------0---|\nB|------------3----------0--3p0------3p0------0h3--5-----0---|\nG|--0---------2p0--------0------0-------0-----0----------0---|\nD|--0h2--0----0----------2--------------------2----------2---|\nA|--2----0h2-------3-----3--------3-------3---3-------0--2---|\nE|--0----3-----------------------------------------------0---|`],
 x:`On the C chord, lift your index finger off the D string and hammer it back down onto fret 2. Let the long Em ring before the quick G and D.`},
-{n:`Blue Ridge Mountains`,a:`Fleet Foxes`,capo:4,bpm:196,ug:`fleet-foxes/blue-ridge-mountains-chords-1042364`,src:[4,805],c:[`Em7`,`A6`,`Em`,`A`,`Am7`,`E`,`C`,`Bm`,`Cmaj7`,`D`,`G`],pats:[[`Start with`,0]],
+{n:`Blue Ridge Mountains`,key:`G`,a:`Fleet Foxes`,capo:4,bpm:196,ug:`fleet-foxes/blue-ridge-mountains-chords-1042364`,src:[4,805],c:[`Em7`,`A6`,`Em`,`A`,`Am7`,`E`,`C`,`Bm`,`Cmaj7`,`D`,`G`],pats:[[`Start with`,0]],
 st:[{n:`Verse`,p:`D-D-DUDU`,b:2},{n:`Chorus`,ch:`Cmaj7|Cmaj7|Cmaj7|Cmaj7|D|D|D|D|Am7|Am7|Am7|Am7|G|G|G|G`,p:`D-D-DUDU`,b:2}],s:[[`Verse`,[`Em7`,`A`,`Em7`,`A`]],[`Chorus`,[`Cmaj7`,`D`,`Am7`,`G`]],[`Post-chorus`,[`Am7`,`Bm`]]],
 parts:`Intro: Em7 A6 Em A6 / Em7 A6 Em A6 / Em7 A6 Em A6 / Em7 A6 Em A6 Em7 A6 Em A6 / Em7 A6 Em A6 / Em7 A6 Em A6 Em7 A6\nInstrumental: Em7 A Em7 A / Em7 A Em7 A\nVerse 1: Em7 A Em7 A / Em7 A Em7 A / Am7 Em7 A Em7 A\nVerse 2: Em7 A Em7 A / Em7 A Em7 A Am7 / Am7 Em7 A Em7 A / Am7 Em7 A Em7 A / Am7 E Am7 E / Am7 C Bm Cmaj7\nInstrumental: Cmaj7\nChorus: Cmaj7 D / Am7 G / Cmaj7 D / Am7 G\nPost-chorus: Am7 Bm Am7 Bm\nChorus: Cmaj7 D / Am7 G / Cmaj7 D / Am7 G\nPost-chorus: Am7 Bm Am7 Bm Am7 Bm\nOutro: Em7 A6 Em A6`,
 x:`Pick the intro gently at about 145 BPM. The strumming comes in much faster with the verse.`},
-{n:`Island in the Sun`,a:`Weezer`,bpm:115,ug:`weezer/island-in-the-sun-chords-852868`,src:[1,5171],c:[`Em`,`Am`,`D`,`G`,`C`],pats:[[`Start with`,0]],
+{n:`Island in the Sun`,key:`Em`,a:`Weezer`,bpm:115,ug:`weezer/island-in-the-sun-chords-852868`,src:[1,5171],c:[`Em`,`Am`,`D`,`G`,`C`],pats:[[`Start with`,0]],
 st:[{n:`Verse and chorus`,ch:`Em:2 Am:1.5 D:.5|D:2 G:2`,p:`D-DUD-DU-UDUD-DU`,v:`VkX0H6Pmyfc?start=472`,b:2},{n:`With muted hits`,ch:`Em:2 Am:1.5 D:.5|D:2 G:2`,p:`D-xUD-xU-UxUD-xU`,v:`VkX0H6Pmyfc?start=619`,b:2},{n:`Bridge`,ch:`D|G|D|G|C|Am|D|D`,p:`D-D-D-DU`,v:`VkX0H6Pmyfc?start=764`,b:2}],s:[[`Verse and chorus`,[`Em`,`Am`,`D`,`G`]],[`Bridge`,[`D`,`G`,`C`,`Am`]]],
 parts:`Intro: Em Am D G / Em Am D G / Em Am D G / Em Am D G\nVerse 1: Em Am D G / Em Am D G / Em Am D G / Em Am D G\nChorus: Em Am D G / Em Am D G / Em Am D G / Em Am D G\nInterlude: Em Am D G / Em Am D G\nVerse 2: Em Am D G / Em Am D G / Em Am D G / Em Am D G\nChorus: Em Am D G / Em Am D G / Em Am D G / Em Am D G\nBridge: |D|G| / |D|G| / |C|Am|D|D|\nInterlude: Em Am D G / Em Am D G\nSolo: Em Am D G / Em Am D G / Em Am D G / Em Am D G\nChorus: Em Am D G / Em Am D G / Em Am D G / Em Am D G\nBridge: |D|G| / |D|G| / |C|Am|D|D|\nOutro: Em Am D G / Em Am D G / Em Am D G / Em Am D G / Em Am D G / Em Am D G / Em Am D G / Em Am D G`,
 x:`Change to D early, on the up strum just before the new bar. Play the bridge louder, building through the last D.`},
-{n:`Nutshell (easy)`,a:`Alice in Chains`,bpm:68,df:20,tun:`Standard. Tune half a step down to match the recording.`,ug:`alice-in-chains/nutshell-chords-127561`,src:[1,3599],c:[`Em7`,`G`,`Dsus4`,`Cadd9`],pats:[[`Start with`,0]],
+{n:`Nutshell (easy)`,key:`Em`,a:`Alice in Chains`,bpm:68,df:20,tun:`Standard. Tune half a step down to match the recording.`,ug:`alice-in-chains/nutshell-chords-127561`,src:[1,3599],c:[`Em7`,`G`,`Dsus4`,`Cadd9`],pats:[[`Start with`,0]],
 sh:{Em7:{f:[0,2,2,0,3,3],n:[0,1,2,0,3,4]},G:{f:[3,2,0,0,3,3],n:[2,1,0,0,3,4]},Dsus4:{f:[-1,-1,0,2,3,3],n:[0,0,0,1,3,4]},Cadd9:{f:[-1,3,2,0,3,3],n:[0,2,1,0,3,4]}},
 st:[{n:`Easy`,ch:`Cadd9|Cadd9:3.5 Em7:.5|Em7:2.75 G:.75 Dsus4:.5`,p:`D---D---D---D---D---D---DUDU--D---------D--U--D-`,b:4},{n:`Full strum`,ch:`Cadd9|Cadd9:3.5 Em7:.5|Em7:2.75 G:.75 Dsus4:.5`,p:`D---D-DUD-DUD-DUD-DUD-DUD--U-UD---------D-DU-UD-`,b:4}],s:[[`Whole song`,[`Cadd9`,`Em7`,`G`,`Dsus4`]]],
 parts:`Intro: Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4\nVerse 1: Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4\nVerse 2: Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4\nSolo: Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4\nOutro: Cadd9 Em7 G Dsus4 / Cadd9 Em7 G Dsus4 / Cadd9`,
 x:`Keep your ring finger and pinky on fret 3 of the two thinnest strings the whole time. Only your index and middle fingers move.`},
-{n:`12-bar blues in A`,a:``,bpm:80,c:[`A7`,`D7`,`E7`],pats:[[`Start with`,1]],
+{n:`12-bar blues in A`,key:`A`,a:``,bpm:80,c:[`A7`,`D7`,`E7`],pats:[[`Start with`,1]],
 st:[{n:`Shuffle`,ch:`A7|A7|A7|A7|D7|D7|A7|A7|E7|D7|A7|E7`,p:`D-UD-UD-UD-U`,v:`uKecmcV0A5Q?start=165`,b:3}],s:[[`Bars 1 to 4`,[`A7`,`A7`,`A7`,`A7`]],[`Bars 5 to 8`,[`D7`,`D7`,`A7`,`A7`]],[`Bars 9 to 12`,[`E7`,`D7`,`A7`,`E7`]]],
 parts:`12 bars: |A7|A7|A7|A7| / |D7|D7|A7|A7| / |E7|D7|A7|E7|`,x:`Not one song but the shape behind thousands of them. Loop it and make up riffs over it.`}
 ];
@@ -684,6 +685,25 @@ var PRG=[[`1 4 5`,[0,3,4],`Blues, rock and country basics.`],[`1 5 6m 4`,[0,4,5,
 var nk=`G`,Q=null,qn=0,qc=0;
 function newQ(){var ks=Object.keys(KEYS),k=ks[Math.floor(Math.random()*ks.length)],d=Math.floor(Math.random()*6),t=Math.random()<.5?0:1,pool=t?NUM.slice(0,6):KEYS[k].slice(0,6),ans=t?NUM[d]:KEYS[k][d],o=[ans],c;while(o.length<4){c=pool[Math.floor(Math.random()*6)];if(o.indexOf(c)<0)o.push(c)}o.sort(function(){return Math.random()-.5});Q={k:k,d:d,t:t,ans:ans,o:o,pick:null}}
 function quizHTML(){if(!Q)newQ();var q=Q,h=`<p><b>${q.t?`In the key of ${q.k}, ${KEYS[q.k][q.d]} is which number?`:`In the key of ${q.k}, which chord is the ${NUM[q.d]}?`}</b></p><div class='seg'>`;q.o.forEach(function(x,i){h+=`<button data-q='${i}' aria-pressed='${q.pick!==null&&String(q.pick)===String(i)}'>${x}</button>`});h+=`</div>`;if(q.pick!==null){h+=`<p>${q.o[q.pick]===q.ans?`Correct.`:`Not quite. The answer is ${q.ans}.`}</p><p><button class='btn go' data-nq='1'>Next question</button></p>`}return h+`<p class='mu'>Score: ${qc} of ${qn}</p>`}
+// Numbers for the goal song, in the key its shapes are in. Minor keys count from their relative major, so Em is the 6m of G.
+var NDEG=[`1`,`♭2`,`2`,`♭3`,`3`,`4`,`♭5`,`5`,`♭6`,`6`,`♭7`,`7`];
+function nPc(c){var r=c.match(/^[A-G][#b]?/)[0];return PF[r]!==undefined?PF[r]:PN.indexOf(r)}
+function nMin(c){return /^[A-G][#b]?m(?!aj)/.test(c)?`m`:``}
+function nNum(c,K){return NDEG[(nPc(c)-nPc(K)+12)%12]+nMin(c)}
+function nChord(num,K){var m=/m$/.test(num),pc=(nPc(K)+NDEG.indexOf(num.replace(`m`,``)))%12,d=KEYS[K].filter(function(c){return nPc(c)===pc})[0];return(d?d.match(/^[A-G][#b]?/)[0]:NT[pc])+(m?`m`:``)}
+function nMajor(k){return /m$/.test(k)?Object.keys(KEYS).filter(function(K){return KEYS[K][5]===k})[0]:k}
+// Songs a group adds have no key: take one only if every chord fits it and the song starts or ends on its 1 or 6m.
+function nKey(s){if(s.key)return s.key;var L=[],e;s.s.forEach(function(r){L=L.concat(r[1])});e=[L[0],L[L.length-1]];var hit=null;
+e.forEach(function(c){var k=c.match(/^[A-G][#b]?/)[0]+nMin(c),K=nMajor(k);if(!hit&&KEYS[K]&&L.every(function(x){return NUM.indexOf(nNum(x,K))>-1}))hit=k});return hit}
+function nashStep(S){var k=S&&nKey(S),own=!!k,K,sec,nums=[],h;if(!own)k=`G`;K=nMajor(k);sec=own?S.s:[[`A common loop`,[`G`,`D`,`Em`,`C`]]];
+sec.forEach(function(r){r[1].forEach(function(c){var n=nNum(c,K);if(nums.indexOf(n)<0)nums.push(n)})});
+var mn=K!==k,snd=own&&S.capo?NT[(nPc(k)+S.capo)%12]:``;if(snd===`C#`&&!mn)snd=`Db`;
+h=`<div class='card' id='nb'><p class='lab'>${own?S.n:`Example`}</p><h2 style='margin:0'>Key of ${mn?k.slice(0,-1)+` minor`:k}</h2><p>${mn?`Count from ${K}, its relative major: <b>${K} is 1</b> and <b>${k} is 6m</b>.`:`<b>${K} is 1</b>. Count up the ${K} major scale from there.`}${snd?` These are the shapes you play. With the capo on ${S.capo} they sound in ${snd}${mn?` minor`:``}, and the numbers stay the same.`:``}${/♭/.test(nums.join())?` ♭ means one fret lower.`:``}</p>`;
+sec.forEach(function(r){h+=`<p><b>${r[0]}</b></p><div class='bars'>${r[1].map(function(c){return `<button class='bar nb' data-nb aria-pressed='false'><b>${nNum(c,K)}</b><span class='nq'>?</span><span class='na'>${c}</span></button>`}).join(``)}</div>`});
+h+=`<button class='btn' id='nb-all'>Show chords</button></div><p>Name each chord before you look. Then play the loop and say the numbers out loud.</p><h2>Same numbers, other keys</h2><div class='card'>`;
+[`C`,`G`,`D`].filter(function(x){return x!==K}).slice(0,2).forEach(function(x){h+=`<p><b>Key of ${mn?KEYS[x][5].slice(0,-1)+` minor`:x}</b></p><div class='bars'>${nums.map(function(n){return `<div class='bar'><span>${n}</span><b>${nChord(n,x)}</b></div>`}).join(``)}</div>`});
+return h+`</div>`}
+function nbSync(){var a=[].slice.call(document.querySelectorAll(`[data-nb]`)),b=$(`#nb-all`);b.textContent=a.every(function(x){return x.getAttribute(`aria-pressed`)===`true`})?`Hide chords`:`Show chords`}
 // CAGED: the five open major shapes. k is the shape's own root (C=0), f its open frets (low E to high e),
 // o its open fingering, m its fingering once moved up (1 = the index finger barring where open strings were), b the barred strings, r the root strings.
 var CG={C:{k:0,f:[-1,3,2,0,1,0],o:[0,3,2,0,1,0],m:[0,4,3,1,2,1],b:[3,5],r:[1,4]},
@@ -948,7 +968,7 @@ var SKL=[
 [`l_ham`,`ld`,2,`Hammer-ons`,`tm`,60,[`l_pent`],`Pick the open G string, then bring finger 2 down hard on fret 2 without picking again. Do it on each string of the pentatonic.`,[`rock`,`blues`,`finger`]],
 [`l_pull`,`ld`,2,`Pull-offs`,`tm`,60,[`l_ham`],`Fret 2 on the G string, pick it, then flick that finger down off the string so the open note sounds. Then try fret 3 to open.`,[`rock`,`blues`,`finger`]],
 [`l_riff`,`ld`,2,`Make your first riff`,`tm`,70,[`l_pent`],`Make a short riff from the pentatonic, for example E, G, A, G on the low strings, and repeat it in time. Change one note at a time until you like it, then record it in Tools.`,[`rock`,`blues`,`indie`]],
-[`t_nash`,`th`,2,`Nashville numbers`,`tk`,0,[`t_strings`],`Chords as numbers in a key: 1, 4 and 5 are major, 2m, 3m and 6m are minor. The Numbers page in Learn has a quiz.`],
+[`t_nash`,`th`,2,`Nashville numbers`,`tk`,0,[`t_strings`],`Chords as numbers in a key: 1, 4 and 5 are major, 2m, 3m and 6m are minor. The key decides the chord: 4 is C in G, but F in C.`],
 [`t_keyg`,`th`,2,`Chords in G and C`,`tk`,0,[`t_nash`],`Key of G: G Am Bm C D Em. Key of C: C Dm Em F G Am. Most songs in G use G, C, D and Em (1, 4, 5, 6m). Play each set in order.`],
 [`t_minor`,`th`,2,`Major vs minor shapes`,`tk`,0,[`c_e`,`c_a`],`A minor chord is the major chord with one note lowered by a fret. Play E then Em, A then Am, D then Dm, and notice which finger moves.`],
 [`t_tab`,`th`,2,`Reading tab`,`tk`,0,[`t_strings`],`Each line is a string: the thin e on top, the thick E at the bottom. Numbers are frets, read left to right. Numbers stacked on top of each other are played together, and the app writes the chord they make above them. Try the intro tab in Three Little Birds, then Upside Down.`],
@@ -1109,6 +1129,7 @@ if(k.k===`ch`)h=`<div class='grid g1'>${chordCard(k.x)}</div><p>${CTIP[k.x]||``}
 else if(k.k===`cg`)h=`<div class='grid g2'>${k.x.map(chordCard).join(``)}</div><p>${skHow(k)}</p>`+ocBox(k);
 else if(k.k===`st`)h=patGrid(PT[k.x[0]].s,{bpm:k.x[1],c:[]})+`<p>${skHow(k)}</p>`+met();
 else if(k.k===`sc`)h=`<div style='max-width:160px;margin:0 auto'>${fb(PENT)}</div><p>${k.h}</p>`+met();
+else if(k.id===`t_nash`)h=`<p>${k.h}</p>`+nashStep(goalSong());
 else h=`<p>${k.h}</p>`+(k.k===`tm`?met():``);
 return h}
 function sess_(){var s=sess.steps[sess.i],n=sess.steps.length,last=sess.i===n-1,tot=s.m*60,h=``;
@@ -1316,6 +1337,8 @@ if(e.target.closest(`[data-rate],[data-min],[data-re],[data-tool],[data-m],[data
 if(g(`[data-a]`)){acc=parseInt(x.getAttribute(`data-a`),10);ss(`gp_acc`,acc);applyAcc();render();return}
 if(g(`[data-m]`)){mode=x.getAttribute(`data-m`);ss(`gp_mode`,mode);applyAcc();render();return}
 if(g(`[data-q]`)){if(Q.pick===null){Q.pick=parseInt(x.getAttribute(`data-q`),10);qn++;if(Q.o[Q.pick]===Q.ans)qc++}$(`#qz`).innerHTML=quizHTML();return}
+if(g(`[data-nb]`)){x.setAttribute(`aria-pressed`,x.getAttribute(`aria-pressed`)!==`true`);nbSync();return}
+if(g(`#nb-all`)){var nbOn=x.textContent===`Show chords`;document.querySelectorAll(`[data-nb]`).forEach(function(b){b.setAttribute(`aria-pressed`,nbOn)});nbSync();return}
 if(g(`[data-nq]`)){newQ();$(`#qz`).innerHTML=quizHTML();return}
 if(g(`[data-k]`)){nk=x.getAttribute(`data-k`);render();return}
 if(g(`[data-cb]`)){cbTap(x.getAttribute(`data-cb`));return}
@@ -1383,7 +1406,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261225-1',liveBuild=``;
+var BUILD='20261225-2',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};

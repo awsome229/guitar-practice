@@ -164,12 +164,15 @@ const commands = {
         });
         if (SONGS.findIndex(x => x.n === s.n) !== i) no('is in the list twice');
         if (!SG[s.n] && !s.u) no('has no styles in SG');
+        if (!s.u && !KEYS[nMajor(s.key || '')]) no(`key "${s.key}" is missing or not in KEYS`);
+        else if (/undefined/.test(nashStep(s))) no('its Nashville numbers do not work out');
         try { songHTML(s, i); stepBody({ k: 'song', id: s.n }); prof.goal = s.n; [10, 20, 30].forEach(plan); } catch (e) { no(e.message); }
       });
       Object.keys(VIEWS).filter(v => !['sess', 'done'].includes(v)).forEach(v => { try { go(v); } catch (e) { bad.push(`screen ${v}: ${e.message}`); } });
       go('songs'); openSong(1); if (document.querySelector('#song').hidden || document.querySelector('#song-n').textContent !== SONGS[1].n) bad.push('Tapping a song does not open it');
       go('home'); if (!document.querySelector('#song').hidden) bad.push('An open song stays over other tabs');
       go('build'); ['clear', '0|0', '1|3', '2|2', '4|1'].forEach(k => document.querySelector(`[data-cb="${k}"]`).click()); if (document.querySelector('.cbr b').textContent !== 'C') bad.push('Chord builder does not recognise a C');
+      if (['G D/F# Em7 Cadd9 F Cm'.split(' ').map(c => nNum(c, 'G')).join(' '), nChord('♭7', 'C'), nChord('4', 'D'), nMajor('Em')].join() !== '1 5 6m 4 ♭7 4m,Bb,G,G') bad.push('Nashville numbers come out wrong');
       if ((pgHTML(chSlots('G|G|C D', 4, 2), 2, 8).match(/ chg/g) || []).length !== 3) bad.push('Progression map marks the wrong chord changes');
       return { bad, order: SONGS.slice().sort((a, c) => songDiff(a) - songDiff(c)).map(s => `${diffName(songDiff(s)).padEnd(7)}${String(songDiff(s)).padEnd(6)}${s.n}${(s.st || []).some(q => q.v) ? '' : '   (no lesson)'}`) };
     }));
