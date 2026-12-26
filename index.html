@@ -50,13 +50,20 @@ body.full #tabs{display:none}
 #song h1{font-size:28px}#song .x{float:right;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:2;margin:0 0 8px 12px;border:0;background:var(--bg)}
 main{transition:opacity .35s}body.pop{overflow:hidden}body.pop main{opacity:.4}
 .song .card{border:0;margin:0;padding:0 0 14px}
-.tn-note{font:700 64px/1 var(--f);margin:6px 0}
-.tn-gauge{position:relative;height:40px;margin:14px 0 4px;border:1px solid var(--bd);border-radius:6px;background:var(--bg)}
-.tn-zone{position:absolute;left:45%;width:10%;top:0;bottom:0;background:var(--ac);opacity:.25}
-.tn-mid{position:absolute;left:50%;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--mu)}
-.tn-needle{position:absolute;top:3px;bottom:3px;width:8px;margin-left:-4px;border-radius:3px;background:var(--mu);left:50%;transition:left .1s linear}
-.tn-lab{display:flex;justify-content:space-between;font-size:12px;color:var(--mu);margin-bottom:8px}
-@media (prefers-reduced-motion:reduce){.tn-needle{transition:none}}
+.tn{--ok:#1a7f37;--onk:#fff;--bad:#d70015}[data-mode=dark] .tn{--ok:#30d158;--onk:#000;--bad:#ff6961}
+.tn-h{display:flex;align-items:center;justify-content:space-between}.tn-a{display:flex;align-items:center;gap:8px;min-height:44px;padding:0;border:0;background:none;color:var(--tx);font:600 15px var(--f);cursor:pointer}.tn-a i{width:51px;height:31px;border-radius:16px;background:var(--seg);transition:background .2s}.tn-a i::after{content:"";display:block;width:27px;height:27px;margin:2px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.2);transition:transform .3s cubic-bezier(.32,.72,0,1)}.tn-a[aria-checked=true] i{background:var(--ok)}.tn-a[aria-checked=true] i::after{transform:translateX(20px)}
+.tn-t{display:flex;align-items:center;gap:10px;width:100%;min-height:52px;padding:8px 14px;border:0;border-radius:12px;background:var(--card);color:var(--tx);font:600 17px/1.2 var(--f);text-align:left;cursor:pointer}.tn-t svg{flex:none;color:var(--mu)}.tn-c{display:flex;gap:4px;margin-left:auto}.tn-c span{min-width:26px;padding:5px 3px;border-radius:6px;background:var(--seg);color:var(--tx);font:600 13px/1.2 var(--f);text-align:center}
+.tn-t>span:first-child:not(.tn-c){display:flex;flex:1;align-items:center;gap:8px}
+.tn-d{width:100%;max-width:640px;max-height:80dvh;margin:auto auto 0;padding:0;border:0;border-radius:16px 16px 0 0;background:var(--card);color:var(--tx);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);transition:transform .35s cubic-bezier(.32,.72,0,1),overlay .35s allow-discrete,display .35s allow-discrete}.tn-d[open]{transform:none}.tn-d::backdrop{background:rgba(0,0,0,.4)}@starting-style{.tn-d[open]{transform:translateY(100%)}}
+.tn-d header{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:12px 12px 8px 16px;background:var(--card)}.tn-d h2{margin:0}.tn-li{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}.tn-li .tn-t{border-radius:0;outline-offset:-3px;box-shadow:inset 0 -1px var(--bd)}.tn-li .tn-t:last-child{box-shadow:none}.tn-li .tn-t>svg{color:var(--ok)}.tn-li .tn-t[aria-pressed=false]>svg{visibility:hidden}
+@media (prefers-reduced-motion:reduce){.tn-d{transition:none}}@media (max-width:374px){.tn-c{gap:2px}.tn-c span{min-width:23px}}
+.tn-b{margin-top:10px;overflow:hidden;border-radius:16px;background:var(--card)}.tn-g{position:relative;height:150px;background:linear-gradient(var(--bd) 1px,transparent 1px) 0 -1px/100% 25px,linear-gradient(90deg,var(--bd) 1px,transparent 1px) calc(50% + 12px) 0/25px 100%}.tn-g>svg{position:absolute;inset:0;width:100%;height:100%}.tn-g>b{position:absolute;top:8px;padding:0 4px;color:var(--mu);background:var(--card);font:600 20px/1.2 var(--f)}
+.tn-g line{stroke:var(--mu);stroke-width:1.5}.tn-g polyline{fill:none;stroke:var(--bad);stroke-width:2.5;stroke-linejoin:round}.tn-g.idle polyline{stroke:var(--mu)}.tn-g.in polyline,.tn-g.in line{stroke:var(--ok)}
+.tn-p{position:absolute;left:0;top:30px}.tn-p>b{display:grid;place-items:center;width:56px;height:56px;margin-left:-28px;border:3px solid var(--bad);border-radius:50%;background:var(--card);font:700 17px/1 var(--f);font-variant-numeric:tabular-nums}.idle .tn-p>b{border-color:var(--mu);color:var(--mu)}.in .tn-p>b{border-color:var(--ok);background:var(--ok);color:var(--onk)}.tn-p>span{position:absolute;left:36px;top:12px;padding:6px 12px;border-radius:16px;background:var(--tx);color:var(--bg);font:600 15px/20px var(--f);white-space:nowrap}.tn-p.l>span{left:auto;right:64px}
+.tn-o{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 16px;background:var(--card);text-align:center}.tn-o[hidden]{display:none}.tn-o p{margin:0}.tn-o button{min-height:50px;padding:0 28px;border:0;border-radius:25px;background:var(--ac);color:var(--on);font:600 17px var(--f);cursor:pointer}
+.tn-n{display:flex;justify-content:center;gap:14px}.tn-n>div{display:flex;flex-direction:column;gap:8px;padding-top:40px}.tn-n>svg{display:block;width:192px;height:300px}.tn-n button{display:flex;align-items:center;justify-content:center;gap:1px;width:52px;height:52px;padding:0;border:3px solid transparent;border-radius:50%;background:var(--seg);color:var(--tx);font:700 19px/1 var(--f);cursor:pointer}.tn-n button:active{transform:scale(.94)}.tn-n small{align-self:flex-end;margin-bottom:11px;font-size:11px}.tn-n button.cur{border-color:var(--tx)}.tn-n button.tnd{background:var(--ok);color:var(--onk)}
+.tn-s{stroke:#d9d4cb;stroke-width:1.2;fill:none}.tn-s.cur{stroke:#fff;stroke-width:3}
+@media (prefers-reduced-motion:reduce){.tn-a i::after{transition:none}}
 .an{max-width:170px;margin:6px auto;text-align:center}
 .an svg{width:100%;height:auto;display:block}
 .hh{transform-origin:50px 100px}
@@ -845,42 +852,69 @@ function applyAcc(){var a=ACC[acc],d=isDark(),r=document.documentElement;r.setAt
 function swHTML(){var ms=[[`system`,`Auto`],[`light`,`Light`],[`dark`,`Dark`]];return `<div class='md' role='group' aria-label='Appearance'>`+ms.map(function(m){return `<button data-m='${m[0]}' aria-pressed='${mode===m[0]}'>${m[1]}</button>`}).join(``)+`</div><div class='sw'>`+ACC.map(function(a,i){return `<button data-a='${i}' aria-label='${a.n} accent color' aria-pressed='${i===acc}' style='background:${isDark()?a.d:a.l}'></button>`}).join(``)+`</div>`}
 try{mq.addEventListener(`change`,function(){applyAcc();render()})}catch(e){}
 applyAcc();
-var TS=[{n:`E`,o:2,f:82.41,s:`6th`},{n:`A`,o:2,f:110,s:`5th`},{n:`D`,o:3,f:146.83,s:`4th`},{n:`G`,o:3,f:196,s:`3rd`},{n:`B`,o:3,f:246.94,s:`2nd`},{n:`e`,o:4,f:329.63,s:`1st`}];
-var tuner={on:false,tgt:-1,ctx:null,an:null,st:null,src:null,iv:null,buf:null,hist:[],last:0};
-function yin(x,sr){var W=Math.floor(x.length/2),tMax=Math.min(W-1,Math.floor(sr/60)),tMin=Math.floor(sr/420),d=new Float32Array(tMax+2),cm=new Float32Array(tMax+2),t,j,s,df,run=0,tau=-1,mi,a,b,c,den,sh;
+var TUN=[[`Standard`,`E2 A2 D3 G3 B3 E4`],[`Half step down`,`E♭2 A♭2 D♭3 G♭3 B♭3 E♭4`],[`Whole step down`,`D2 G2 C3 F3 A3 D4`],[`Drop D`,`D2 A2 D3 G3 B3 E4`],[`Drop C♯`,`C♯2 G♯2 C♯3 F♯3 A♯3 D♯4`],[`Drop C`,`C2 G2 C3 F3 A3 D4`],[`Double drop D`,`D2 A2 D3 G3 B3 D4`],[`DADGAD`,`D2 A2 D3 G3 A3 D4`],[`Open C`,`C2 G2 C3 G3 C4 E4`],[`Open D`,`D2 A2 D3 F♯3 A3 D4`],[`Open E`,`E2 B2 E3 G♯3 B3 E4`],[`Open G`,`D2 G2 D3 G3 B3 D4`],[`Open A`,`E2 A2 E3 A3 C♯4 E4`]],TS,tunI=0;
+// a tuning's notes, thickest string first, to {n: name, o: octave, f: Hz}
+function tnSet(i){tunI=TUN[i]?i:0;TS=TUN[tunI][1].split(` `).map(function(x){var o=+x.slice(-1),n=x.slice(0,-1),m=(o+1)*12+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[n[0]]+(n[1]===`♭`?-1:n[1]===`♯`?1:0);return {n:n,o:o,f:440*Math.pow(2,(m-69)/12)}})}
+tnSet(TUN.findIndex(function(t){return t[0]===sg(`gp_tun`)}));
+var tuner={on:false,wait:false,tgt:-1,k:-1,ok:[],run:0,mute:0,x:50,to:50,pts:[],ft:0,ctx:null,an:null,st:null,src:null,iv:null,buf:null,hist:[],last:0};
+function yin(x,sr,lo){var W=Math.floor(x.length/2),tMax=Math.min(W-1,Math.floor(sr/lo)),tMin=Math.floor(sr/420),d=new Float32Array(tMax+2),cm=new Float32Array(tMax+2),t,j,s,df,run=0,tau=-1,mi,a,b,c,den,sh;
 for(t=1;t<=tMax;t++){s=0;for(j=0;j<W;j++){df=x[j]-x[j+t];s+=df*df}d[t]=s}
 cm[0]=1;for(t=1;t<=tMax;t++){run+=d[t];cm[t]=run>0?d[t]*t/run:1}
 for(t=tMin;t<tMax;t++){if(cm[t]<.15){while(t+1<tMax&&cm[t+1]<cm[t])t++;tau=t;break}}
 if(tau<0){mi=tMin;for(t=tMin;t<=tMax;t++)if(cm[t]<cm[mi])mi=t;if(cm[mi]<.3)tau=mi;else return -1}
 if(tau<=1||tau>=tMax)return sr/tau;
 a=cm[tau-1];b=cm[tau];c=cm[tau+1];den=a+c-2*b;sh=den?(a-c)/(2*den):0;return sr/(tau+sh)}
-function tnShow(f){var e=$(`#tn-note`),k,i,c,best=1e9,s,ok,pos;if(!e)return;
-if(f===null){e.textContent=`–`;$(`#tn-msg`).textContent=tuner.on?`Pluck a string`:`Press Start`;$(`#tn-hz`).textContent=``;$(`#tn-nd`).style.left=`50%`;$(`#tn-nd`).style.background=`var(--mu)`;return}
-k=tuner.tgt;if(k<0){for(i=0;i<6;i++){c=1200*Math.log(f/TS[i].f)/Math.LN2;if(Math.abs(c)<Math.abs(best)){best=c;k=i}}}else best=1200*Math.log(f/TS[k].f)/Math.LN2;
-s=TS[k];ok=Math.abs(best)<=5;pos=Math.max(-50,Math.min(50,best));
-e.textContent=s.n.toUpperCase()+s.o;
-$(`#tn-msg`).textContent=ok?`In tune (${s.s} string)`:Math.abs(best)>200?`Far off. Check you are plucking the ${s.s} string.`:best<0?`Too flat. Tighten the string to tune up.`:`Too sharp. Loosen the string to tune down.`;
-$(`#tn-hz`).textContent=f.toFixed(1)+` Hz, `+(best>0?`+`:``)+Math.round(best)+` cents`;
-$(`#tn-nd`).style.left=(50+pos)+`%`;$(`#tn-nd`).style.background=ok?`var(--ac)`:`var(--tx)`}
-function tunerTick(){var T=tuner,r=0,i,f,h,m;if(!T.on||!T.an)return;T.an.getFloatTimeDomainData(T.buf);for(i=0;i<T.buf.length;i++)r+=T.buf[i]*T.buf[i];r=Math.sqrt(r/T.buf.length);
-f=r>.0015?yin(T.buf,T.ctx.sampleRate):-1;T.rms=r;
-if(f>70&&f<500){T.hist.push(f);if(T.hist.length>5)T.hist.shift();T.last=Date.now()}
-else if(Date.now()-T.last>700){T.hist=[];tnShow(null);var mg=$(`#tn-msg`);if(mg&&T.on)mg.textContent=r<.0015?`I can’t hear much. Hold the phone close to the guitar and pluck firmly.`:`Hearing sound but no clear pitch. Mute the other strings and let one ring.`;return}
-if(!T.hist.length)return;h=T.hist.slice().sort(function(a,b){return a-b});m=h[Math.floor(h.length/2)];tnShow(m)}
-function tnUi(){var b=$(`#tn-btn`);if(b)b.textContent=tuner.on?`Stop tuner`:`Start tuner`;if(!tuner.on)tnShow(null)}
-function tnErr(e){var m=$(`#tn-msg`);if(!m)return;m.textContent=e&&e.name===`NotAllowedError`?`Microphone permission was denied. Allow it in your browser or iPhone settings and try again.`:`The microphone isn’t available here. If you are using the version inside Claude, open the GitHub Pages version instead.`}
-async function tunerStart(){var T=tuner,st,AC;if(T.on)return;try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error(`nomic`);
-st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-AC=window.AudioContext||window.webkitAudioContext;T.ctx=T.ctx||new AC();if(T.ctx.resume)await T.ctx.resume();
-T.src=T.ctx.createMediaStreamSource(st);T.an=T.ctx.createAnalyser();T.an.fftSize=4096;T.src.connect(T.an);T.buf=new Float32Array(T.an.fftSize);T.st=st;T.on=true;T.hist=[];T.last=0;T.iv=setInterval(tunerTick,80);tnUi()}catch(e){tnErr(e)}}
+function tnChk(w){return `<svg width='${w}' height='${w}' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 13l5 5L19 7'/></svg>`}
+function tnBub(cls,num,msg){var g=$(`#tn-g`),n=$(`#tn-num`),m=$(`#tn-msg`);if(!g)return;g.className=`tn-g `+cls;if(n.dataset.v!==num){n.dataset.v=num;n.innerHTML=num===`ok`?tnChk(28):num}if(m.textContent!==msg)m.textContent=msg}
+// f = pitch in Hz, or null when nothing is ringing; fresh = a new reading, not a held one
+function tnShow(f,fresh){var T=tuner,k=T.tgt,c,best=1e9,hit;if(!$(`#tn-g`))return;
+if(f===null){T.k=-1;T.run=0;T.to=50;tnBub(`idle`,``,T.noise?`Let one string ring`:`Pluck a string`);$(`#tn-p`).classList.remove(`l`);tnKeys();return}
+if(k<0)TS.forEach(function(s,i){c=1200*Math.log2(f/s.f);if(Math.abs(c)<Math.abs(best)){best=c;k=i}});else best=1200*Math.log2(f/TS[k].f);
+hit=Math.abs(best)<=5;if(k!==T.k){T.k=k;T.run=0}
+if(fresh){T.run=hit?Math.max(1,T.run+1):Math.abs(best)>10&&Math.abs(best)<=300?Math.min(-1,T.run-1):0;if(T.run>=5&&!T.ok[k]){T.ok[k]=true;tnTone(1318.5,.5)}if(T.run<=-5)T.ok[k]=false}
+T.to=50+Math.max(-50,Math.min(50,best))*.8;
+tnBub(hit?`in`:``,hit?`ok`:(best>0?`+`:`−`)+Math.min(999,Math.round(Math.abs(best))),hit?(TS.every(function(s,i){return T.ok[i]})?`All in tune`:`In tune`):Math.abs(best)>300?`Wrong string?`:best<0?`Tune up`:`Tune down`);
+$(`#tn-p`).classList.toggle(`l`,best>5);tnKeys()}
+// string buttons, headstock strings and the Auto switch follow the tuner's state
+function tnKeys(){var T=tuner,cur=T.tgt<0?T.k:T.tgt;document.querySelectorAll(`#tn-n button`).forEach(function(b){var i=+b.getAttribute(`data-ts`),s=TS[i],ok=!!T.ok[i],v=s.n+s.o+ok;b.className=(i===cur?`cur `:``)+(ok?`tnd`:``);b.setAttribute(`aria-pressed`,T.tgt===i);
+if(b.dataset.v!==v){b.dataset.v=v;b.innerHTML=s.n+(ok?tnChk(13):`<small>${s.o}</small>`);b.setAttribute(`aria-label`,`String ${6-i}, ${s.n}${s.o}${ok?`, in tune`:``}`)}});
+document.querySelectorAll(`.tn-s`).forEach(function(l){l.classList.toggle(`cur`,+l.getAttribute(`data-i`)===cur)});var a=$(`#tn-auto`);if(a)a.setAttribute(`aria-checked`,T.tgt<0)}
+function tunerTick(){var T=tuner,r=0,i,f,h;if(!T.on||!T.an||Date.now()<T.mute)return;T.an.getFloatTimeDomainData(T.buf);for(i=0;i<T.buf.length;i++)r+=T.buf[i]*T.buf[i];r=Math.sqrt(r/T.buf.length);
+var lo=TS[0].f*.84;f=r>.0015?yin(T.buf,T.ctx.sampleRate,lo):-1;f=f>lo&&f<500?f:-1;
+if(f>0){T.hist.push(f);if(T.hist.length>5)T.hist.shift();T.last=Date.now()}
+else if(Date.now()-T.last>1200){T.hist=[];T.noise=r>.01;tnShow(null);return}
+if(!T.hist.length)return;h=T.hist.slice().sort(function(a,b){return a-b});tnShow(h[Math.floor(h.length/2)],f>0)}
+// moves the bubble and draws its trail, newest at the bubble, 1.5 s long
+function tnFrame(t){var T=tuner,p=$(`#tn-p`),w;if(!T.on||!p)return;w=p.parentNode.clientWidth;T.x+=(T.to-T.x)*(1-Math.exp(-Math.min(50,t-T.ft)/90));T.ft=t;
+p.style.transform=`translateX(${T.x*w/100}px)`;T.pts.unshift([T.x,t]);while(t-T.pts[T.pts.length-1][1]>1500)T.pts.pop();
+$(`#tn-l`).setAttribute(`points`,reduceMo()?``:T.pts.map(function(q){return q[0].toFixed(2)+`,`+(58+42*(t-q[1])/1500).toFixed(2)}).join(` `));requestAnimationFrame(tnFrame)}
+function reduceMo(){return matchMedia(`(prefers-reduced-motion:reduce)`).matches}
+function tnUi(){var o=$(`#tn-o`);if(o)o.hidden=tuner.on;tnShow(null)}
+function tnErr(e){var m=$(`#tn-err`);if(m)m.textContent=e&&e.name===`NotAllowedError`?`Microphone is blocked. Allow it in your browser or iPhone settings.`:`The microphone isn’t available here.`}
+async function tunerStart(){var T=tuner,AC;if(T.on||T.wait)return;T.wait=true;try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw new Error(`nomic`);
+AC=window.AudioContext||window.webkitAudioContext;T.ctx=T.ctx||new AC();T.ctx.resume();
+T.st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+if(!$(`#tn-g`)||document.hidden){tunerStop();return} // left the tuner while the permission prompt was up
+T.ctx.resume();T.src=T.ctx.createMediaStreamSource(T.st);T.an=T.ctx.createAnalyser();T.an.fftSize=4096;T.src.connect(T.an);T.buf=new Float32Array(T.an.fftSize);T.on=true;T.hist=[];T.last=0;T.ok=[];T.x=50;T.pts=[];T.iv=setInterval(tunerTick,60);tnUi();requestAnimationFrame(tnFrame)}catch(e){tunerStop();tnErr(e)}finally{T.wait=false}}
 function tunerStop(){var T=tuner;if(T.iv){clearInterval(T.iv);T.iv=null}if(T.st){T.st.getTracks().forEach(function(t){t.stop()});T.st=null}try{if(T.src)T.src.disconnect()}catch(e){}T.src=null;T.an=null;T.on=false;tnUi()}
-function tnTone(i){var T=tuner,AC,o,g,t;try{AC=window.AudioContext||window.webkitAudioContext;T.ctx=T.ctx||new AC();if(T.ctx.resume)T.ctx.resume();o=T.ctx.createOscillator();g=T.ctx.createGain();t=T.ctx.currentTime;o.type=`triangle`;o.frequency.value=TS[i].f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+2.5);o.connect(g);g.connect(T.ctx.destination);o.start(t);o.stop(t+2.6)}catch(e){}}
-function tuner_(){
-var h=`<h1>Tuner</h1><p class='mu'>Pluck one open string at a time. Standard tuning is E A D G B e.</p>`;
-h+=`<div class='card' style='text-align:center'><div class='tn-note' id='tn-note'>–</div><div id='tn-msg' class='mu'>Press Start</div><div class='tn-gauge'><div class='tn-zone'></div><div class='tn-mid'></div><div class='tn-needle' id='tn-nd'></div></div><div class='tn-lab'><span>♭ flat</span><span>sharp ♯</span></div><div class='mu' id='tn-hz'>&nbsp;</div><p><button class='btn go' id='tn-btn' data-tn='1'>${tuner.on?`Stop tuner`:`Start tuner`}</button></p></div>`;
-h+=`<h2>Pick a string</h2><div class='seg' id='tn-seg'><button data-ts='-1' aria-pressed='${tuner.tgt<0}'>Auto</button>`+TS.map(function(x,i){return `<button data-ts='${i}' aria-pressed='${tuner.tgt===i}'>${x.n.toUpperCase()}${x.o}</button>`}).join(``)+`</div>`;
-h+=`<h2>Tips</h2><div class='card'><p>Tune from the thickest string (low E) to the thinnest. Pluck one string at a time and let it ring.</p><p>Always finish by tightening up to the note. If you went too sharp, loosen below it first and come back up.</p><p>Use a quiet room, and keep the phone near the sound hole. If the note jumps around, pluck more gently.</p><p>New strings drift flat for a while, so check again after a few minutes. If you hear nothing from the tone buttons, check that your iPhone’s silent switch is off.</p></div>`;
-return h}
+// starts by itself once the microphone has been allowed, so nobody gets a surprise prompt
+function tnAuto(){if($(`#tn-g`)&&!tuner.on&&navigator.permissions)navigator.permissions.query({name:`microphone`}).then(function(p){if(p.state===`granted`)tunerStart()}).catch(function(){})}
+function tnTone(f,len){var T=tuner,AC,o,g,t;try{AC=window.AudioContext||window.webkitAudioContext;T.ctx=T.ctx||new AC();T.ctx.resume();o=T.ctx.createOscillator();g=T.ctx.createGain();t=T.ctx.currentTime;o.type=`triangle`;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(T.ctx.destination);o.start(t);o.stop(t+len);
+T.mute=Date.now()+len*1000+150;T.last=T.mute}catch(e){}} // the mic must not tune to our own tone
+function tnHead(){var X=[46,47,48,112,113,114],Y=[155,105,55,55,105,155],s=`<svg viewBox='0 0 160 250' aria-hidden='true'>`;
+Y.forEach(function(y,p){var l=p<3;s+=`<path d='M${l?18:142} ${y}H${l?40:120}' stroke='#8e8e93' stroke-width='5'/><rect x='${l?4:140}' y='${y-11}' width='16' height='22' rx='7' fill='#aeaeb2'/>`});
+s+=`<path d='M53 250V206C53 188 35 180 33 160L27 42C26 28 41 30 53 20C67 9 93 9 107 20C119 30 134 28 133 42L127 160C125 180 107 188 107 206V250Z' fill='#7b4a2d' stroke='#5a331d' stroke-width='2'/><path d='M55 208H105V250H55Z' fill='#33221a'/><path d='M55 238H105' stroke='#b8b2a7' stroke-width='2'/><path d='M53 206H107' stroke='#f4efe4' stroke-width='6'/>`;
+Y.forEach(function(y,p){var n=60+p*8;s+=`<path class='tn-s' data-i='${lefty?5-p:p}' d='M${n} 250V206L${X[p]} ${y}'/><circle cx='${X[p]}' cy='${y}' r='5' fill='#d1d1d6' stroke='#5a331d'/>`});return s+`</svg>`}
+function tnRow(i){return TUN[i][0]+`<span class='tn-c' aria-hidden='true'>`+TUN[i][1].split(` `).map(function(n){return `<span>${n.slice(0,-1)}</span>`}).join(``)+`</span>`}
+function tnList(){return TUN.map(function(t,i){return `<button class='tn-t' data-tu='${i}' aria-pressed='${i===tunI}'>${tnRow(i)}${tnChk(18)}</button>`}).join(``)}
+function tnPick(i){var T=tuner;$(`#tn-d`).close();if(i===tunI)return;tnSet(i);ss(`gp_tun`,TUN[i][0]);T.ok=[];T.hist=[];T.last=0;$(`#tn-tu`).firstElementChild.innerHTML=tnRow(i);tnShow(null)}
+function tuner_(){var B=function(p){return `<button data-ts='${lefty?5-p:p}'></button>`};
+return `<div class='tn'><div class='tn-h'><h1>Tuner</h1><button class='tn-a' id='tn-auto' role='switch' aria-checked='${tuner.tgt<0}' data-ts='-1'>Auto<i></i></button></div>
+<button class='tn-t' id='tn-tu' aria-haspopup='dialog'><span>${tnRow(tunI)}</span><svg width='10' height='16' viewBox='0 0 10 16' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 2l6 6-6 6'/></svg></button>
+<div class='tn-b'><div class='tn-g idle' id='tn-g'><svg viewBox='0 0 100 100' preserveAspectRatio='none' aria-hidden='true'><line x1='50' y1='0' x2='50' y2='100' vector-effect='non-scaling-stroke'/><polyline id='tn-l' vector-effect='non-scaling-stroke'/></svg><b style='left:8px' aria-label='Flat'>♭</b><b style='right:8px' aria-label='Sharp'>♯</b><div class='tn-p' id='tn-p' style='transform:translateX(50%)'><b id='tn-num'></b><span id='tn-msg' role='status'></span></div><div class='tn-o' id='tn-o'><button data-tn='1'>Start tuner</button><p class='mu' id='tn-err' role='status'></p></div></div>
+<div class='tn-n' id='tn-n'><div>${B(2)+B(1)+B(0)}</div>${tnHead()}<div>${B(3)+B(4)+B(5)}</div></div></div>
+<h2>Tips</h2><div class='card'><p>Tune from the thickest string to the thinnest. Pluck one string at a time and let it ring.</p><p>Always finish by tightening up to the note. If you went too sharp, loosen below it first and come back up.</p><p>New strings drift flat for a while, so check again after a few minutes.</p></div>
+<dialog class='tn-d' id='tn-d' aria-labelledby='tn-dh'><div><header><h2 id='tn-dh'>Tuning</h2><button class='circ' id='tn-x' aria-label='Close'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' aria-hidden='true'><path d='M5 5l14 14M19 5L5 19'/></svg></button></header><div class='tn-li'></div></div></dialog></div>`}
 var PN=[`C`,`C#`,`D`,`Eb`,`E`,`F`,`F#`,`G`,`G#`,`A`,`Bb`,`B`],PF={Db:1,Eb:3,Gb:6,Ab:8,Bb:10,Cb:11,Fb:4,"E#":5,"B#":0};
 var CRE=/^([A-G][#b]?)((?:maj|min|dim|aug|sus|add|m|M|\+|°|ø|\d|[b#](?=\d)|\(|\))*)(?:\/([A-G][#b]?))?$/;
 // Shapes a beginner can play without a barre; F and Bm stay out on purpose.
@@ -1379,6 +1413,7 @@ if(tab!==lastTab||navDir)enterScreen(app,navDir||(PARENT[tab]===lastTab?1:PARENT
 document.querySelectorAll(`details[data-an][open],div[data-an]`).forEach(anOpen);
 if($(`#ps-in`))paInit();
 if($(`#br`)){var r=$(`#br`);r.oninput=function(){hapStep(r);setBpm(r.value)};$(`#mb`).onclick=toggleMet;if(tmr){$(`#mb`).textContent=`Stop`;$(`#mb`).setAttribute(`aria-pressed`,`true`)}}
+if($(`#tn-g`)){tnUi();tnAuto()}
 drawT()}
 function go(t){if(t===`songs`&&popped){closeSong();return}metStop();openS=null;SE=null;SE_W={};if(t===`group`){G.edit=false;gLoad()}if(t===`setup`)su=null;if(t!==`done`&&tab===`done`)sess=null;tab=t;render();window.scrollTo(0,0)}
 document.addEventListener(`click`,function(e){var x,g=function(s){return x=e.target.closest(s)};
@@ -1397,8 +1432,11 @@ if(g(`[data-t]`)){go(x.getAttribute(`data-t`));return}
 if(g(`[data-h]`)){lefty=x.getAttribute(`data-h`)===`l`;ss(`gp_left`,lefty?`1`:`0`);render();return}
 if(g(`#bk-ex`)){var tx=bkData(),m=$(`#bk-msg`),fb2=function(){$(`#bk-in`).value=tx;$(`#bk-in`).select();m.textContent=`Copy the text in the box below.`};try{navigator.clipboard.writeText(tx).then(function(){m.textContent=`Copied. Paste it somewhere safe, like a note.`},fb2)}catch(er){fb2()}return}
 if(g(`#bk-im`)){var rr=bkImport($(`#bk-in`).value.trim()),m2=$(`#bk-msg`);if(m2)m2.textContent=rr;return}
-if(g(`[data-tn]`)){if(tuner.on)tunerStop();else tunerStart();return}
-if(g(`[data-ts]`)){var ti=parseInt(x.getAttribute(`data-ts`),10),b0=x;tuner.tgt=ti;document.querySelectorAll(`#tn-seg button`).forEach(function(b){b.setAttribute(`aria-pressed`,String(b===b0))});if(ti>=0&&!tuner.on)tnTone(ti);return}
+if(g(`#tn-tu`)){$(`.tn-li`).innerHTML=tnList();$(`#tn-d`).showModal();$(`.tn-li [aria-pressed=true]`).focus();return}
+if(e.target.id===`tn-d`||g(`#tn-x`)){$(`#tn-d`).close();return}
+if(g(`[data-tu]`)){tnPick(+x.getAttribute(`data-tu`));return}
+if(g(`[data-tn]`)){tunerStart();return}
+if(g(`[data-ts]`)){var ti=+x.getAttribute(`data-ts`);tuner.tgt=ti<0&&tuner.tgt<0?Math.max(tuner.k,0):ti;tuner.hist=[];if(ti>=0)tnTone(TS[ti].f,1.6);tnKeys();return}
 if(g(`[data-ap]`)){var aid=x.getAttribute(`data-ap`),ast=ANIM[aid];if(ast&&ast.t){anStop(aid);ast.paused=true}else{if(ast)ast.paused=false;anStart(aid)}return}
 if(g(`[data-min]`)){mins=+x.getAttribute(`data-min`);ss(`gp_min`,mins);render();return}
 if(g(`#go`)){startSess();return}
@@ -1449,13 +1487,13 @@ document.addEventListener(`change`,function(e){if(e.target.id===`gsel`){prof.goa
 document.addEventListener(`input`,function(e){var t=e.target;if(!t.matches||!t.matches(`[data-ly]`))return;var i=+t.getAttribute(`data-ly`),n=SONGS[i].n,v=t.value.slice(0,20000);if(v.trim())LY[n]=v;else delete LY[n];ss(`gp_ly`,JSON.stringify(LY));var o=$(`#ly`+i);if(o)o.innerHTML=v.trim()?psheet(v):``});
 document.addEventListener(`toggle`,function(e){var d=e.target,id;if(!d||d.tagName!==`DETAILS`)return;if(!d.open)d.querySelectorAll(`iframe`).forEach(function(f){f.src=f.src});id=d.getAttribute(`data-an`);if(!id)return;if(d.open)anOpen(d);else anStop(id)},true);
 var lastDay=today();
-document.addEventListener(`visibilitychange`,function(){if(document.hidden){if(tuner.on)tunerStop();if(tab!==`sess`)metStop();spStop();Object.keys(ANIM).forEach(anStop)}else{if(sess&&sess.run)tick();if(today()!==lastDay){lastDay=today();if(tab===`home`)render()}}});
+document.addEventListener(`visibilitychange`,function(){if(document.hidden){if(tuner.on)tunerStop();if(tab!==`sess`)metStop();spStop();Object.keys(ANIM).forEach(anStop)}else{tnAuto();if(sess&&sess.run)tick();if(today()!==lastDay){lastDay=today();if(tab===`home`)render()}}});
 render();
 var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261226-2',liveBuild=``;
+var BUILD='20261226-3',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};

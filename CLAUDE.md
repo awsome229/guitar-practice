@@ -65,6 +65,9 @@ Songs is the tab people use most: it has the raised button in the tab bar, and t
 ## Chord builder
 On the Learn tab (`build_()`): tap frets to place fingers, tap above the nut for open or not played. `cbRead()` names the shape from `QB`, which is `QL` plus rarer chords; a new type also needs its full name in `QN`. Tab labels use only `QL`, so they don't change.
 
+## Tuner
+On the Tools tab (`tuner_()`), modelled on GuitarTuna: a bubble on a trail, a headstock with a button per string, and Auto. Tapping a string plays its note and tunes only that one. In tune = within 5 cents, held for 5 readings. It starts listening by itself only where the microphone is already allowed. A new tuning is one line in `TUN`, thickest string first (`♭`/`♯`, octave last); `check` tests that every string of it is heard right. The choice is saved by name in `gp_tun`, so don't rename tunings.
+
 ## Group features
 Accounts, feed and riffs use the owner's Supabase project; the tables and access rules are in `supabase-setup.sql`. The key in `index.html` is the public one. The app must keep working without any Claude subscription.
 
