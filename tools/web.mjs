@@ -176,11 +176,13 @@ const commands = {
         TS.forEach((s, k) => { const f = s.f * 2 ** (-20 / 1200), x = Float32Array.from({ length: 4096 }, (_, n) => [1, .8, .5, .3].reduce((a, v, h) => a + v * Math.sin(2 * Math.PI * f * (h + 1) * n / 48000), 0) / 5);
           const c = 1200 * Math.log2(yin(x, 48000, TS[0].f * .84) / s.f); if (Math.abs(c + 20) > 3) bad.push(`tuner hears ${s.n}${s.o} in ${t[0]} ${c.toFixed(1)} cents off instead of -20`); });
       });
-      tnSet(0); tool = 'tuner'; go('tools'); const msg = () => document.querySelector('#tn-msg').textContent, on = () => document.querySelector('#tn-n .cur')?.getAttribute('aria-label');
+      tnSet(0); tool = 'tuner'; go('tools'); const msg = () => document.querySelector('#tn-msg').textContent, on = () => document.querySelector('#tn-n button.cur')?.getAttribute('aria-label');
       tnShow(107.5, true); if (msg() !== 'Tune up' || on() !== 'String 5, A2') bad.push('Tuner does not say to tune a flat A up');
       tnShow(112, true); if (msg() !== 'Tune down') bad.push('Tuner does not say to tune a sharp A down');
       document.querySelector('#tn-tu').click(); document.querySelector('[data-tu="3"]').click(); tnShow(73.42, true);
       if (msg() !== 'In tune' || on() !== 'String 6, D2' || sg('gp_tun') !== 'Drop D') bad.push('Changing to Drop D does not retune the low string');
+      ['1', '0'].forEach(h => [true, false].forEach(l => { lefty = l; go('tools'); document.querySelector(`[data-hd="${h}"]`).click(); tnShow(82.41, true);
+        if (new Set([...document.querySelectorAll('#tn-n button')].map(b => b.dataset.ts)).size !== 6 || document.querySelectorAll('.tn-s').length !== 6 || on() !== 'String 6, D2') bad.push(`Headstock ${h} (left-handed: ${l}) is missing a string`); }));
       go('build'); ['clear', '0|0', '1|3', '2|2', '4|1'].forEach(k => document.querySelector(`[data-cb="${k}"]`).click()); if (document.querySelector('.cbr b').textContent !== 'C') bad.push('Chord builder does not recognise a C');
       if (['G D/F# Em7 Cadd9 F Cm'.split(' ').map(c => nNum(c, 'G')).join(' '), nChord('♭7', 'C'), nChord('4', 'D'), nMajor('Em')].join() !== '1 5 6m 4 ♭7 4m,Bb,G,G') bad.push('Nashville numbers come out wrong');
       if ((pgHTML(chSlots('G|G|C D', 4, 2), 2, 8).match(/ chg/g) || []).length !== 3) bad.push('Progression map marks the wrong chord changes');

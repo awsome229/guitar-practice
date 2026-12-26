@@ -62,7 +62,7 @@ main{transition:opacity .35s}body.pop{overflow:hidden}body.pop main{opacity:.4}
 .tn-p{position:absolute;left:0;top:30px}.tn-p>b{display:grid;place-items:center;width:56px;height:56px;margin-left:-28px;border:3px solid var(--bad);border-radius:50%;background:var(--card);font:700 17px/1 var(--f);font-variant-numeric:tabular-nums}.idle .tn-p>b{border-color:var(--mu);color:var(--mu)}.in .tn-p>b{border-color:var(--ok);background:var(--ok);color:var(--onk)}.tn-p>span{position:absolute;left:36px;top:12px;padding:6px 12px;border-radius:16px;background:var(--tx);color:var(--bg);font:600 15px/20px var(--f);white-space:nowrap}.tn-p.l>span{left:auto;right:64px}
 .tn-o{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:0 16px;background:var(--card);text-align:center}.tn-o[hidden]{display:none}.tn-o p{margin:0}.tn-o button{min-height:50px;padding:0 28px;border:0;border-radius:25px;background:var(--ac);color:var(--on);font:600 17px var(--f);cursor:pointer}
 .tn-n{display:flex;justify-content:center;gap:14px}.tn-n>div{display:flex;flex-direction:column;gap:8px;padding-top:40px}.tn-n>svg{display:block;width:192px;height:300px}.tn-n button{display:flex;align-items:center;justify-content:center;gap:1px;width:52px;height:52px;padding:0;border:3px solid transparent;border-radius:50%;background:var(--seg);color:var(--tx);font:700 19px/1 var(--f);cursor:pointer}.tn-n button:active{transform:scale(.94)}.tn-n small{align-self:flex-end;margin-bottom:11px;font-size:11px}.tn-n button.cur{border-color:var(--tx)}.tn-n button.tnd{background:var(--ok);color:var(--onk)}
-.tn-s{stroke:#d9d4cb;stroke-width:1.2;fill:none}.tn-s.cur{stroke:#fff;stroke-width:3}
+.tn-s{stroke:#d9d4cb;stroke-width:1.2;fill:none}.tn-s.cur{stroke:#fff;stroke-width:3}.fen .tn-s{stroke:#77706a}.fen .tn-s.cur{stroke:#000}.tn-n>svg.fen{height:360px}.tn-n>.six{gap:4px;padding-top:12px}.tn-n .six button{width:44px;height:44px;font-size:17px}.tn-n .six small{margin-bottom:8px}
 @media (prefers-reduced-motion:reduce){.tn-a i::after{transition:none}}
 .an{max-width:170px;margin:6px auto;text-align:center}
 .an svg{width:100%;height:auto;display:block}
@@ -856,6 +856,7 @@ var TUN=[[`Standard`,`E2 A2 D3 G3 B3 E4`],[`Half step down`,`E♭2 A♭2 D♭3 G
 // a tuning's notes, thickest string first, to {n: name, o: octave, f: Hz}
 function tnSet(i){tunI=TUN[i]?i:0;TS=TUN[tunI][1].split(` `).map(function(x){var o=+x.slice(-1),n=x.slice(0,-1),m=(o+1)*12+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[n[0]]+(n[1]===`♭`?-1:n[1]===`♯`?1:0);return {n:n,o:o,f:440*Math.pow(2,(m-69)/12)}})}
 tnSet(TUN.findIndex(function(t){return t[0]===sg(`gp_tun`)}));
+var tnFen=sg(`gp_head`)===`fender`;
 var tuner={on:false,wait:false,tgt:-1,k:-1,ok:[],run:0,mute:0,x:50,to:50,pts:[],ft:0,ctx:null,an:null,st:null,src:null,iv:null,buf:null,hist:[],last:0};
 function yin(x,sr,lo){var W=Math.floor(x.length/2),tMax=Math.min(W-1,Math.floor(sr/lo)),tMin=Math.floor(sr/420),d=new Float32Array(tMax+2),cm=new Float32Array(tMax+2),t,j,s,df,run=0,tau=-1,mi,a,b,c,den,sh;
 for(t=1;t<=tMax;t++){s=0;for(j=0;j<W;j++){df=x[j]-x[j+t];s+=df*df}d[t]=s}
@@ -905,14 +906,21 @@ function tnHead(){var X=[46,47,48,112,113,114],Y=[155,105,55,55,105,155],s=`<svg
 Y.forEach(function(y,p){var l=p<3;s+=`<path d='M${l?18:142} ${y}H${l?40:120}' stroke='#8e8e93' stroke-width='5'/><rect x='${l?4:140}' y='${y-11}' width='16' height='22' rx='7' fill='#aeaeb2'/>`});
 s+=`<path d='M53 250V206C53 188 35 180 33 160L27 42C26 28 41 30 53 20C67 9 93 9 107 20C119 30 134 28 133 42L127 160C125 180 107 188 107 206V250Z' fill='#7b4a2d' stroke='#5a331d' stroke-width='2'/><path d='M55 208H105V250H55Z' fill='#33221a'/><path d='M55 238H105' stroke='#b8b2a7' stroke-width='2'/><path d='M53 206H107' stroke='#f4efe4' stroke-width='6'/>`;
 Y.forEach(function(y,p){var n=60+p*8;s+=`<path class='tn-s' data-i='${lefty?5-p:p}' d='M${n} 250V206L${X[p]} ${y}'/><circle cx='${X[p]}' cy='${y}' r='5' fill='#d1d1d6' stroke='#5a331d'/>`});return s+`</svg>`}
+// Fender style: six tuners in line, thinnest string at the tip
+function tnFender(){var Y=[228,188,148,108,68,28],s=`<svg class='fen' viewBox='0 0 160 300' aria-hidden='true'${lefty?` style='transform:scaleX(-1)'`:``}>`;
+Y.forEach(function(y,i){s+=`<path d='M18 ${y}H44' stroke='#8e8e93' stroke-width='5'/><rect x='4' y='${y-11}' width='16' height='22' rx='7' fill='#aeaeb2'/>`});
+s+=`<path d='M53 300V262C53 250 45 249 38 246C32 243 31 238 31 230L38 32C39 14 54 5 74 5C96 5 112 18 112 37C112 53 99 58 99 71C99 88 122 98 129 122C136 148 122 170 115 192C108 214 107 238 107 262V300Z' fill='#e2bd82' stroke='#b48a4e' stroke-width='2'/><path d='M55 286H105' stroke='#8e8e93' stroke-width='2'/><path d='M53 256H107' stroke='#fffaf0' stroke-width='6'/>`;
+Y.forEach(function(y,i){var n=60+i*8,x=47+i*1.4;s+=`<path class='tn-s' data-i='${i}' d='M${n} 300V256L${x} ${y}'/><circle cx='${x}' cy='${y}' r='5' fill='#d1d1d6' stroke='#8a6a3c'/>`});return s+`</svg>`}
+function tnNeck(){var B=function(p){return `<button data-ts='${p}'></button>`},L=[2,1,0],R=[3,4,5];if(tnFen){L=[5,4,3,2,1,0];L=`<div class='six'>`+L.map(B).join(``)+`</div>`;return lefty?tnFender()+L:L+tnFender()}
+if(lefty)L=[3,4,5],R=[2,1,0];return `<div>${L.map(B).join(``)}</div>${tnHead()}<div>${R.map(B).join(``)}</div>`}
 function tnRow(i){return TUN[i][0]+`<span class='tn-c' aria-hidden='true'>`+TUN[i][1].split(` `).map(function(n){return `<span>${n.slice(0,-1)}</span>`}).join(``)+`</span>`}
 function tnList(){return TUN.map(function(t,i){return `<button class='tn-t' data-tu='${i}' aria-pressed='${i===tunI}'>${tnRow(i)}${tnChk(18)}</button>`}).join(``)}
 function tnPick(i){var T=tuner;$(`#tn-d`).close();if(i===tunI)return;tnSet(i);ss(`gp_tun`,TUN[i][0]);T.ok=[];T.hist=[];T.last=0;$(`#tn-tu`).firstElementChild.innerHTML=tnRow(i);tnShow(null)}
-function tuner_(){var B=function(p){return `<button data-ts='${lefty?5-p:p}'></button>`};
-return `<div class='tn'><div class='tn-h'><h1>Tuner</h1><button class='tn-a' id='tn-auto' role='switch' aria-checked='${tuner.tgt<0}' data-ts='-1'>Auto<i></i></button></div>
+function tuner_(){return `<div class='tn'><div class='tn-h'><h1>Tuner</h1><button class='tn-a' id='tn-auto' role='switch' aria-checked='${tuner.tgt<0}' data-ts='-1'>Auto<i></i></button></div>
 <button class='tn-t' id='tn-tu' aria-haspopup='dialog'><span>${tnRow(tunI)}</span><svg width='10' height='16' viewBox='0 0 10 16' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M2 2l6 6-6 6'/></svg></button>
 <div class='tn-b'><div class='tn-g idle' id='tn-g'><svg viewBox='0 0 100 100' preserveAspectRatio='none' aria-hidden='true'><line x1='50' y1='0' x2='50' y2='100' vector-effect='non-scaling-stroke'/><polyline id='tn-l' vector-effect='non-scaling-stroke'/></svg><b style='left:8px' aria-label='Flat'>♭</b><b style='right:8px' aria-label='Sharp'>♯</b><div class='tn-p' id='tn-p' style='transform:translateX(50%)'><b id='tn-num'></b><span id='tn-msg' role='status'></span></div><div class='tn-o' id='tn-o'><button data-tn='1'>Start tuner</button><p class='mu' id='tn-err' role='status'></p></div></div>
-<div class='tn-n' id='tn-n'><div>${B(2)+B(1)+B(0)}</div>${tnHead()}<div>${B(3)+B(4)+B(5)}</div></div></div>
+<div class='tn-n' id='tn-n'>${tnNeck()}</div></div>
+<div class='pill wide' role='group' aria-label='Headstock'><button data-hd='0' aria-pressed='${!tnFen}'>Classic head</button><button data-hd='1' aria-pressed='${tnFen}'>Fender head</button></div>
 <h2>Tips</h2><div class='card'><p>Tune from the thickest string to the thinnest. Pluck one string at a time and let it ring.</p><p>Always finish by tightening up to the note. If you went too sharp, loosen below it first and come back up.</p><p>New strings drift flat for a while, so check again after a few minutes.</p></div>
 <dialog class='tn-d' id='tn-d' aria-labelledby='tn-dh'><div><header><h2 id='tn-dh'>Tuning</h2><button class='circ' id='tn-x' aria-label='Close'><svg width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' aria-hidden='true'><path d='M5 5l14 14M19 5L5 19'/></svg></button></header><div class='tn-li'></div></div></dialog></div>`}
 var PN=[`C`,`C#`,`D`,`Eb`,`E`,`F`,`F#`,`G`,`G#`,`A`,`Bb`,`B`],PF={Db:1,Eb:3,Gb:6,Ab:8,Bb:10,Cb:11,Fb:4,"E#":5,"B#":0};
@@ -1435,6 +1443,7 @@ if(g(`#bk-im`)){var rr=bkImport($(`#bk-in`).value.trim()),m2=$(`#bk-msg`);if(m2)
 if(g(`#tn-tu`)){$(`.tn-li`).innerHTML=tnList();$(`#tn-d`).showModal();$(`.tn-li [aria-pressed=true]`).focus();return}
 if(e.target.id===`tn-d`||g(`#tn-x`)){$(`#tn-d`).close();return}
 if(g(`[data-tu]`)){tnPick(+x.getAttribute(`data-tu`));return}
+if(g(`[data-hd]`)){tnFen=x.getAttribute(`data-hd`)===`1`;ss(`gp_head`,tnFen?`fender`:`classic`);document.querySelectorAll(`[data-hd]`).forEach(function(b){b.setAttribute(`aria-pressed`,b===x)});x.parentNode.querySelector(`.thumb`).remove();setupSegs($(`.tn`));$(`#tn-n`).innerHTML=tnNeck();tnKeys();return}
 if(g(`[data-tn]`)){tunerStart();return}
 if(g(`[data-ts]`)){var ti=+x.getAttribute(`data-ts`);tuner.tgt=ti<0&&tuner.tgt<0?Math.max(tuner.k,0):ti;tuner.hist=[];if(ti>=0)tnTone(TS[ti].f,1.6);tnKeys();return}
 if(g(`[data-ap]`)){var aid=x.getAttribute(`data-ap`),ast=ANIM[aid];if(ast&&ast.t){anStop(aid);ast.paused=true}else{if(ast)ast.paused=false;anStart(aid)}return}
@@ -1493,7 +1502,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261226-3',liveBuild=``;
+var BUILD='20261226-4',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
