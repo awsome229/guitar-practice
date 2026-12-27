@@ -857,19 +857,19 @@ var TUN=[[`Standard`,`E2 A2 D3 G3 B3 E4`],[`Half step down`,`E♭2 A♭2 D♭3 G
 function tnSet(i){tunI=TUN[i]?i:0;TS=TUN[tunI][1].split(` `).map(function(x){var o=+x.slice(-1),n=x.slice(0,-1),m=(o+1)*12+{C:0,D:2,E:4,F:5,G:7,A:9,B:11}[n[0]]+(n[1]===`♭`?-1:n[1]===`♯`?1:0);return {n:n,o:o,f:440*Math.pow(2,(m-69)/12)}})}
 tnSet(TUN.findIndex(function(t){return t[0]===sg(`gp_tun`)}));
 var tnFen=sg(`gp_head`)===`fender`;
-var tuner={on:false,wait:false,tgt:-1,k:-1,ok:[],run:0,mute:0,x:50,to:50,pts:[],ft:0,ctx:null,an:null,st:null,src:null,iv:null,buf:null,hist:[],last:0};
+var tuner={on:false,wait:false,tgt:-1,k:-1,ok:[],run:0,mute:0,x:50,to:50,pts:[],ft:0,ctx:null,an:null,st:null,src:null,iv:null,buf:null,hist:[],alt:[],floor:1,last:0};
 function yin(x,sr,lo){var W=Math.floor(x.length/2),tMax=Math.min(W-1,Math.floor(sr/lo)),tMin=Math.floor(sr/420),d=new Float32Array(tMax+2),cm=new Float32Array(tMax+2),t,j,s,df,run=0,tau=-1,mi,a,b,c,den,sh;
 for(t=1;t<=tMax;t++){s=0;for(j=0;j<W;j++){df=x[j]-x[j+t];s+=df*df}d[t]=s}
 cm[0]=1;for(t=1;t<=tMax;t++){run+=d[t];cm[t]=run>0?d[t]*t/run:1}
-for(t=tMin;t<tMax;t++){if(cm[t]<.15){while(t+1<tMax&&cm[t+1]<cm[t])t++;tau=t;break}}
-if(tau<0){mi=tMin;for(t=tMin;t<=tMax;t++)if(cm[t]<cm[mi])mi=t;if(cm[mi]<.3)tau=mi;else return -1}
+for(t=tMin;t<tMax;t++){if(cm[t]<.1){while(t+1<tMax&&cm[t+1]<cm[t])t++;tau=t;break}}
+if(tau<0){mi=tMin;for(t=tMin;t<=tMax;t++)if(cm[t]<cm[mi])mi=t;if(cm[mi]<.15)tau=mi;else return -1}
 if(tau<=1||tau>=tMax)return sr/tau;
 a=cm[tau-1];b=cm[tau];c=cm[tau+1];den=a+c-2*b;sh=den?(a-c)/(2*den):0;return sr/(tau+sh)}
 function tnChk(w){return `<svg width='${w}' height='${w}' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round' aria-hidden='true'><path d='M5 13l5 5L19 7'/></svg>`}
 function tnBub(cls,num,msg){var g=$(`#tn-g`),n=$(`#tn-num`),m=$(`#tn-msg`);if(!g)return;g.className=`tn-g `+cls;if(n.dataset.v!==num){n.dataset.v=num;n.innerHTML=num===`ok`?tnChk(28):num}if(m.textContent!==msg)m.textContent=msg}
 // f = pitch in Hz, or null when nothing is ringing; fresh = a new reading, not a held one
 function tnShow(f,fresh){var T=tuner,k=T.tgt,c,best=1e9,hit;if(!$(`#tn-g`))return;
-if(f===null){T.k=-1;T.run=0;T.to=50;tnBub(`idle`,``,T.noise?`Let one string ring`:`Pluck a string`);$(`#tn-p`).classList.remove(`l`);tnKeys();return}
+if(f===null){T.k=-1;T.run=0;T.to=50;tnBub(`idle`,``,`Pluck a string`);$(`#tn-p`).classList.remove(`l`);tnKeys();return}
 if(k<0)TS.forEach(function(s,i){c=1200*Math.log2(f/s.f);if(Math.abs(c)<Math.abs(best)){best=c;k=i}});else best=1200*Math.log2(f/TS[k].f);
 hit=Math.abs(best)<=5;if(k!==T.k){T.k=k;T.run=0}
 if(fresh){T.run=hit?Math.max(1,T.run+1):Math.abs(best)>10&&Math.abs(best)<=300?Math.min(-1,T.run-1):0;if(T.run>=5&&!T.ok[k]){T.ok[k]=true;tnTone(1318.5,.5)}if(T.run<=-5)T.ok[k]=false}
@@ -880,11 +880,22 @@ $(`#tn-p`).classList.toggle(`l`,best>5);tnKeys()}
 function tnKeys(){var T=tuner,cur=T.tgt<0?T.k:T.tgt;document.querySelectorAll(`#tn-n button`).forEach(function(b){var i=+b.getAttribute(`data-ts`),s=TS[i],ok=!!T.ok[i],v=s.n+s.o+ok;b.className=(i===cur?`cur `:``)+(ok?`tnd`:``);b.setAttribute(`aria-pressed`,T.tgt===i);
 if(b.dataset.v!==v){b.dataset.v=v;b.innerHTML=s.n+(ok?tnChk(13):`<small>${s.o}</small>`);b.setAttribute(`aria-label`,`String ${6-i}, ${s.n}${s.o}${ok?`, in tune`:``}`)}});
 document.querySelectorAll(`.tn-s`).forEach(function(l){l.classList.toggle(`cur`,+l.getAttribute(`data-i`)===cur)});var a=$(`#tn-auto`);if(a)a.setAttribute(`aria-checked`,T.tgt<0)}
-function tunerTick(){var T=tuner,r=0,i,f,h;if(!T.on||!T.an||Date.now()<T.mute)return;T.an.getFloatTimeDomainData(T.buf);for(i=0;i<T.buf.length;i++)r+=T.buf[i]*T.buf[i];r=Math.sqrt(r/T.buf.length);
-var lo=TS[0].f*.84;f=r>.0015?yin(T.buf,T.ctx.sampleRate,lo):-1;f=f>lo&&f<500?f:-1;
-if(f>0){T.hist.push(f);if(T.hist.length>5)T.hist.shift();T.last=Date.now()}
-else if(Date.now()-T.last>1200){T.hist=[];T.noise=r>.01;tnShow(null);return}
-if(!T.hist.length)return;h=T.hist.slice().sort(function(a,b){return a-b});tnShow(h[Math.floor(h.length/2)],f>0)}
+// keeps the range of guitar strings, so rumble, clicks and hiss never reach the pitch reading
+function tnFilt(c,src){var h=c.createBiquadFilter(),l=c.createBiquadFilter();h.type=`highpass`;h.frequency.value=60;l.type=`lowpass`;l.frequency.value=1000;src.connect(h);h.connect(l);return l}
+function cents(a,b){return 1200*Math.log2(a/b)}
+function median(a){a=a.slice().sort(function(x,y){return x-y});return a[a.length>>1]}
+// One reading of sound at time now (ms). Returns the string's pitch, or null when no string is ringing; T.fresh tells a new reading from a held one.
+// A sound only counts once it is louder than the room and holds one pitch; until then the last string stays put.
+function tnHear(T,x,sr,now){var r=0,i,f,lo=TS[0].f*.84,on=T.hist.length>0;for(i=0;i<x.length;i++)r+=x[i]*x[i];r=Math.sqrt(r/x.length);
+T.floor=Math.min(r,T.floor*1.012);T.floor=Math.max(T.floor,.0004);T.fresh=false;T.low=on?Math.min(T.low,r):0;
+f=r>Math.max(.0012,T.floor*(on?1.5:3))?yin(x,sr,lo):-1;f=f>lo&&f<420?f:-1;
+if(f>0&&on&&Math.abs(cents(f,median(T.hist)))<=35){T.hist.push(f);if(T.hist.length>5)T.hist.shift();T.alt=[];T.last=now;T.fresh=true}
+else if(f<0)T.alt=[];
+else{T.alt.push(f);if(T.alt.length>TN_NEW)T.alt.shift();if(T.alt.length===TN_NEW&&cents(Math.max.apply(null,T.alt),Math.min.apply(null,T.alt))<=TN_SPREAD
+&&(!on||Math.abs(cents(f,median(T.hist)))<200||r>Math.max(T.floor*3,T.low*1.5))){T.low=r;T.hist=T.alt.slice(-5);T.alt=[];T.last=now;T.fresh=true}}
+if(now-T.last>1200)T.hist=[];return T.hist.length?median(T.hist):null}
+var TN_NEW=5,TN_SPREAD=20; // readings in a row, and how close in cents, before a new sound counts
+function tunerTick(){var T=tuner;if(!T.on||!T.an||Date.now()<T.mute)return;T.an.getFloatTimeDomainData(T.buf);var f=tnHear(T,T.buf,T.ctx.sampleRate,Date.now());tnShow(f,T.fresh)}
 // moves the bubble and draws its trail, newest at the bubble, 1.5 s long
 function tnFrame(t){var T=tuner,p=$(`#tn-p`),w;if(!T.on||!p)return;w=p.parentNode.clientWidth;T.x+=(T.to-T.x)*(1-Math.exp(-Math.min(50,t-T.ft)/90));T.ft=t;
 p.style.transform=`translateX(${T.x*w/100}px)`;T.pts.unshift([T.x,t]);while(t-T.pts[T.pts.length-1][1]>1500)T.pts.pop();
@@ -896,7 +907,7 @@ async function tunerStart(){var T=tuner,AC;if(T.on||T.wait)return;T.wait=true;tr
 AC=window.AudioContext||window.webkitAudioContext;T.ctx=T.ctx||new AC();T.ctx.resume();
 T.st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
 if(!$(`#tn-g`)||document.hidden){tunerStop();return} // left the tuner while the permission prompt was up
-T.ctx.resume();T.src=T.ctx.createMediaStreamSource(T.st);T.an=T.ctx.createAnalyser();T.an.fftSize=4096;T.src.connect(T.an);T.buf=new Float32Array(T.an.fftSize);T.on=true;T.hist=[];T.last=0;T.ok=[];T.x=50;T.pts=[];T.iv=setInterval(tunerTick,60);tnUi();requestAnimationFrame(tnFrame)}catch(e){tunerStop();tnErr(e)}finally{T.wait=false}}
+T.ctx.resume();T.src=T.ctx.createMediaStreamSource(T.st);T.an=T.ctx.createAnalyser();T.an.fftSize=4096;tnFilt(T.ctx,T.src).connect(T.an);T.buf=new Float32Array(T.an.fftSize);T.on=true;T.hist=[];T.alt=[];T.floor=1;T.last=0;T.ok=[];T.x=50;T.pts=[];T.iv=setInterval(tunerTick,60);tnUi();requestAnimationFrame(tnFrame)}catch(e){tunerStop();tnErr(e)}finally{T.wait=false}}
 function tunerStop(){var T=tuner;if(T.iv){clearInterval(T.iv);T.iv=null}if(T.st){T.st.getTracks().forEach(function(t){t.stop()});T.st=null}try{if(T.src)T.src.disconnect()}catch(e){}T.src=null;T.an=null;T.on=false;tnUi()}
 // starts by itself once the microphone has been allowed, so nobody gets a surprise prompt
 function tnAuto(){if($(`#tn-g`)&&!tuner.on&&navigator.permissions)navigator.permissions.query({name:`microphone`}).then(function(p){if(p.state===`granted`)tunerStart()}).catch(function(){})}
@@ -1502,7 +1513,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261226-4',liveBuild=``;
+var BUILD='20261227-1',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};

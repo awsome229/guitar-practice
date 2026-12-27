@@ -183,6 +183,16 @@ const commands = {
       if (msg() !== 'In tune' || on() !== 'String 6, D2' || sg('gp_tun') !== 'Drop D') bad.push('Changing to Drop D does not retune the low string');
       ['1', '0'].forEach(h => [true, false].forEach(l => { lefty = l; go('tools'); document.querySelector(`[data-hd="${h}"]`).click(); tnShow(82.41, true);
         if (new Set([...document.querySelectorAll('#tn-n button')].map(b => b.dataset.ts)).size !== 6 || document.querySelectorAll('.tn-s').length !== 6 || on() !== 'String 6, D2') bad.push(`Headstock ${h} (left-handed: ${l}) is missing a string`); }));
+      tnSet(0); { // the tuner follows plucks and ignores the room: 12 kHz sound, one reading every 60 ms, as in tunerTick
+        const SR = 12000, tone = (f, amp, from, to, decay) => { let ph = 0; return n => { const t = n / SR; if (t < from || t > to) return 0; ph += 2 * Math.PI * (typeof f === 'function' ? f(t) : f) / SR; return amp * Math.exp(-(t - from) * decay) * (Math.sin(ph) + .5 * Math.sin(2 * ph) + .3 * Math.sin(3 * ph)); }; };
+        const hear = (secs, ...src) => { const x = new Float32Array(secs * SR).map((_, n) => src.reduce((a, g) => a + g(n), 0) + .0003 * Math.sin(n * n)), T = { hist: [], alt: [], floor: 1, low: 0, last: -1e9 }, out = []; for (let i = 1024; i < x.length; i += 720) out.push(tnHear(T, x.subarray(i - 1024, i), SR, i / 12)); return out; };
+        const is = (v, f) => v && Math.abs(cents(v, f)) < 10, voice = t => 140 + 35 * Math.sin(t * 5) + 12 * Math.sin(t * 13), at = t => Math.round((t * SR - 1024) / 720);
+        if (hear(6, tone(voice, .05, .5, 6, 0)).filter(Boolean).length > 3) bad.push('Tuner reacts to a talking voice');
+        const a = hear(5, tone(110, .1, 1, 5, 1), tone(voice, .012, 0, 5, 0)); if (!a[at(1.6)] || a.some(v => v && Math.abs(cents(v, 110)) > 40)) bad.push('Talking pulls the tuner off a ringing string');
+        const b = hear(4, tone(110, .1, 1, 4, 1), tone(196, .03, 2.5, 2.7, 0)); if (b.some(v => v && !is(v, 110))) bad.push('A short noise makes the tuner jump');
+        const c = hear(4, tone(110, .1, 1, 2.5, 1), tone(146.83, .1, 2.5, 4, 1)); if (!is(c[at(2)], 110) || !is(c[at(3.1)], 146.83)) bad.push('Tuner is slow to follow a new string');
+        const d = hear(40, tone(120, .02, 1, 40, 0)); if (d.at(-1)) bad.push('A steady hum holds the tuner forever');
+      }
       go('build'); ['clear', '0|0', '1|3', '2|2', '4|1'].forEach(k => document.querySelector(`[data-cb="${k}"]`).click()); if (document.querySelector('.cbr b').textContent !== 'C') bad.push('Chord builder does not recognise a C');
       if (['G D/F# Em7 Cadd9 F Cm'.split(' ').map(c => nNum(c, 'G')).join(' '), nChord('♭7', 'C'), nChord('4', 'D'), nMajor('Em')].join() !== '1 5 6m 4 ♭7 4m,Bb,G,G') bad.push('Nashville numbers come out wrong');
       if ((pgHTML(chSlots('G|G|C D', 4, 2), 2, 8).match(/ chg/g) || []).length !== 3) bad.push('Progression map marks the wrong chord changes');
