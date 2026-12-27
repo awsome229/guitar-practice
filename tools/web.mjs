@@ -195,6 +195,8 @@ const commands = {
       }
       go('build'); ['clear', '0|0', '1|3', '2|2', '4|1'].forEach(k => document.querySelector(`[data-cb="${k}"]`).click()); if (document.querySelector('.cbr b').textContent !== 'C') bad.push('Chord builder does not recognise a C');
       document.querySelector('[data-cb="4|2"]').click(); document.querySelector('[data-cb="=C"]')?.click(); if (document.querySelector('.cbr b').textContent !== 'C') bad.push('Chord builder does not offer C for a C with one finger off');
+      const cbDo = (...k) => { k.forEach(x => document.querySelector(`[data-cb="${x}"]`).click()); return document.querySelector('.cbr b').textContent + document.querySelectorAll('.cbb .ba').length; };
+      if ([cbDo('clear', 'b|1', '1|3', '2|3', '3|2'), cbDo('3|2'), cbDo('b|3'), cbDo('b|3'), cbDo('clear', 'b|2', '0|0', '0|0', '1|0', '5|0')].join() !== 'F6,Fm6,Gm116,Em110,A3') bad.push('Chord builder gets barres wrong');
       if (['G D/F# Em7 Cadd9 F Cm'.split(' ').map(c => nNum(c, 'G')).join(' '), nChord('♭7', 'C'), nChord('4', 'D'), nMajor('Em')].join() !== '1 5 6m 4 ♭7 4m,Bb,G,G') bad.push('Nashville numbers come out wrong');
       if ((pgHTML(chSlots('G|G|C D', 4, 2), 2, 8).match(/ chg/g) || []).length !== 3) bad.push('Progression map marks the wrong chord changes');
       return { bad, order: SONGS.slice().sort((a, c) => songDiff(a) - songDiff(c)).map(s => `${diffName(songDiff(s)).padEnd(7)}${String(songDiff(s)).padEnd(6)}${s.n}${(s.st || []).some(q => q.v) ? '' : '   (no lesson)'}`) };

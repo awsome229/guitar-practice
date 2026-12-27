@@ -43,9 +43,9 @@ body.full #tabs{display:none}
 .cbr{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:138px;box-shadow:0 4px 16px rgba(0,0,0,.14)}.cbr b{display:block;font:700 30px/1.2 var(--f)}.cbr b.no{color:var(--mu)}
 .cbn{display:flex;align-items:center;gap:4px;color:var(--mu)}.cbn button{min-width:44px;height:44px;padding:0 8px;border:0;background:none;color:var(--ac);font:600 17px var(--f);cursor:pointer}
 .cbr .cbp{display:flex;align-items:center;justify-content:center;flex:none;width:44px;padding:0;border:0;border-radius:22px;background:var(--ac);color:var(--on)}.cbr .cbp:disabled{opacity:.3}
-.cbb{display:grid;grid-template-columns:22px repeat(6,minmax(0,1fr));padding:6px 14px 14px 8px}.cbb i{font:500 12px/44px var(--f);color:var(--mu);text-align:center;opacity:.55}.cbb i.mk{opacity:1;font-weight:700}
-.cbb button{height:44px;padding:0;border:0;background:none;color:var(--mu);font:500 20px var(--f);cursor:pointer}.cbb .fr{display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--bd);background:linear-gradient(var(--mu),var(--mu)) center/1.5px 100% no-repeat}.cbb .nut{border-top:4px solid var(--tx)}
-.cbb .fr b{width:32px;height:32px;border-radius:50%;background:var(--ac)}.cbb .nw{animation:pop .3s cubic-bezier(.32,.72,0,1)}@media (prefers-reduced-motion:reduce){.cbb .nw{animation:none}}
+.cbb{display:grid;grid-template-columns:44px repeat(6,minmax(0,1fr));padding:6px 14px 14px 0}.cbb button{height:44px;padding:0;border:0;background:none;color:var(--mu);font:500 20px var(--f);cursor:pointer}.cbb .fr{display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--bd);background:linear-gradient(var(--mu),var(--mu)) center/1.5px 100% no-repeat}.cbb .nut{border-top:4px solid var(--tx)}
+.cbb .fn{display:flex;align-items:center;justify-content:center}.cbb .fn span{width:30px;border-radius:15px;font:500 13px/30px var(--f);color:var(--ac);background:var(--bg)}.cbb .mk span{font-weight:700}.cbb .fn[aria-pressed=true] span{background:var(--ac);color:var(--on)}
+.cbb .fr{touch-action:pan-y}.cbb .fr b{width:32px;height:32px;border-radius:50%;background:var(--ac)}.cbb .fr b.ba{width:100%;border-radius:0}.cbb .fr b.bl{margin-left:calc(50% - 16px);border-radius:16px 0 0 16px}.cbb .fr b.bz{margin-right:calc(50% - 16px);border-radius:0 16px 16px 0}.cbb .nw{animation:pop .3s cubic-bezier(.32,.72,0,1)}@media (prefers-reduced-motion:reduce){.cbb .nw{animation:none}}
 #song{position:fixed;inset:0;z-index:5;overflow-y:auto;overscroll-behavior:contain;background:var(--card);transform-origin:0 0}#song[hidden]{display:none}#song:focus{outline:0}
 #song>.song{max-width:640px;margin:0 auto;border:0;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px calc(env(safe-area-inset-bottom,0px) + 110px)}
 #song h1{font-size:28px}#song .x{float:right;position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px);z-index:2;margin:0 0 8px 12px;border:0;background:var(--bg)}
@@ -676,18 +676,30 @@ assert(cbRead([-1,3,2,3,1,0]).n===`C7`&&cbRead([4,2,2,1,0,0]).n===`E/G#`&&cbRead
 function cbNear(f){var v=[f,f.slice().reverse(),f.slice(1).concat(0),[0].concat(f.slice(0,5))];
 return Object.keys(CH).filter(function(k){return!/easy|shape|\//.test(k)}).map(function(k){return{k:k,d:Math.min.apply(null,v.map(function(t){return CH[k].f.reduce(function(d,x,i){var y=t[i];return d+(x===y||(x<0&&y===0)?0:x>0&&y>0&&Math.abs(x-y)===1?.5:1)},0)}))}}).sort(function(a,b){return a.d-b.d}).slice(0,3).map(function(o){return o.k})}
 assert([[0,1,0,2,3,0],[0,0,3,2,0,1],[0,4,3,0,2,0],[0,3,2,0,2,0]].every(function(f){return cbRead(f).n===null&&cbNear(f).indexOf(`C`)>-1}));
-var cb=[0,0,0,0,0,0],SNM=[`Low E`,`A`,`D`,`G`,`B`,`High e`];
+// strings [from, to] a barre at fret b covers: an open string or a lower finger ends it, and it needs two strings of its own
+function cbBar(f,b){var best=null,a=-1,z=-1;if(b)f.concat(0).forEach(function(x,i){if(x>=0&&x<b){if(z>a&&(!best||z-a>best[1]-best[0]))best=[a,z];a=z=-1}else if(x===b){if(a<0)a=i;z=i}});return best}
+assert(cbBar([1,3,3,2,1,1],1).join()===`0,5`&&cbBar([-1,0,2,2,2,0],2).join()===`2,4`&&cbBar([-1,0,3,2,1,1],1).join()===`4,5`&&cbBar([0,2,0,2,0,0],2)===null&&cbBar([0,0,0,0,0,0],0)===null);
+var cbB=0,cbD=null,cb=[0,0,0,0,0,0],SNM=[`Low E`,`A`,`D`,`G`,`B`,`High e`];
 assert(QB.every(function(x){return QN[x[0]]}));
-function cbHTML(nw){var c=cbRead(cb),o=lefty?[5,4,3,2,1,0]:[0,1,2,3,4,5],h,i;
+function cbHTML(nw){var c=cbRead(cb),o=lefty?[5,4,3,2,1,0]:[0,1,2,3,4,5],bar=cbBar(cb,cbB),h,i;
 h=`<div class='card cbr'><div><div role='status'><b class='${c.n?``:`no`}'>${c.n||`Not a chord`}</b><span class='mu'>${c.n?c.full+`<br>`:``}${c.notes.join(` · `)||`No strings played`}</span></div>${!c.n&&cb.some(function(x){return x>0})?`<div class='cbn'>Close to${cbNear(cb).map(function(k){return `<button data-cb='=${k}'>${k}</button>`}).join(``)}</div>`:``}</div><button class='btn cbp' data-cb='play' aria-label='Hear it'${c.notes.length?``:` disabled`}>${SP_I[0]}</button></div><div class='card cbb'><i></i>`;
 h+=o.map(function(s){var f=cb[s];return `<button data-cb='${s}|0' aria-label='${SNM[s]} string: ${f<0?`not played`:f?`fret ${f}`:`open`}'>${f<0?`×`:f?``:`○`}</button>`}).join(``);
-for(i=1;i<=12;i++)h+=`<i${[3,5,7,9,12].indexOf(i)>-1?` class='mk'`:``}>${i}</i>`+o.map(function(s){return `<button class='fr${i===1?` nut`:``}' data-cb='${s}|${i}' aria-pressed='${cb[s]===i}' aria-label='${SNM[s]} string, fret ${i}'>${cb[s]===i?`<b${nw===s?` class='nw'`:``}></b>`:``}</button>`}).join(``);
+for(i=1;i<=12;i++)h+=`<button class='fn${[3,5,7,9,12].indexOf(i)>-1?` mk`:``}' data-cb='b|${i}' aria-pressed='${!!bar&&cbB===i}' aria-label='Barre at fret ${i}'><span>${i}</span></button>`+o.map(function(s){var on=bar&&cbB===i&&s>=bar[0]&&s<=bar[1],e=lefty?[bar&&bar[1],bar&&bar[0]]:bar;return `<button class='fr${i===1?` nut`:``}' data-cb='${s}|${i}' aria-pressed='${cb[s]===i}' aria-label='${SNM[s]} string, fret ${i}'>${on?`<b class='ba${s===e[0]?` bl`:``}${s===e[1]?` bz`:``}'></b>`:cb[s]===i?`<b${nw===s?` class='nw'`:``}></b>`:``}</button>`}).join(``);
 return h+`</div>`}
 function build_(){return `<div class='row sb'><h1>Chord builder</h1><button class='back' data-cb='clear'>Clear</button></div><div id='cb'>${cbHTML()}</div>`}
 function cbTap(k){var a=k.split(`|`),s=+a[0],f=+a[1],nw;
 if(k===`play`){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume()}catch(e){return}spStrum(ctx.currentTime+.05,`D`,cb);return}
-if(k===`clear`)cb=[0,0,0,0,0,0];else if(k[0]===`=`)cb=CH[k.slice(1)].f.slice();else if(f&&cb[s]!==f){cb[s]=f;nw=s}else cb[s]=!f&&cb[s]===0?-1:0;
+if(k===`clear`){cb=[0,0,0,0,0,0];cbB=0}else if(k[0]===`=`){a=CH[k.slice(1)];cb=a.f.slice();cbB=a.b?a.b[0]:0}
+else if(a[0]===`b`){nw=cbB===f&&cbBar(cb,cbB);cb=cb.map(function(x){return nw?(x===f?0:x):x<0?x:x===cbB||x<f?f:x});cbB=nw?0:f;nw=-1}
+else if(f&&cb[s]!==f){cb[s]=f;nw=s}else if(f&&f!==cbB){cb[s]=cbB;a=cbBar(cb,cbB);if(!a||s<a[0]||s>a[1])cb[s]=0}else cb[s]=!f&&cb[s]===0?-1:0;
 hap();$(`#cb`).innerHTML=cbHTML(nw);($(`[data-cb="${k}"]`)||$(`[data-cb="play"]`)).focus({preventScroll:true})}
+// dragging across a fret lays a barre over those strings
+document.addEventListener(`pointerdown`,function(e){var x=e.target.closest&&e.target.closest(`.cbb .fr`),a=x&&x.getAttribute(`data-cb`).split(`|`);cbD=a&&e.isPrimary?{s:+a[0],f:+a[1],to:+a[0],cb:cb.slice(),b:cbB}:null});
+document.addEventListener(`pointermove`,function(e){var d=cbD,g=$(`#cb`),x,t;if(!d||!g)return;
+t=[].slice.call(g.querySelectorAll(`.fr`),0,6).reduce(function(m,c){var r=c.getBoundingClientRect(),v=Math.abs(e.clientX-(r.left+r.right)/2);return !m||v<m.v?{v:v,s:+c.getAttribute(`data-cb`).split(`|`)[0]}:m},null).s;
+if(t===d.to)return;d.to=t;try{g.setPointerCapture(e.pointerId)}catch(_){}
+x=[Math.min(d.s,t),Math.max(d.s,t)];cb=d.cb.map(function(v,i){return t!==d.s&&i>=x[0]&&i<=x[1]?Math.max(v,d.f):v});cbB=t===d.s?d.b:d.f;hap();g.innerHTML=cbHTML()});
+[`pointerup`,`pointercancel`].forEach(function(n){document.addEventListener(n,function(){cbD=null})});
 function partsHTML(s){var seen={},h=``;s.parts.split(`\n`).forEach(function(l){var k=l.indexOf(`: `),nm=l.slice(0,k),body=l.slice(k+2);
 if(seen[body]){h+=`<div class='sec'><b>${nm}</b><span>Same as ${seen[body]===nm?`before`:seen[body]}</span></div>`;return}seen[body]=nm;
 // bar lines only when the whole section has them; a mix reads as clutter
@@ -1518,7 +1530,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261227-2',liveBuild=``;
+var BUILD='20261227-3',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};
