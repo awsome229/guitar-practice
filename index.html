@@ -40,7 +40,8 @@ body.full #tabs{display:none}
 .tile b{font:600 15px/1.2 var(--f);overflow-wrap:break-word;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;margin-bottom:auto}
 .tile small{font:500 12px/1.35 var(--f);color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile.goalt{grid-column:1/-1;aspect-ratio:auto;flex-direction:row;align-items:center;gap:14px;padding:18px;border-radius:20px}.goalt b{font-size:22px}.tile>svg,.ft svg{color:var(--ac);flex:none}.ft{display:flex;align-items:center;justify-content:space-between;min-height:18px}.goalt>span{flex:1;min-width:0;display:grid}.goalt .lab{margin:0;font-weight:600}.goalt .ring span{font-size:15px}
-.cbr{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:106px;box-shadow:0 4px 16px rgba(0,0,0,.14)}.cbr b{display:block;font:700 30px/1.2 var(--f)}.cbr b.no{color:var(--mu)}
+.cbr{position:sticky;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:138px;box-shadow:0 4px 16px rgba(0,0,0,.14)}.cbr b{display:block;font:700 30px/1.2 var(--f)}.cbr b.no{color:var(--mu)}
+.cbn{display:flex;align-items:center;gap:4px;color:var(--mu)}.cbn button{min-width:44px;height:44px;padding:0 8px;border:0;background:none;color:var(--ac);font:600 17px var(--f);cursor:pointer}
 .cbr .cbp{display:flex;align-items:center;justify-content:center;flex:none;width:44px;padding:0;border:0;border-radius:22px;background:var(--ac);color:var(--on)}.cbr .cbp:disabled{opacity:.3}
 .cbb{display:grid;grid-template-columns:22px repeat(6,minmax(0,1fr));padding:6px 14px 14px 8px}.cbb i{font:500 12px/44px var(--f);color:var(--mu);text-align:center;opacity:.55}.cbb i.mk{opacity:1;font-weight:700}
 .cbb button{height:44px;padding:0;border:0;background:none;color:var(--mu);font:500 20px var(--f);cursor:pointer}.cbb .fr{display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--bd);background:linear-gradient(var(--mu),var(--mu)) center/1.5px 100% no-repeat}.cbb .nut{border-top:4px solid var(--tx)}
@@ -671,18 +672,22 @@ if(!n)return{n:null,notes:pcs.map(function(p){return NT[p]})};
 n=n.replace(/^Abm(?!aj)/,`G#m`);b=(n.match(/\/([A-G][#b]?)$/)||[])[1];m=(b?n.slice(0,-b.length-1):n).match(/^([A-G][#b]?)(.*)$/);root=m[1];q=m[2];if(b)b=spell(NT.indexOf(b),root);
 return{n:root+q+(b?`/`+b:``),full:root+` `+QN[q]+(b?`, ${b} in the bass`:``),notes:pcs.map(function(p){return spell(p,root)})}}
 assert(cbRead([-1,3,2,3,1,0]).n===`C7`&&cbRead([4,2,2,1,0,0]).n===`E/G#`&&cbRead([0,2,2,1,0,0]).notes.join()===`E,B,G#`&&cbRead([4,6,6,4,4,4]).n===`G#m`&&cbRead([0,0,0,0,0,0]).n===`Em11`&&cbRead([0,1,0,0,0,0]).n===null);
+// the three chords closest to a shape that isn't one; also tries it mirrored and one string over, the usual ways to misread a diagram
+function cbNear(f){var v=[f,f.slice().reverse(),f.slice(1).concat(0),[0].concat(f.slice(0,5))];
+return Object.keys(CH).filter(function(k){return!/easy|shape|\//.test(k)}).map(function(k){return{k:k,d:Math.min.apply(null,v.map(function(t){return CH[k].f.reduce(function(d,x,i){var y=t[i];return d+(x===y||(x<0&&y===0)?0:x>0&&y>0&&Math.abs(x-y)===1?.5:1)},0)}))}}).sort(function(a,b){return a.d-b.d}).slice(0,3).map(function(o){return o.k})}
+assert([[0,1,0,2,3,0],[0,0,3,2,0,1],[0,4,3,0,2,0],[0,3,2,0,2,0]].every(function(f){return cbRead(f).n===null&&cbNear(f).indexOf(`C`)>-1}));
 var cb=[0,0,0,0,0,0],SNM=[`Low E`,`A`,`D`,`G`,`B`,`High e`];
 assert(QB.every(function(x){return QN[x[0]]}));
 function cbHTML(nw){var c=cbRead(cb),o=lefty?[5,4,3,2,1,0]:[0,1,2,3,4,5],h,i;
-h=`<div class='card cbr'><div role='status'><b class='${c.n?``:`no`}'>${c.n||`Not a chord`}</b><span class='mu'>${c.n?c.full+`<br>`:``}${c.notes.join(` · `)||`No strings played`}</span></div><button class='btn cbp' data-cb='play' aria-label='Hear it'${c.notes.length?``:` disabled`}>${SP_I[0]}</button></div><div class='card cbb'><i></i>`;
+h=`<div class='card cbr'><div><div role='status'><b class='${c.n?``:`no`}'>${c.n||`Not a chord`}</b><span class='mu'>${c.n?c.full+`<br>`:``}${c.notes.join(` · `)||`No strings played`}</span></div>${!c.n&&cb.some(function(x){return x>0})?`<div class='cbn'>Close to${cbNear(cb).map(function(k){return `<button data-cb='=${k}'>${k}</button>`}).join(``)}</div>`:``}</div><button class='btn cbp' data-cb='play' aria-label='Hear it'${c.notes.length?``:` disabled`}>${SP_I[0]}</button></div><div class='card cbb'><i></i>`;
 h+=o.map(function(s){var f=cb[s];return `<button data-cb='${s}|0' aria-label='${SNM[s]} string: ${f<0?`not played`:f?`fret ${f}`:`open`}'>${f<0?`×`:f?``:`○`}</button>`}).join(``);
 for(i=1;i<=12;i++)h+=`<i${[3,5,7,9,12].indexOf(i)>-1?` class='mk'`:``}>${i}</i>`+o.map(function(s){return `<button class='fr${i===1?` nut`:``}' data-cb='${s}|${i}' aria-pressed='${cb[s]===i}' aria-label='${SNM[s]} string, fret ${i}'>${cb[s]===i?`<b${nw===s?` class='nw'`:``}></b>`:``}</button>`}).join(``);
 return h+`</div>`}
 function build_(){return `<div class='row sb'><h1>Chord builder</h1><button class='back' data-cb='clear'>Clear</button></div><div id='cb'>${cbHTML()}</div>`}
 function cbTap(k){var a=k.split(`|`),s=+a[0],f=+a[1],nw;
 if(k===`play`){try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.resume)ctx.resume()}catch(e){return}spStrum(ctx.currentTime+.05,`D`,cb);return}
-if(k===`clear`)cb=[0,0,0,0,0,0];else if(f&&cb[s]!==f){cb[s]=f;nw=s}else cb[s]=!f&&cb[s]===0?-1:0;
-hap();$(`#cb`).innerHTML=cbHTML(nw);$(`[data-cb="${k}"]`).focus({preventScroll:true})}
+if(k===`clear`)cb=[0,0,0,0,0,0];else if(k[0]===`=`)cb=CH[k.slice(1)].f.slice();else if(f&&cb[s]!==f){cb[s]=f;nw=s}else cb[s]=!f&&cb[s]===0?-1:0;
+hap();$(`#cb`).innerHTML=cbHTML(nw);($(`[data-cb="${k}"]`)||$(`[data-cb="play"]`)).focus({preventScroll:true})}
 function partsHTML(s){var seen={},h=``;s.parts.split(`\n`).forEach(function(l){var k=l.indexOf(`: `),nm=l.slice(0,k),body=l.slice(k+2);
 if(seen[body]){h+=`<div class='sec'><b>${nm}</b><span>Same as ${seen[body]===nm?`before`:seen[body]}</span></div>`;return}seen[body]=nm;
 // bar lines only when the whole section has them; a mix reads as clutter
@@ -1513,7 +1518,7 @@ var cref=null,cst=null;
 function cloudSave(){sbPush();if(!cref)return;clearTimeout(cst);cst=setTimeout(function(){try{cref.set({prof:prof,sk:SK,mins:mins,lefty:lefty,mode:mode,acc:acc,days:days,t:Date.now()}).catch(function(){})}catch(e){}},500)}
 (async function(){try{if(!window.claude||!claude.use)return;var us=await claude.use(`user`),db=await claude.use(`db`);if(!us||!db)return;var id=await us.id();if(!id)return;cref=db.collection(`data/users/${id}`).doc(`progress`);var s=await cref.get();if(!s.exists){cloudSave();return}var d=s.data()||{};mergeIn(d);if(d.mode===`light`||d.mode===`dark`||d.mode===`system`)mode=d.mode;if(d.acc>=0&&d.acc<ACC.length)acc=d.acc;applyAcc();render();cloudSave()}catch(e){}})();
 // Home-screen apps keep running an old copy; check for a newer deploy whenever the app comes back to the front.
-var BUILD='20261227-1',liveBuild=``;
+var BUILD='20261227-2',liveBuild=``;
 async function checkUpdate(){try{var t=await(await fetch(location.pathname+`?check=`+Date.now(),{cache:`no-store`})).text(),v=(t.match(/var BUILD='([^']+)'/)||[])[1];if(v&&v!==BUILD){liveBuild=v;$(`#upd`).hidden=false}}catch(e){}}
 // a fresh ?v= URL skips the cached copy a plain reload would get
 $(`#upd`).onclick=function(){location.replace(location.pathname+`?v=`+liveBuild)};

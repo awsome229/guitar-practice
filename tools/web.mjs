@@ -194,6 +194,7 @@ const commands = {
         const d = hear(40, tone(120, .02, 1, 40, 0)); if (d.at(-1)) bad.push('A steady hum holds the tuner forever');
       }
       go('build'); ['clear', '0|0', '1|3', '2|2', '4|1'].forEach(k => document.querySelector(`[data-cb="${k}"]`).click()); if (document.querySelector('.cbr b').textContent !== 'C') bad.push('Chord builder does not recognise a C');
+      document.querySelector('[data-cb="4|2"]').click(); document.querySelector('[data-cb="=C"]')?.click(); if (document.querySelector('.cbr b').textContent !== 'C') bad.push('Chord builder does not offer C for a C with one finger off');
       if (['G D/F# Em7 Cadd9 F Cm'.split(' ').map(c => nNum(c, 'G')).join(' '), nChord('♭7', 'C'), nChord('4', 'D'), nMajor('Em')].join() !== '1 5 6m 4 ♭7 4m,Bb,G,G') bad.push('Nashville numbers come out wrong');
       if ((pgHTML(chSlots('G|G|C D', 4, 2), 2, 8).match(/ chg/g) || []).length !== 3) bad.push('Progression map marks the wrong chord changes');
       return { bad, order: SONGS.slice().sort((a, c) => songDiff(a) - songDiff(c)).map(s => `${diffName(songDiff(s)).padEnd(7)}${String(songDiff(s)).padEnd(6)}${s.n}${(s.st || []).some(q => q.v) ? '' : '   (no lesson)'}`) };
